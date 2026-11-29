@@ -113,27 +113,49 @@
       .wyg-inc-group:nth-child(even){border-left:0;padding-left:0;}
     }
 
-    /* WHERE WE BUILD: eyebrow + headline + support left, map + 4-col city list right */
-    .wwb-grid{box-sizing:border-box;max-width:1240px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);column-gap:64px;align-items:start;text-align:left;}
-    .wwb-eyebrow{display:flex;align-items:center;gap:12px;margin:0;font-family:"Courier Prime",monospace;font-weight:700;font-size:14px;line-height:1;letter-spacing:0.15em;text-transform:uppercase;color:#C4521E;}
-    .wwb-eyebrow::before,.wwb-eyebrow::after{content:"";flex:none;width:28px;height:2px;background:#C4521E;}
-    #where-we-build .wwb-headline{font-size:clamp(44px,5vw,64px);font-weight:700;line-height:1.1;color:#1C0F06;margin:14px 0 0;text-wrap:balance;}
-    .wwb-support{font-family:"DM Sans",sans-serif;font-size:18px;line-height:1.6;color:rgba(28,15,6,0.65);margin:26px 0 0;max-width:480px;}
-    .wwb-map{display:block;width:100%;max-width:650px;height:auto;margin:0 auto;}
-    .wwb-cities{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:28px;}
-    .wwb-cities ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:11px;font-family:"DM Sans",sans-serif;font-size:17px;line-height:1.4;color:#1C0F06;}
-    .wwb-cities ul + ul{border-left:1px solid rgba(196,82,30,0.5);padding-left:20px;}
-    .wwb-cities ul:not(:last-child){padding-right:12px;}
-    @media(max-width:900px){
-      .wwb-grid{grid-template-columns:1fr;row-gap:40px;}
-      .wwb-map{max-width:500px;}
-      .wwb-cities{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:9px;max-width:500px;margin-left:auto;margin-right:auto;}
-      .wwb-cities ul + ul{border-left:0;padding-left:0;}
-      .wwb-cities ul:nth-child(even){border-left:1px solid rgba(196,82,30,0.5);padding-left:20px;}
-      .wwb-support{font-size:16px;}
+    /* WHERE WE BUILD: sand section, cream panel (the map's tan land shape reads against cream, not sand).
+       Text block (headline + sub-headline) is vertically centred against map + city list. */
+    .wwb-panel{box-sizing:border-box;max-width:1240px;margin:0 auto;padding:72px 64px;background:#F3EBE1;border-radius:4px;text-align:left;
+      display:grid;grid-template-columns:minmax(0,440fr) minmax(0,608fr);grid-template-areas:"head map" "head cities";column-gap:64px;row-gap:28px;}
+    .wwb-head{grid-area:head;align-self:center;}
+    #where-we-build .wwb-headline{font-size:48px;font-weight:700;line-height:1.1;letter-spacing:0.05em;text-transform:uppercase;white-space:nowrap;color:#C4521E;margin:0;}
+    .wwb-sub{margin:10px 0 0;font-family:"Courier Prime",monospace;font-weight:700;font-size:38px;line-height:1.15;color:#1C0F06;}
+    .wwb-map{grid-area:map;display:block;width:100%;height:auto;}
+    .wwb-cities{grid-area:cities;display:grid;grid-template-columns:repeat(4,max-content);justify-content:center;} /* columns hug their names; each hairline sits 24px from the text on both sides */
+    .wwb-cities ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px;font-family:"DM Sans",sans-serif;font-size:17px;line-height:1.4;color:#1C0F06;}
+    .wwb-cities ul + ul{border-left:2px solid rgba(196,82,30,0.45);padding-left:24px;}
+    .wwb-cities ul:not(:last-child){padding-right:24px;}
+    .wwb-cities li{white-space:nowrap;}
+    @media(max-width:1180px){
+      /* 4 city columns need ~150px each, so at these widths the list runs the full panel width under both columns */
+      .wwb-panel{padding:64px 48px;column-gap:48px;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);grid-template-areas:"head map" "cities cities";row-gap:0;}
+      .wwb-cities{margin-top:40px;justify-content:start;}
+      .wwb-map{align-self:center;}
+      #where-we-build .wwb-headline{font-size:40px;}
+      .wwb-sub{font-size:32px;}
     }
-    @media(max-width:600px){
+    /* Stack below 1060px: under that the left column is too narrow for "Greater Phoenix" on one line */
+    @media(max-width:1060px){
+      .wwb-panel{grid-template-columns:minmax(0,1fr);grid-template-areas:"head" "map" "cities";row-gap:0;}
+      .wwb-head{align-self:auto;}
       #where-we-build .wwb-headline{font-size:36px;}
+      .wwb-sub{font-size:28px;}
+      .wwb-map{max-width:560px;margin:36px 0 0;}
+      .wwb-cities{grid-template-columns:repeat(2,max-content);justify-content:start;row-gap:0;width:100%;max-width:560px;margin:28px 0 0;}
+      .wwb-cities ul:nth-child(-n+2){padding-bottom:10px;} /* spacing inside the column so the hairline runs unbroken */
+      .wwb-cities ul + ul{border-left:0;padding-left:0;}
+      .wwb-cities ul:nth-child(even){border-left:2px solid rgba(196,82,30,0.45);padding-left:24px;}
+    }
+    @media(max-width:900px){
+      .wwb-panel{padding:32px 24px;}
+    }
+    @media(max-width:480px){
+      #where-we-build .wwb-headline{font-size:32px;}
+      .wwb-sub{font-size:24px;}
+    }
+    @media(max-width:360px){
+      #where-we-build .wwb-headline{font-size:28px;}
+      .wwb-sub{font-size:22px;}
     }
     @media(max-width:340px){
       .wwb-cities{grid-template-columns:1fr;}
@@ -832,20 +854,17 @@ src="https://www.facebook.com/tr?id=1472955013947840&ev=PageView&noscript=1"
 
 <!-- WHERE WE BUILD -->
 <section id="where-we-build" class="section bg-sand">
-  <div class="wwb-grid">
-    <div class="wwb-text">
-      <p class="wwb-eyebrow">Where We Build</p>
-      <h2 class="wwb-headline">Across the Greater Phoenix Metro.</h2>
-      <p class="wwb-support">Bringing our streamlined pool experience to neighborhoods throughout the Valley.</p>
+  <div class="wwb-panel">
+    <div class="wwb-head">
+      <h2 class="wwb-headline">Where We Build</h2>
+      <p class="wwb-sub">Across the Greater Phoenix Metro.</p>
     </div>
-    <div class="wwb-geo">
-      <img class="wwb-map" src="https://res.cloudinary.com/dueqxh9bo/image/upload/v1795221439/Phoenix_Map_with_Route_Markers_b5abki.png" alt="Greater Phoenix metro service area map" width="1779" height="884" loading="lazy"/>
-      <div class="wwb-cities" aria-label="Cities we serve">
-        <ul><li>Phoenix</li><li>Carefree</li><li>Surprise</li><li>Avondale</li><li>Tempe</li></ul>
-        <ul><li>Scottsdale</li><li>Anthem</li><li>Goodyear</li><li>Mesa</li><li>Ahwatukee</li></ul>
-        <ul><li>Paradise Valley</li><li>Peoria</li><li>Buckeye</li><li>Gilbert</li><li>Queen Creek</li></ul>
-        <ul><li>Cave Creek</li><li>Glendale</li><li>Litchfield Park</li><li>Chandler</li></ul>
-      </div>
+    <img class="wwb-map" src="https://res.cloudinary.com/dueqxh9bo/image/upload/f_auto,q_auto,w_1400/v1795221439/Phoenix_Map_with_Route_Markers_b5abki.png" alt="Greater Phoenix metro service area map" width="1779" height="884" loading="lazy"/>
+    <div class="wwb-cities" aria-label="Cities we serve">
+      <ul><li>Phoenix</li><li>Carefree</li><li>Surprise</li><li>Avondale</li><li>Tempe</li></ul>
+      <ul><li>Scottsdale</li><li>Anthem</li><li>Goodyear</li><li>Mesa</li><li>Ahwatukee</li></ul>
+      <ul><li>Paradise Valley</li><li>Peoria</li><li>Buckeye</li><li>Gilbert</li><li>Queen Creek</li></ul>
+      <ul><li>Cave Creek</li><li>Glendale</li><li>Litchfield Park</li><li>Chandler</li></ul>
     </div>
   </div>
 </section>
