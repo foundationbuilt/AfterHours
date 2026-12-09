@@ -333,6 +333,10 @@ src="https://www.facebook.com/tr?id=1472955013947840&ev=PageView&noscript=1"
       .sf-legal{flex-direction:column;align-items:flex-start;gap:6px;padding-top:24px;}
     }
   </style>
+  <style>
+    /* SITE NAV: the full 9-link bar needs ~1200px; narrower screens use the hamburger menu */
+    @media(max-width:1240px){.nav-links{display:none;}.hamburger{display:flex;}}
+  </style>
 </head>
 <body>
 
@@ -344,6 +348,7 @@ src="https://www.facebook.com/tr?id=1472955013947840&ev=PageView&noscript=1"
   <ul class="nav-links">
     <li><a href="/why-us">Why Us</a></li>
     <li><a href="/pools">Our Pools</a></li>
+    <li><a href="/gallery">Gallery</a></li>
     <li><a href="/our-process">Our Process</a></li>
     <li><a href="/materials">Materials</a></li>
     <li><a href="/faq">FAQ</a></li>
@@ -483,6 +488,7 @@ src="https://www.facebook.com/tr?id=1472955013947840&ev=PageView&noscript=1"
         <p class="sf-label" id="sf-explore">Explore</p>
         <ul>
           <li><a href="/pools">Our Pools</a></li>
+          <li><a href="/gallery">Gallery</a></li>
           <li><a href="/materials">Materials</a></li>
           <li><a href="/our-process">Our Process</a></li>
           <li><a href="/why-us">Why Us</a></li>
@@ -530,6 +536,7 @@ document.getElementById('year').textContent = new Date().getFullYear();
   <a href="/" onclick="toggleNav()" style="font-family:'DM Sans',sans-serif;font-size:18px;letter-spacing:0.14em;text-transform:uppercase;color:#1C0F06;text-decoration:none;">Home</a>
   <a href="/why-us" onclick="toggleNav()" style="font-family:'DM Sans',sans-serif;font-size:18px;letter-spacing:0.14em;text-transform:uppercase;color:#1C0F06;text-decoration:none;">Why Us</a>
   <a href="/pools" onclick="toggleNav()" style="font-family:'DM Sans',sans-serif;font-size:18px;letter-spacing:0.14em;text-transform:uppercase;color:#1C0F06;text-decoration:none;">Our Pools</a>
+  <a href="/gallery" onclick="toggleNav()" style="font-family:'DM Sans',sans-serif;font-size:18px;letter-spacing:0.14em;text-transform:uppercase;color:#1C0F06;text-decoration:none;">Gallery</a>
   <a href="/our-process" onclick="toggleNav()" style="font-family:'DM Sans',sans-serif;font-size:18px;letter-spacing:0.14em;text-transform:uppercase;color:#1C0F06;text-decoration:none;">Our Process</a>
   <a href="/materials" onclick="toggleNav()" style="font-family:'DM Sans',sans-serif;font-size:18px;letter-spacing:0.14em;text-transform:uppercase;color:#1C0F06;text-decoration:none;">Materials</a>
   <a href="/faq" onclick="toggleNav()" style="font-family:'DM Sans',sans-serif;font-size:18px;letter-spacing:0.14em;text-transform:uppercase;color:#1C0F06;text-decoration:none;">FAQ</a>
