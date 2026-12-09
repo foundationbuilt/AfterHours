@@ -248,7 +248,7 @@
     /* GALLERY PAGE: architectural lookbook */
     .gal-section{padding:160px 40px 48px;background:#F3EBE1;}
     .gal-wrap{max-width:1240px;margin:0 auto;}
-    .gal-title{font-family:"Courier Prime",monospace;font-weight:700;font-size:clamp(40px,4.5vw,60px);line-height:1.1;color:#1C0F06;text-align:center;margin:0 0 20px;text-wrap:balance;}
+    .gal-title{font-family:"Courier Prime",monospace;font-weight:700;font-size:clamp(40px,4.5vw,60px);font-size:min(clamp(40px,4.5vw,60px),calc((100vw - 40px) / 8));line-height:1.1;color:#1C0F06;text-align:center;margin:0 0 20px;white-space:nowrap;} /* the min() only shrinks it on very narrow phones, so "Made for Life" never wraps */
 
     /* Filters: size as a text nav, colorway as swatches */
     .lk-filters{margin-top:40px;}
@@ -440,7 +440,7 @@ src="https://www.facebook.com/tr?id=1472955013947840&ev=PageView&noscript=1"
 <main class="gal-page">
 <section class="gal-section">
   <div class="gal-wrap">
-    <h1 class="gal-title">Made for Life After Hours.</h1>
+    <h1 class="gal-title">Made for Life<br>After Hours.</h1>
 
     <div class="lk-filters">
       <div class="lk-scroll"><div class="lk-tiers" id="lkTiers" role="group" aria-label="Filter by pool size"></div></div>
