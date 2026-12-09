@@ -249,35 +249,32 @@
     .gal-section{padding:160px 40px 48px;background:#F3EBE1;}
     .gal-wrap{max-width:1240px;margin:0 auto;}
     .gal-title{font-family:"Courier Prime",monospace;font-weight:700;font-size:clamp(40px,4.5vw,60px);line-height:1.1;color:#1C0F06;text-align:center;margin:0 0 20px;text-wrap:balance;}
-    .gal-sub{font-family:"DM Sans",sans-serif;font-size:20px;font-weight:400;line-height:1.6;color:rgba(28,15,6,0.65);text-align:center;margin:0 auto;max-width:560px;}
 
     /* Filters: size as a text nav, colorway as swatches */
     .lk-filters{margin-top:40px;}
     .lk-scroll{display:flex;justify-content:center;}
     .lk-tiers{display:flex;gap:40px;}
-    .lk-tier{position:relative;min-height:44px;padding:0;border:0;background:none;cursor:pointer;font-family:"Courier Prime",monospace;font-weight:700;font-size:13px;letter-spacing:0.15em;text-transform:uppercase;white-space:nowrap;color:rgba(28,15,6,0.55);transition:color 0.2s;}
-    .lk-tier::after{content:"";position:absolute;left:0;right:0.15em;bottom:8px;height:1.5px;background:#C4521E;transform:scaleX(0);transform-origin:left;transition:transform 0.25s ease;}
-    .lk-tier:hover:not(:disabled),.lk-tier[aria-pressed="true"]{color:#1C0F06;}
+    .lk-tier{position:relative;min-height:44px;padding:0;border:0;background:none;cursor:pointer;font-family:"Courier Prime",monospace;font-weight:700;font-size:16px;letter-spacing:0.1em;text-transform:uppercase;white-space:nowrap;color:#1C0F06;transition:color 0.2s;}
+    .lk-tier::after{content:"";position:absolute;left:0;right:0.1em;bottom:8px;height:1.5px;background:#C4521E;transform:scaleX(0);transform-origin:left;transition:transform 0.25s ease;}
+    .lk-tier:hover:not(:disabled),.lk-tier[aria-pressed="true"]{color:#C4521E;}
     .lk-tier[aria-pressed="true"]::after{transform:scaleX(1);}
     .lk-swatches{display:flex;gap:24px;margin-top:20px;}
     .lk-swatch{display:flex;flex-direction:column;align-items:center;gap:8px;min-width:56px;padding:4px 0;border:0;background:none;cursor:pointer;}
-    .lk-chip{display:block;width:36px;height:36px;border-radius:50%;box-shadow:0 0 0 1px rgba(28,15,6,0.12);transition:box-shadow 0.2s;}
+    .lk-chip{display:block;width:40px;height:40px;border-radius:50%;box-shadow:0 0 0 1px rgba(28,15,6,0.12);transition:box-shadow 0.2s;}
     .lk-chip img{display:block;width:100%;height:100%;border-radius:50%;}
     .lk-chip--all{background:conic-gradient(#F5F0E8 0 60deg,#C9B99A 60deg 120deg,#8FA88A 120deg 180deg,#C4521E 180deg 240deg,#5B8FA8 240deg 300deg,#4A4F54 300deg 360deg);}
-    .lk-swatch-name{font-family:"DM Sans",sans-serif;font-size:12px;line-height:1.2;white-space:nowrap;color:rgba(28,15,6,0.6);transition:color 0.2s;}
-    .lk-swatch:hover:not(:disabled) .lk-swatch-name,.lk-swatch[aria-pressed="true"] .lk-swatch-name{color:#1C0F06;}
+    .lk-swatch-name{font-family:"Courier Prime",monospace;font-weight:700;font-size:13px;line-height:1.2;letter-spacing:0.1em;text-transform:uppercase;white-space:nowrap;color:#1C0F06;transition:color 0.2s;}
+    .lk-swatch:hover:not(:disabled) .lk-swatch-name,.lk-swatch[aria-pressed="true"] .lk-swatch-name{color:#C4521E;}
     .lk-swatch[aria-pressed="true"] .lk-chip{box-shadow:0 0 0 3px #F3EBE1,0 0 0 4px #C4521E;}
     .lk-tier:disabled,.lk-swatch:disabled{opacity:0.35;cursor:default;}
     .lk-tier:focus-visible,.lk-swatch:focus-visible,.lk-photo:focus-visible{outline:2px solid #C4521E;outline-offset:4px;}
 
     /* Editorial grid: rows pair a large landscape with a smaller portrait, alternating sides */
-    .lk-grid{display:flex;flex-direction:column;gap:48px;margin-top:56px;}
-    .lk-row{display:flex;gap:24px;align-items:flex-start;}
-    .lk-row--end{justify-content:flex-end;}
-    .lk-item{margin:0;min-width:0;flex:var(--ar) 1 0;}
-    .lk-row--solo .lk-item{flex:none;}
-    .lk-row--solo .lk-item.is-landscape{width:calc((100% - 24px) * 0.652);}
-    .lk-row--solo .lk-item.is-portrait{width:calc((100% - 48px) / 3);}
+    .lk-grid{display:flex;flex-direction:column;gap:24px;margin-top:56px;}
+    .lk-row{display:grid;grid-template-columns:7fr 5fr;gap:24px;align-items:start;}   /* large left */
+    .lk-row--flip{grid-template-columns:5fr 7fr;}                                     /* large right */
+    .lk-row--full{grid-template-columns:1fr;}                                         /* odd photo out */
+    .lk-item{margin:0;min-width:0;}
     .lk-photo{display:block;width:100%;padding:0;border:0;background:#EADFCF;cursor:zoom-in;overflow:hidden;}
     .lk-photo img{display:block;width:100%;height:auto;transition:opacity 0.3s;}
     .lk-photo:hover img{opacity:0.92;}
@@ -317,8 +314,8 @@
       .lk-scroll{justify-content:flex-start;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;margin:0 -20px;padding:0 20px;}
       .lk-scroll::-webkit-scrollbar{display:none;}
       .lk-tiers,.lk-swatches{margin-left:auto;margin-right:auto;}
-      .lk-tiers{gap:16px;}
-      .lk-tier{letter-spacing:0.1em;}
+      .lk-tiers{gap:10px;}
+      .lk-tier{font-size:14px;}
       .lk-swatches{gap:16px;margin-top:16px;padding-right:20px;}
       .lk-grid{margin-top:40px;}
       .gal-close{flex-direction:column;align-items:flex-start;}
@@ -330,9 +327,7 @@
       .gal-lb-cap{padding:0 76px 24px;min-height:80px;}
     }
     @media(max-width:700px){
-      .lk-grid{gap:32px;}
-      .lk-row{flex-direction:column;gap:32px;}
-      .lk-item,.lk-row--solo .lk-item.is-landscape,.lk-row--solo .lk-item.is-portrait{flex:none;width:100%;}
+      .lk-row,.lk-row--flip{grid-template-columns:1fr;}
       .lk-cap{margin-top:10px;}
     }
   </style>
@@ -446,7 +441,6 @@ src="https://www.facebook.com/tr?id=1472955013947840&ev=PageView&noscript=1"
 <section class="gal-section">
   <div class="gal-wrap">
     <h1 class="gal-title">Made for Life After Hours.</h1>
-    <p class="gal-sub">Three sizes. Six colorways.</p>
 
     <div class="lk-filters">
       <div class="lk-scroll"><div class="lk-tiers" id="lkTiers" role="group" aria-label="Filter by pool size"></div></div>
@@ -482,9 +476,9 @@ src="https://www.facebook.com/tr?id=1472955013947840&ev=PageView&noscript=1"
    url:         the Cloudinary URL of the original image
    tier:        "Private" | "Social" | "Gathering" | null (untagged)
    colorway:    "Ivory" | "Sand" | "Agave" | "Clementine" | "Sky Blue" | "Slate" | null
-   orientation: "landscape" (shown large, 3:2) | "portrait" (shown smaller, 4:5)
+   orientation: "landscape" | "portrait": in each pair the landscape takes the large slot
    alt:         describe the tier, colorway and what's shown
-   The grid pairs each landscape with the next portrait, alternating sides.
+   Photos fill rows in pairs (large 7/12 + small 5/12, alternating sides); an odd last photo spans the full width.
    ===================================================================== */
 var GALLERY_PHOTOS = [
   { url: "https://res.cloudinary.com/dueqxh9bo/image/upload/v1794599331/Sky_Blue_Gathering_Drone_2_mc82gi.jpg", tier: "Gathering", colorway: "Sky Blue", orientation: "landscape", alt: "Aerial view of a Gathering pool in the Sky Blue colorway, framed by white coping and square pavers set in artificial turf, built by After Hours Pool Co. in the Phoenix area" },
@@ -504,7 +498,12 @@ var GALLERY_PHOTOS = [
     ["Sky Blue",   "v1780158887/sky_blue_iwpq3e.png",   170, 640, 300],
     ["Slate",      "v1780158887/slate_vdqcjo.png",      240, 620, 240]
   ];
-  var SHAPE = { landscape: { ar: "3:2", r: 1.5 }, portrait: { ar: "4:5", r: 0.8 } };
+  /* Slot crops: a 7:5 column split makes a 3:2 large and a 15:14 small photo exactly the same height */
+  var SLOT = {
+    large: { ar: "3:2",   r: 1.5,     sizes: "(min-width: 701px) min(calc((100vw - 104px) * 0.5834), 710px), calc(100vw - 40px)" },
+    small: { ar: "15:14", r: 15 / 14, sizes: "(min-width: 701px) min(calc((100vw - 104px) * 0.4167), 507px), calc(100vw - 40px)" },
+    full:  { ar: "2:1",   r: 2,       sizes: "(min-width: 701px) min(calc(100vw - 80px), 1240px), calc(100vw - 40px)" }
+  };
   var photos = GALLERY_PHOTOS.map(function (p) {
     p.orientation = p.orientation === "portrait" ? "portrait" : "landscape";
     return p;
@@ -540,7 +539,7 @@ var GALLERY_PHOTOS = [
       var img = document.createElement("img");
       var crop = "c_crop,x_" + c[2] + ",y_" + c[3] + ",w_" + c[4] + ",h_" + c[4] + "/c_fill,w_96,h_96/r_max/f_auto,q_auto";
       img.src = SWATCH + crop + "/" + c[1];
-      img.alt = ""; img.width = 36; img.height = 36; img.decoding = "async";
+      img.alt = ""; img.width = 40; img.height = 40; img.decoding = "async";
       chip.appendChild(img);
     }
     var name = document.createElement("span");
@@ -555,20 +554,17 @@ var GALLERY_PHOTOS = [
 
   /* Grid */
   var grid = document.getElementById("lkGrid"), drawn = 0;
-  function figure(p) {
-    var s = SHAPE[p.orientation];
+  function figure(p, slot) {
+    var s = SLOT[slot];
     var fig = document.createElement("figure");
-    fig.className = "lk-item is-" + p.orientation;
-    fig.style.setProperty("--ar", s.r);
+    fig.className = "lk-item is-" + slot;
     fig.dataset.tier = p.tier || ""; fig.dataset.colorway = p.colorway || "";
     var b = document.createElement("button");
     b.type = "button"; b.className = "lk-photo";
     b.setAttribute("aria-label", "Open photo: " + p.alt);
     var img = document.createElement("img");
     var crop = "c_fill,g_auto,ar_" + s.ar + ",f_auto,q_auto";
-    img.sizes = p.orientation === "landscape"
-      ? "(min-width: 701px) min(calc((100vw - 104px) * 0.652), 800px), calc(100vw - 40px)"
-      : "(min-width: 701px) min(calc((100vw - 104px) * 0.348), 430px), calc(100vw - 40px)";
+    img.sizes = s.sizes;
     img.srcset = [400, 600, 800, 1200, 1600].map(function (w) { return cld(p.url, crop + ",w_" + w) + " " + w + "w"; }).join(", ");
     img.src = cld(p.url, crop + ",w_800");
     img.alt = p.alt;
@@ -583,14 +579,13 @@ var GALLERY_PHOTOS = [
     if (cap) { var fc = document.createElement("figcaption"); fc.className = "lk-cap"; fc.textContent = cap; fig.appendChild(fc); }
     return fig;
   }
-  function rows(list) {   // pair each landscape with the next portrait; alternate which side leads
-    var L = list.filter(function (p) { return p.orientation === "landscape"; });
-    var P = list.filter(function (p) { return p.orientation === "portrait"; });
+  function rows(list) {   // pairs in order; the landscape (or the first) takes the large slot
     var out = [];
-    while (L.length || P.length) {
-      if (L.length && P.length) { var l = L.shift(), q = P.shift(); out.push(out.length % 2 ? [q, l] : [l, q]); }
-      else if (L.length) out.push([L.shift()]);
-      else out.push(P.splice(0, 3));
+    for (var i = 0; i < list.length; i += 2) {
+      var a = list[i], b = list[i + 1];
+      if (!b) { out.push({ full: a }); break; }
+      var large = (b.orientation === "landscape" && a.orientation !== "landscape") ? b : a;
+      out.push({ large: large, small: large === a ? b : a });
     }
     return out;
   }
@@ -599,11 +594,16 @@ var GALLERY_PHOTOS = [
       return (state.tier === "All" || p.tier === state.tier) && (state.colorway === "All" || p.colorway === state.colorway);
     });
     grid.innerHTML = ""; drawn = 0; visible = [];
-    rows(list).forEach(function (r, i) {
-      var row = document.createElement("div");
-      row.className = "lk-row" + (r.length === 1 || r.every(function (p) { return p.orientation === "portrait"; }) ? " lk-row--solo" : "");
-      if (row.classList.contains("lk-row--solo") && i % 2) row.classList.add("lk-row--end");
-      r.forEach(function (p) { row.appendChild(figure(p)); visible.push(p); });
+    var pairs = 0;
+    rows(list).forEach(function (r) {
+      var row = document.createElement("div"), order;
+      if (r.full) { row.className = "lk-row lk-row--full"; order = [[r.full, "full"]]; }
+      else {
+        var flip = pairs++ % 2 === 1;           // alternate which side the large photo is on
+        row.className = "lk-row" + (flip ? " lk-row--flip" : "");
+        order = flip ? [[r.small, "small"], [r.large, "large"]] : [[r.large, "large"], [r.small, "small"]];
+      }
+      order.forEach(function (o) { row.appendChild(figure(o[0], o[1])); visible.push(o[0]); });
       grid.appendChild(row);
     });
     document.getElementById("lkEmpty").hidden = list.length > 0;
