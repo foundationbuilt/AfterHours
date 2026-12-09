@@ -282,12 +282,13 @@
     .lk-empty{margin:56px 0 0;text-align:center;font-family:"DM Sans",sans-serif;font-size:16px;color:rgba(28,15,6,0.65);}
     .lk-empty button{min-height:44px;padding:0 4px;border:0;background:none;font:inherit;color:#C4521E;text-decoration:underline;cursor:pointer;}
 
-    /* Closing row */
-    .gal-close{display:flex;align-items:center;justify-content:space-between;gap:24px 40px;margin-top:48px;padding-top:48px;border-top:1px solid rgba(28,15,6,0.15);}
-    .gal-close-line{font-family:"Courier Prime",monospace;font-weight:700;font-size:23px;line-height:1.3;color:#1C0F06;margin:0;}
-    .gal-close .btn-fill{display:inline-block;background:#C4521E;color:#F3EBE1;padding:15px 38px;font-size:13px;font-weight:500;letter-spacing:0.18em;text-transform:uppercase;text-decoration:none;border-radius:100px;transition:opacity 0.2s;font-family:"DM Sans",sans-serif;}
-    .gal-close .btn-fill:hover{opacity:0.85;}
-    .gal-close .btn-fill{flex-shrink:0;}
+    /* Closing CTA band */
+    .gal-cta{background:#EADFCF;padding:56px 40px;text-align:center;}
+    .gal-cta-title{font-family:"Courier Prime",monospace;font-weight:700;font-size:34px;line-height:1.2;color:#1C0F06;margin:0;text-wrap:balance;}
+    .gal-cta-sub{font-family:"DM Sans",sans-serif;font-weight:400;font-size:18px;line-height:1.5;color:rgba(28,15,6,0.65);margin:12px 0 0;}
+    .gal-cta-btn{margin:24px 0 0;}
+    .gal-cta .btn-fill{display:inline-block;background:#C4521E;color:#F3EBE1;padding:15px 38px;font-size:13px;font-weight:500;letter-spacing:0.18em;text-transform:uppercase;text-decoration:none;border-radius:100px;transition:opacity 0.2s;font-family:"DM Sans",sans-serif;}
+    .gal-cta .btn-fill:hover{opacity:0.85;}
 
     /* Lightbox */
     .gal-lb{position:fixed;inset:0;width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:rgba(28,15,6,0.94);color:#F3EBE1;overflow:hidden;}
@@ -318,8 +319,7 @@
       .lk-tier{font-size:14px;}
       .lk-swatches{gap:16px;margin-top:16px;padding-right:20px;}
       .lk-grid{margin-top:40px;}
-      .gal-close{flex-direction:column;align-items:flex-start;}
-      .gal-close .btn-fill{display:block;width:100%;text-align:center;}
+      .gal-cta{padding:56px 20px;}
       .gal-lb-stage{padding:64px 12px 12px;}
       .gal-lb-prev,.gal-lb-next{top:auto;bottom:16px;transform:none;}
       .gal-lb-prev{left:16px;}
@@ -450,11 +450,14 @@ src="https://www.facebook.com/tr?id=1472955013947840&ev=PageView&noscript=1"
     <div class="lk-grid" id="lkGrid" aria-live="polite"></div>
     <p class="lk-empty" id="lkEmpty" hidden>No photographs in this combination yet. <button type="button" id="lkReset">View all pools</button></p>
 
-    <div class="gal-close">
-      <p class="gal-close-line">Every pool you see here starts at $45,000.</p>
-      <a class="btn-fill" href="/pools">Build Your Pool</a>
-    </div>
   </div>
+</section>
+
+<!-- CLOSING CTA -->
+<section class="gal-cta">
+  <h2 class="gal-cta-title">See Something You Like?</h2>
+  <p class="gal-cta-sub">Let&rsquo;s talk about bringing it to your backyard.</p>
+  <p class="gal-cta-btn"><a class="btn-fill" href="/contact">Let&rsquo;s Talk &rarr;</a></p>
 </section>
 </main>
 
