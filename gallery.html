@@ -253,18 +253,10 @@
     .gal-sub{font-family:"DM Sans",sans-serif;font-size:20px;font-weight:400;line-height:1.6;color:rgba(28,15,6,0.65);text-align:center;margin:0 auto;max-width:560px;}
     .gal-sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;}
 
-    /* Featured: editorial spread */
-    .gal-featured{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px;margin-top:64px;}
     .gal-tile{position:relative;display:block;width:100%;margin:0;padding:0;border:0;background:#EADFCF;border-radius:4px;overflow:hidden;cursor:zoom-in;}
     .gal-tile img{display:block;width:100%;height:100%;object-fit:cover;transition:transform 0.5s ease;}
     .gal-tile:hover img{transform:scale(1.02);}
     .gal-tile:focus-visible{outline:2px solid #C4521E;outline-offset:3px;}
-    .gal-featured .gal-tile{height:100%;}
-    .gal-featured .gal-f1{grid-column:1 / 9;grid-row:1 / 3;}
-    .gal-featured .gal-f2{grid-column:9 / 13;grid-row:1;aspect-ratio:4/3;}
-    .gal-featured .gal-f3{grid-column:9 / 13;grid-row:2;aspect-ratio:4/3;}
-    .gal-featured .gal-f4{grid-column:1 / 13;grid-row:3;aspect-ratio:3/1;}
-    .gal-featured .gal-f1 img{position:absolute;inset:0;}
 
     /* Filters */
     .gal-filters{display:flex;flex-direction:column;gap:16px;margin-bottom:48px;}
@@ -316,10 +308,6 @@
     @media(max-width:900px){
       .gal-section{padding:72px 20px;}
       .gal-section.gal-head{padding-top:136px;}
-      .gal-featured{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:40px;}
-      .gal-featured .gal-f1{grid-column:1 / 3;grid-row:auto;aspect-ratio:4/3;}
-      .gal-featured .gal-f2,.gal-featured .gal-f3{grid-column:auto;grid-row:auto;aspect-ratio:1/1;}
-      .gal-featured .gal-f4{grid-column:1 / 3;grid-row:auto;aspect-ratio:16/9;}
       .gal-filters{margin-bottom:32px;}
       .gal-filter{flex-direction:column;align-items:stretch;gap:8px;}
       .gal-filter-label{flex:none;}
@@ -444,13 +432,11 @@ src="https://www.facebook.com/tr?id=1472955013947840&ev=PageView&noscript=1"
 
 <main class="gal-page">
 
-<!-- HEADER + FEATURED -->
+<!-- HEADER -->
 <section class="gal-section gal-head" style="background:#F3EBE1;">
   <div class="gal-wrap">
     <h1 class="gal-title">Made for Life After Hours.</h1>
     <p class="gal-sub">Three sizes. Six colorways.</p>
-    <h2 class="gal-sr">Featured photography</h2>
-    <div class="gal-featured" id="galFeatured"></div>
   </div>
 </section>
 
@@ -503,15 +489,14 @@ src="https://www.facebook.com/tr?id=1472955013947840&ev=PageView&noscript=1"
    tier:     "Private" | "Social" | "Gathering" | null (untagged)
    colorway: "Ivory" | "Dune" | "Agave" | "Sky" | "Clementine" | "Slate" | null
    alt:      describe tier, colorway and what's shown
-   featured: true to include in the featured spread (first 4 are used)
    shape:    optional grid crop, e.g. "4:5", "1:1" (omit to keep the original shape)
    w, h:     original pixel size (prevents layout shift)
    ===================================================================== */
 var GALLERY_PHOTOS = [
-  { src: "v1794599331/Sky_Blue_Gathering_Drone_2_mc82gi.jpg", w: 3000, h: 1999, tier: "Gathering", colorway: "Sky",   featured: true,  alt: "Aerial view of a Gathering pool in the Sky colorway, framed by white coping and square pavers set in artificial turf, built by After Hours Pool Co. in the Phoenix area" },
-  { src: "v1794599308/Agave_Gathering_Drone_1_umg7j3.jpg",    w: 3000, h: 1999, tier: "Gathering", colorway: "Agave", featured: true,  alt: "Aerial view of a Gathering pool in the Agave colorway with white coping and a wide entry step, set in artificial turf inside a fenced Phoenix-area backyard" },
-  { src: "v1794599327/Private_Sand_Drone_2_yvhzdw.jpg",      w: 3000, h: 1999, tier: "Private",   colorway: "Dune",  featured: true,  shape: "1:1", alt: "Aerial view of a Private pool in the Dune colorway with a lounge chair on the tanning ledge, a paver surround and an outdoor seating area, built by After Hours Pool Co." },
-  { src: "v1794599329/Sky_Blue_Closeup_Tile_3_iwzlbc.jpg",   w: 3000, h: 2071, tier: null,        colorway: "Sky",   featured: true,  shape: "4:5", alt: "Close-up of Sky colorway waterline tile at dusk, with the backyard fence and patio reflected in the water, on a pool built by After Hours Pool Co." }
+  { src: "v1794599331/Sky_Blue_Gathering_Drone_2_mc82gi.jpg", w: 3000, h: 1999, tier: "Gathering", colorway: "Sky",   alt: "Aerial view of a Gathering pool in the Sky colorway, framed by white coping and square pavers set in artificial turf, built by After Hours Pool Co. in the Phoenix area" },
+  { src: "v1794599308/Agave_Gathering_Drone_1_umg7j3.jpg",    w: 3000, h: 1999, tier: "Gathering", colorway: "Agave", alt: "Aerial view of a Gathering pool in the Agave colorway with white coping and a wide entry step, set in artificial turf inside a fenced Phoenix-area backyard" },
+  { src: "v1794599327/Private_Sand_Drone_2_yvhzdw.jpg",      w: 3000, h: 1999, tier: "Private",   colorway: "Dune",  shape: "1:1", alt: "Aerial view of a Private pool in the Dune colorway with a lounge chair on the tanning ledge, a paver surround and an outdoor seating area, built by After Hours Pool Co." },
+  { src: "v1794599329/Sky_Blue_Closeup_Tile_3_iwzlbc.jpg",   w: 3000, h: 2071, tier: null,        colorway: "Sky",   shape: "4:5", alt: "Close-up of Sky colorway waterline tile at dusk, with the backyard fence and patio reflected in the water, on a pool built by After Hours Pool Co." }
 ];
 
 (function () {
@@ -551,31 +536,16 @@ var GALLERY_PHOTOS = [
     return b;
   }
 
-  /* Featured spread */
-  var featured = photos.filter(function (p) { return p.featured; }).slice(0, 4);
-  var fWrap = document.getElementById("galFeatured");
-  var fSizes = [
-    "(min-width: 901px) min(calc((100vw - 80px) * 0.66), 820px), 100vw",
-    "(min-width: 901px) min(calc((100vw - 80px) * 0.33), 400px), 50vw",
-    "(min-width: 901px) min(calc((100vw - 80px) * 0.33), 400px), 50vw",
-    "(min-width: 901px) min(calc(100vw - 80px), 1240px), 100vw"
-  ];
-  featured.forEach(function (p, k) {
-    var b = tile(p, "gal-f" + (k + 1), function () { return featured; });
-    b.appendChild(makeImg(p, { widths: [600, 900, 1300, 1800, 2400], fallback: 1300, sizes: fSizes[k], eager: k < 3 }));
-    fWrap.appendChild(b);
-  });
-
   /* Grid */
   var grid = document.getElementById("galGrid");
-  photos.forEach(function (p) {
+  photos.forEach(function (p, k) {
     var fig = document.createElement("figure");
     fig.className = "gal-item";
     fig.dataset.tier = p.tier || "";
     fig.dataset.colorway = p.colorway || "";
     var b = tile(p, "", function () { return visible; });
     b.appendChild(makeImg(p, { shape: p.shape, widths: [400, 600, 800, 1200], fallback: 800,
-      sizes: "(min-width: 1024px) min(calc((100vw - 128px) / 3), 400px), (min-width: 600px) calc((100vw - 104px) / 2), calc(100vw - 40px)" }));
+      sizes: "(min-width: 1024px) min(calc((100vw - 128px) / 3), 400px), (min-width: 600px) calc((100vw - 104px) / 2), calc(100vw - 40px)", eager: k < 3 }));
     fig.appendChild(b);
     p.el = fig;
     grid.appendChild(fig);
