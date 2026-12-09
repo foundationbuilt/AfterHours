@@ -277,12 +277,13 @@
     .gal-empty{font-family:"DM Sans",sans-serif;font-size:16px;color:rgba(28,15,6,0.65);text-align:center;padding:48px 0;}
     .gal-empty button{background:none;border:0;padding:0 4px;min-height:44px;font:inherit;color:#C4521E;text-decoration:underline;cursor:pointer;}
 
-    /* Closing CTA */
-    .gal-cta{text-align:center;}
-    .gal-cta h2{margin-bottom:32px;}
-    .gal-cta .btn-fill{display:inline-block;background:#C4521E;color:#F3EBE1;padding:15px 38px;font-size:13px;font-weight:500;letter-spacing:0.18em;text-transform:uppercase;text-decoration:none;border-radius:100px;transition:opacity 0.2s;font-family:"DM Sans",sans-serif;}
-    .gal-cta .btn-fill:hover{opacity:0.85;}
-    .gal-page h2{font-family:"Courier Prime",monospace!important;font-weight:700!important;font-style:normal!important;font-size:clamp(40px,4.5vw,60px);color:#1C0F06;line-height:1.1;}
+    /* Closing row */
+    .gal-section.gal-grid-section{padding-bottom:48px;}
+    .gal-close{display:flex;align-items:center;justify-content:space-between;gap:24px 40px;margin-top:48px;padding-top:48px;border-top:1px solid rgba(28,15,6,0.15);}
+    .gal-close-line{font-family:"Courier Prime",monospace;font-weight:700;font-size:23px;line-height:1.3;color:#1C0F06;margin:0;}
+    .gal-close .btn-fill{display:inline-block;background:#C4521E;color:#F3EBE1;padding:15px 38px;font-size:13px;font-weight:500;letter-spacing:0.18em;text-transform:uppercase;text-decoration:none;border-radius:100px;transition:opacity 0.2s;font-family:"DM Sans",sans-serif;}
+    .gal-close .btn-fill:hover{opacity:0.85;}
+    .gal-close .btn-fill{flex-shrink:0;}
 
     /* Lightbox */
     .gal-lb{position:fixed;inset:0;width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:rgba(28,15,6,0.94);color:#F3EBE1;overflow:hidden;}
@@ -307,6 +308,9 @@
     }
     @media(max-width:900px){
       .gal-section{padding:72px 20px;}
+      .gal-section.gal-grid-section{padding-bottom:48px;}
+      .gal-close{flex-direction:column;align-items:flex-start;}
+      .gal-close .btn-fill{display:block;width:100%;text-align:center;}
       .gal-section.gal-head{padding-top:136px;}
       .gal-filters{margin-bottom:32px;}
       .gal-filter{flex-direction:column;align-items:stretch;gap:8px;}
@@ -322,6 +326,7 @@
     @media(max-width:599px){
       .gal-grid{column-count:1;}
       .gal-grid .gal-item{margin-bottom:16px;}
+      .gal-close{margin-top:32px;} /* one column keeps the last photo's 16px margin; multi-column drops it */
     }
   </style>
   <script type="application/ld+json">
@@ -441,7 +446,7 @@ src="https://www.facebook.com/tr?id=1472955013947840&ev=PageView&noscript=1"
 </section>
 
 <!-- FILTERS + GRID -->
-<section class="gal-section" style="background:#EADFCF;">
+<section class="gal-section gal-grid-section" style="background:#EADFCF;">
   <div class="gal-wrap">
     <h2 class="gal-sr">All photos</h2>
     <div class="gal-filters">
@@ -457,14 +462,10 @@ src="https://www.facebook.com/tr?id=1472955013947840&ev=PageView&noscript=1"
     <p class="gal-count" id="galCount" aria-live="polite"></p>
     <div class="gal-grid" id="galGrid"></div>
     <p class="gal-empty" id="galEmpty" hidden>No photos for this combination yet. <button type="button" id="galReset">Show all photos</button></p>
-  </div>
-</section>
-
-<!-- CLOSING CTA -->
-<section class="gal-section gal-cta" style="background:#F3EBE1;">
-  <div class="gal-wrap">
-    <h2>Find Your Pool</h2>
-    <a class="btn-fill" href="/pools">Build Your Pool</a>
+    <div class="gal-close">
+      <p class="gal-close-line">Every pool you see here starts at $45,000.</p>
+      <a class="btn-fill" href="/pools">Build Your Pool</a>
+    </div>
   </div>
 </section>
 
