@@ -52,11 +52,11 @@
 
 ## Key Pages
 - Homepage: https://afterhourspoolco.com/
-- Why choose us: https://afterhourspoolco.com/why-us.html
-- Pool tiers and pricing: https://afterhourspoolco.com/pools.html
-- Build process: https://afterhourspoolco.com/our-process.html
-- Materials and finishes: https://afterhourspoolco.com/materials.html
-- FAQ: https://afterhourspoolco.com/faq.html
-- Financing: https://afterhourspoolco.com/financing.html
-- Contact: https://afterhourspoolco.com/contact.html
-- Cost of Building a Pool in Phoenix (Complete Guide): https://afterhourspoolco.com/guides/cost-of-building-a-pool-in-phoenix.html
+- Why choose us: https://afterhourspoolco.com/why-us
+- Pool tiers and pricing: https://afterhourspoolco.com/pools
+- Build process: https://afterhourspoolco.com/our-process
+- Materials and finishes: https://afterhourspoolco.com/materials
+- FAQ: https://afterhourspoolco.com/faq
+- Financing: https://afterhourspoolco.com/financing
+- Contact: https://afterhourspoolco.com/contact
+- Cost of Building a Pool in Phoenix (Complete Guide): https://afterhourspoolco.com/guides/cost-of-building-a-pool-in-phoenix
