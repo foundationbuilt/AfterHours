@@ -245,40 +245,47 @@
     }
   </style>
   <style>
-    /* GALLERY PAGE */
-    .gal-section{padding:96px 40px;}
-    .gal-section.gal-head{padding-top:160px;}
+    /* GALLERY PAGE: architectural lookbook */
+    .gal-section{padding:160px 40px 48px;background:#F3EBE1;}
     .gal-wrap{max-width:1240px;margin:0 auto;}
     .gal-title{font-family:"Courier Prime",monospace;font-weight:700;font-size:clamp(40px,4.5vw,60px);line-height:1.1;color:#1C0F06;text-align:center;margin:0 0 20px;text-wrap:balance;}
     .gal-sub{font-family:"DM Sans",sans-serif;font-size:20px;font-weight:400;line-height:1.6;color:rgba(28,15,6,0.65);text-align:center;margin:0 auto;max-width:560px;}
-    .gal-sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;}
 
-    .gal-tile{position:relative;display:block;width:100%;margin:0;padding:0;border:0;background:#EADFCF;border-radius:4px;overflow:hidden;cursor:zoom-in;}
-    .gal-tile img{display:block;width:100%;height:100%;object-fit:cover;transition:transform 0.5s ease;}
-    .gal-tile:hover img{transform:scale(1.02);}
-    .gal-tile:focus-visible{outline:2px solid #C4521E;outline-offset:3px;}
+    /* Filters: size as a text nav, colorway as swatches */
+    .lk-filters{margin-top:40px;}
+    .lk-scroll{display:flex;justify-content:center;}
+    .lk-tiers{display:flex;gap:40px;}
+    .lk-tier{position:relative;min-height:44px;padding:0;border:0;background:none;cursor:pointer;font-family:"Courier Prime",monospace;font-weight:700;font-size:13px;letter-spacing:0.15em;text-transform:uppercase;white-space:nowrap;color:rgba(28,15,6,0.55);transition:color 0.2s;}
+    .lk-tier::after{content:"";position:absolute;left:0;right:0.15em;bottom:8px;height:1.5px;background:#C4521E;transform:scaleX(0);transform-origin:left;transition:transform 0.25s ease;}
+    .lk-tier:hover:not(:disabled),.lk-tier[aria-pressed="true"]{color:#1C0F06;}
+    .lk-tier[aria-pressed="true"]::after{transform:scaleX(1);}
+    .lk-swatches{display:flex;gap:24px;margin-top:20px;}
+    .lk-swatch{display:flex;flex-direction:column;align-items:center;gap:8px;min-width:56px;padding:4px 0;border:0;background:none;cursor:pointer;}
+    .lk-chip{display:block;width:36px;height:36px;border-radius:50%;box-shadow:0 0 0 1px rgba(28,15,6,0.12);transition:box-shadow 0.2s;}
+    .lk-chip img{display:block;width:100%;height:100%;border-radius:50%;}
+    .lk-chip--all{background:conic-gradient(#F5F0E8 0 60deg,#C9B99A 60deg 120deg,#8FA88A 120deg 180deg,#C4521E 180deg 240deg,#5B8FA8 240deg 300deg,#4A4F54 300deg 360deg);}
+    .lk-swatch-name{font-family:"DM Sans",sans-serif;font-size:12px;line-height:1.2;white-space:nowrap;color:rgba(28,15,6,0.6);transition:color 0.2s;}
+    .lk-swatch:hover:not(:disabled) .lk-swatch-name,.lk-swatch[aria-pressed="true"] .lk-swatch-name{color:#1C0F06;}
+    .lk-swatch[aria-pressed="true"] .lk-chip{box-shadow:0 0 0 3px #F3EBE1,0 0 0 4px #C4521E;}
+    .lk-tier:disabled,.lk-swatch:disabled{opacity:0.35;cursor:default;}
+    .lk-tier:focus-visible,.lk-swatch:focus-visible,.lk-photo:focus-visible{outline:2px solid #C4521E;outline-offset:4px;}
 
-    /* Filters */
-    .gal-filters{display:flex;flex-direction:column;gap:16px;margin-bottom:48px;}
-    .gal-filter{display:flex;align-items:center;gap:20px;min-width:0;}
-    .gal-filter-label{flex:0 0 112px;font-family:"Courier Prime",monospace;font-weight:700;font-size:14px;letter-spacing:0.15em;text-transform:uppercase;color:#1C0F06;margin:0;}
-    .gal-pills{display:flex;gap:10px;flex-wrap:wrap;min-width:0;}
-    .gal-pill{min-height:44px;padding:0 20px;border:1px solid rgba(28,15,6,0.2);border-radius:100px;background:transparent;color:#1C0F06;font-family:"Courier Prime",monospace;font-weight:700;font-size:13px;letter-spacing:0.15em;text-transform:uppercase;cursor:pointer;white-space:nowrap;transition:background 0.2s,color 0.2s,border-color 0.2s;}
-    .gal-pill:hover:not(:disabled){border-color:#C4521E;color:#C4521E;}
-    .gal-pill[aria-pressed="true"],.gal-pill[aria-pressed="true"]:hover{background:#C4521E;border-color:#C4521E;color:#F3EBE1;}
-    .gal-pill:disabled{opacity:0.35;cursor:not-allowed;}
-    .gal-pill:focus-visible{outline:2px solid #C4521E;outline-offset:2px;}
-    .gal-count{font-family:"DM Sans",sans-serif;font-size:14px;color:rgba(28,15,6,0.65);margin:0 0 20px;}
-
-    /* Masonry grid */
-    .gal-grid{column-count:3;column-gap:24px;}
-    .gal-grid .gal-item{break-inside:avoid;margin:0 0 24px;}
-    .gal-grid .gal-item[hidden]{display:none;}
-    .gal-empty{font-family:"DM Sans",sans-serif;font-size:16px;color:rgba(28,15,6,0.65);text-align:center;padding:48px 0;}
-    .gal-empty button{background:none;border:0;padding:0 4px;min-height:44px;font:inherit;color:#C4521E;text-decoration:underline;cursor:pointer;}
+    /* Editorial grid: rows pair a large landscape with a smaller portrait, alternating sides */
+    .lk-grid{display:flex;flex-direction:column;gap:48px;margin-top:56px;}
+    .lk-row{display:flex;gap:24px;align-items:flex-start;}
+    .lk-row--end{justify-content:flex-end;}
+    .lk-item{margin:0;min-width:0;flex:var(--ar) 1 0;}
+    .lk-row--solo .lk-item{flex:none;}
+    .lk-row--solo .lk-item.is-landscape{width:calc((100% - 24px) * 0.652);}
+    .lk-row--solo .lk-item.is-portrait{width:calc((100% - 48px) / 3);}
+    .lk-photo{display:block;width:100%;padding:0;border:0;background:#EADFCF;cursor:zoom-in;overflow:hidden;}
+    .lk-photo img{display:block;width:100%;height:auto;transition:opacity 0.3s;}
+    .lk-photo:hover img{opacity:0.92;}
+    .lk-cap{margin-top:12px;font-family:"Courier Prime",monospace;font-size:12px;line-height:1.4;letter-spacing:0.14em;text-transform:uppercase;color:rgba(28,15,6,0.6);}
+    .lk-empty{margin:56px 0 0;text-align:center;font-family:"DM Sans",sans-serif;font-size:16px;color:rgba(28,15,6,0.65);}
+    .lk-empty button{min-height:44px;padding:0 4px;border:0;background:none;font:inherit;color:#C4521E;text-decoration:underline;cursor:pointer;}
 
     /* Closing row */
-    .gal-section.gal-grid-section{padding-bottom:48px;}
     .gal-close{display:flex;align-items:center;justify-content:space-between;gap:24px 40px;margin-top:48px;padding-top:48px;border-top:1px solid rgba(28,15,6,0.15);}
     .gal-close-line{font-family:"Courier Prime",monospace;font-weight:700;font-size:23px;line-height:1.3;color:#1C0F06;margin:0;}
     .gal-close .btn-fill{display:inline-block;background:#C4521E;color:#F3EBE1;padding:15px 38px;font-size:13px;font-weight:500;letter-spacing:0.18em;text-transform:uppercase;text-decoration:none;border-radius:100px;transition:opacity 0.2s;font-family:"DM Sans",sans-serif;}
@@ -303,30 +310,30 @@
     .gal-lb-count{position:absolute;top:24px;left:24px;font-family:"Courier Prime",monospace;font-size:14px;letter-spacing:0.1em;color:rgba(243,235,225,0.8);}
     html.gal-lock{overflow:hidden;}
 
-    @media(max-width:1023px){
-      .gal-grid{column-count:2;}
-    }
     @media(max-width:900px){
-      .gal-section{padding:72px 20px;}
-      .gal-section.gal-grid-section{padding-bottom:48px;}
+      .gal-section{padding:136px 20px 48px;}
+      .lk-filters{margin-top:32px;}
+      /* selectors scroll sideways, edge to edge, when they don't fit */
+      .lk-scroll{justify-content:flex-start;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;margin:0 -20px;padding:0 20px;}
+      .lk-scroll::-webkit-scrollbar{display:none;}
+      .lk-tiers,.lk-swatches{margin-left:auto;margin-right:auto;}
+      .lk-tiers{gap:16px;}
+      .lk-tier{letter-spacing:0.1em;}
+      .lk-swatches{gap:16px;margin-top:16px;padding-right:20px;}
+      .lk-grid{margin-top:40px;}
       .gal-close{flex-direction:column;align-items:flex-start;}
       .gal-close .btn-fill{display:block;width:100%;text-align:center;}
-      .gal-section.gal-head{padding-top:136px;}
-      .gal-filters{margin-bottom:32px;}
-      .gal-filter{flex-direction:column;align-items:stretch;gap:8px;}
-      .gal-filter-label{flex:none;}
-      .gal-pills{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;margin:0 -20px;padding:0 20px 2px;scroll-padding:0 20px;}
-      .gal-pills::-webkit-scrollbar{display:none;}
       .gal-lb-stage{padding:64px 12px 12px;}
       .gal-lb-prev,.gal-lb-next{top:auto;bottom:16px;transform:none;}
       .gal-lb-prev{left:16px;}
       .gal-lb-next{right:16px;}
       .gal-lb-cap{padding:0 76px 24px;min-height:80px;}
     }
-    @media(max-width:599px){
-      .gal-grid{column-count:1;}
-      .gal-grid .gal-item{margin-bottom:16px;}
-      .gal-close{margin-top:32px;} /* one column keeps the last photo's 16px margin; multi-column drops it */
+    @media(max-width:700px){
+      .lk-grid{gap:32px;}
+      .lk-row{flex-direction:column;gap:32px;}
+      .lk-item,.lk-row--solo .lk-item.is-landscape,.lk-row--solo .lk-item.is-portrait{flex:none;width:100%;}
+      .lk-cap{margin-top:10px;}
     }
   </style>
   <script type="application/ld+json">
@@ -436,39 +443,25 @@ src="https://www.facebook.com/tr?id=1472955013947840&ev=PageView&noscript=1"
 </nav>
 
 <main class="gal-page">
-
-<!-- HEADER -->
-<section class="gal-section gal-head" style="background:#F3EBE1;">
+<section class="gal-section">
   <div class="gal-wrap">
     <h1 class="gal-title">Made for Life After Hours.</h1>
     <p class="gal-sub">Three sizes. Six colorways.</p>
-  </div>
-</section>
 
-<!-- FILTERS + GRID -->
-<section class="gal-section gal-grid-section" style="background:#EADFCF;">
-  <div class="gal-wrap">
-    <h2 class="gal-sr">All photos</h2>
-    <div class="gal-filters">
-      <div class="gal-filter" role="group" aria-labelledby="galSizeLabel">
-        <p class="gal-filter-label" id="galSizeLabel">Pool size</p>
-        <div class="gal-pills" id="galTierPills"></div>
-      </div>
-      <div class="gal-filter" role="group" aria-labelledby="galColorLabel">
-        <p class="gal-filter-label" id="galColorLabel">Colorway</p>
-        <div class="gal-pills" id="galColorPills"></div>
-      </div>
+    <div class="lk-filters">
+      <div class="lk-scroll"><div class="lk-tiers" id="lkTiers" role="group" aria-label="Filter by pool size"></div></div>
+      <div class="lk-scroll"><div class="lk-swatches" id="lkSwatches" role="group" aria-label="Filter by colorway"></div></div>
     </div>
-    <p class="gal-count" id="galCount" aria-live="polite"></p>
-    <div class="gal-grid" id="galGrid"></div>
-    <p class="gal-empty" id="galEmpty" hidden>No photos for this combination yet. <button type="button" id="galReset">Show all photos</button></p>
+
+    <div class="lk-grid" id="lkGrid" aria-live="polite"></div>
+    <p class="lk-empty" id="lkEmpty" hidden>No photographs in this combination yet. <button type="button" id="lkReset">View all pools</button></p>
+
     <div class="gal-close">
       <p class="gal-close-line">Every pool you see here starts at $45,000.</p>
       <a class="btn-fill" href="/pools">Build Your Pool</a>
     </div>
   </div>
 </section>
-
 </main>
 
 <!-- LIGHTBOX -->
@@ -485,127 +478,158 @@ src="https://www.facebook.com/tr?id=1472955013947840&ev=PageView&noscript=1"
 
 <script>
 /* =====================================================================
-   GALLERY PHOTOS: add a new photo by adding one line to this array.
-   src:      Cloudinary path after /upload/ (version/public_id.ext)
-   tier:     "Private" | "Social" | "Gathering" | null (untagged)
-   colorway: "Ivory" | "Dune" | "Agave" | "Sky" | "Clementine" | "Slate" | null
-   alt:      describe tier, colorway and what's shown
-   shape:    optional grid crop, e.g. "4:5", "1:1" (omit to keep the original shape)
-   w, h:     original pixel size (prevents layout shift)
+   GALLERY PHOTOS: add a photo by adding one line to this array.
+   url:         the Cloudinary URL of the original image
+   tier:        "Private" | "Social" | "Gathering" | null (untagged)
+   colorway:    "Ivory" | "Sand" | "Agave" | "Clementine" | "Sky Blue" | "Slate" | null
+   orientation: "landscape" (shown large, 3:2) | "portrait" (shown smaller, 4:5)
+   alt:         describe the tier, colorway and what's shown
+   The grid pairs each landscape with the next portrait, alternating sides.
    ===================================================================== */
 var GALLERY_PHOTOS = [
-  { src: "v1794599331/Sky_Blue_Gathering_Drone_2_mc82gi.jpg", w: 3000, h: 1999, tier: "Gathering", colorway: "Sky",   alt: "Aerial view of a Gathering pool in the Sky colorway, framed by white coping and square pavers set in artificial turf, built by After Hours Pool Co. in the Phoenix area" },
-  { src: "v1794599308/Agave_Gathering_Drone_1_umg7j3.jpg",    w: 3000, h: 1999, tier: "Gathering", colorway: "Agave", alt: "Aerial view of a Gathering pool in the Agave colorway with white coping and a wide entry step, set in artificial turf inside a fenced Phoenix-area backyard" },
-  { src: "v1794599327/Private_Sand_Drone_2_yvhzdw.jpg",      w: 3000, h: 1999, tier: "Private",   colorway: "Dune",  shape: "1:1", alt: "Aerial view of a Private pool in the Dune colorway with a lounge chair on the tanning ledge, a paver surround and an outdoor seating area, built by After Hours Pool Co." },
-  { src: "v1794599329/Sky_Blue_Closeup_Tile_3_iwzlbc.jpg",   w: 3000, h: 2071, tier: null,        colorway: "Sky",   shape: "4:5", alt: "Close-up of Sky colorway waterline tile at dusk, with the backyard fence and patio reflected in the water, on a pool built by After Hours Pool Co." }
+  { url: "https://res.cloudinary.com/dueqxh9bo/image/upload/v1794599331/Sky_Blue_Gathering_Drone_2_mc82gi.jpg", tier: "Gathering", colorway: "Sky Blue", orientation: "landscape", alt: "Aerial view of a Gathering pool in the Sky Blue colorway, framed by white coping and square pavers set in artificial turf, built by After Hours Pool Co. in the Phoenix area" },
+  { url: "https://res.cloudinary.com/dueqxh9bo/image/upload/v1794599327/Private_Sand_Drone_2_yvhzdw.jpg",      tier: "Private",   colorway: "Sand",     orientation: "portrait",  alt: "Aerial view of a Private pool in the Sand colorway with a lounge chair on the tanning ledge, a paver surround and an outdoor seating area, built by After Hours Pool Co." },
+  { url: "https://res.cloudinary.com/dueqxh9bo/image/upload/v1794599329/Sky_Blue_Closeup_Tile_3_iwzlbc.jpg",   tier: null,        colorway: "Sky Blue", orientation: "portrait",  alt: "Close-up of Sky Blue colorway waterline tile at dusk, with the backyard fence and patio reflected in the water, on a pool built by After Hours Pool Co." },
+  { url: "https://res.cloudinary.com/dueqxh9bo/image/upload/v1794599308/Agave_Gathering_Drone_1_umg7j3.jpg",    tier: "Gathering", colorway: "Agave",    orientation: "landscape", alt: "Aerial view of a Gathering pool in the Agave colorway with white coping and a wide entry step, set in artificial turf inside a fenced Phoenix-area backyard" }
 ];
 
 (function () {
-  var CDN = "https://res.cloudinary.com/dueqxh9bo/image/upload/";
-  var TIERS = ["Private", "Social", "Gathering"];
-  var COLORWAYS = ["Ivory", "Dune", "Agave", "Sky", "Clementine", "Slate"];
-  var photos = GALLERY_PHOTOS.map(function (p, i) { p.i = i; return p; });
+  var TIERS = [["All", "All Pools"], ["Private", "Private"], ["Social", "Social"], ["Gathering", "Gathering"]];
+  var SWATCH = "https://res.cloudinary.com/dueqxh9bo/image/upload/";
+  var COLORWAYS = [   // name, swatch board crop on the waterline tile (x, y, size) -> circle
+    ["Ivory",      "v1780158887/ivory_gx74ih.png",      150, 600, 300],
+    ["Sand",       "v1780158887/sand_fbd6s2.png",       170, 650, 300],
+    ["Agave",      "v1780158887/agave_ot0nky.png",      100, 700, 300],
+    ["Clementine", "v1780158887/clementine_fq4z7k.png", 200, 400, 330],
+    ["Sky Blue",   "v1780158887/sky_blue_iwpq3e.png",   170, 640, 300],
+    ["Slate",      "v1780158887/slate_vdqcjo.png",      240, 620, 240]
+  ];
+  var SHAPE = { landscape: { ar: "3:2", r: 1.5 }, portrait: { ar: "4:5", r: 0.8 } };
+  var photos = GALLERY_PHOTOS.map(function (p) {
+    p.orientation = p.orientation === "portrait" ? "portrait" : "landscape";
+    return p;
+  });
   var state = { tier: "All", colorway: "All" };
-  var visible = [];      // photos currently shown in the grid, in grid order
-  var lbList = [], lbPos = 0, lbReturn = null;
+  var visible = [];
 
-  function url(p, t) { return CDN + t + "/" + p.src; }
-  function ratio(shape) { var s = shape.split(":"); return +s[1] / +s[0]; }
-  function srcset(p, widths, crop) {
-    return widths.map(function (w) { return url(p, crop + "f_auto,q_auto,w_" + w) + " " + w + "w"; }).join(", ");
+  function cld(u, t) { return u.replace("/upload/", "/upload/" + t + "/"); }
+  function caption(p) { return [p.tier, p.colorway].filter(Boolean).join(" · "); }
+  function has(key, val) { return val === "All" || photos.some(function (p) { return p[key] === val; }); }
+  function press(group, val) {
+    group.querySelectorAll("button").forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.value === val ? "true" : "false"); });
   }
-  function makeImg(p, opts) {
-    var img = document.createElement("img");
-    var crop = opts.shape ? "c_fill,g_auto,ar_" + opts.shape + "," : "";
-    img.sizes = opts.sizes;
-    img.srcset = srcset(p, opts.widths, crop);
-    img.src = url(p, crop + "f_auto,q_auto,w_" + opts.fallback);
-    img.alt = p.alt;
-    img.width = opts.shape ? 1000 : p.w;
-    img.height = opts.shape ? Math.round(1000 * ratio(opts.shape)) : p.h;
-    img.loading = opts.eager ? "eager" : "lazy";
-    img.decoding = "async";
-    if (opts.eager) img.setAttribute("fetchpriority", "high");
-    return img;
-  }
-  function tile(p, cls, list) {
+
+  /* Size nav */
+  var tierBox = document.getElementById("lkTiers");
+  TIERS.forEach(function (t) {
     var b = document.createElement("button");
-    b.type = "button";
-    b.className = "gal-tile " + (cls || "");
-    b.setAttribute("aria-label", "Open photo: " + p.alt);
-    b.addEventListener("click", function () { openLightbox(list(), p, b); });
-    return b;
-  }
+    b.type = "button"; b.className = "lk-tier"; b.dataset.value = t[0]; b.textContent = t[1];
+    if (!has("tier", t[0])) { b.disabled = true; b.title = "Photos coming soon"; }
+    b.addEventListener("click", function () { state.tier = t[0]; press(tierBox, t[0]); render(); });
+    tierBox.appendChild(b);
+  });
+
+  /* Colorway swatches */
+  var swBox = document.getElementById("lkSwatches");
+  [["All"]].concat(COLORWAYS).forEach(function (c) {
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "lk-swatch"; b.dataset.value = c[0];
+    var chip = document.createElement("span");
+    chip.className = "lk-chip" + (c[0] === "All" ? " lk-chip--all" : "");
+    if (c[0] !== "All") {
+      var img = document.createElement("img");
+      var crop = "c_crop,x_" + c[2] + ",y_" + c[3] + ",w_" + c[4] + ",h_" + c[4] + "/c_fill,w_96,h_96/r_max/f_auto,q_auto";
+      img.src = SWATCH + crop + "/" + c[1];
+      img.alt = ""; img.width = 36; img.height = 36; img.decoding = "async";
+      chip.appendChild(img);
+    }
+    var name = document.createElement("span");
+    name.className = "lk-swatch-name"; name.textContent = c[0];
+    b.appendChild(chip); b.appendChild(name);
+    b.setAttribute("aria-label", c[0] === "All" ? "All colorways" : c[0] + " colorway");
+    if (!has("colorway", c[0])) { b.disabled = true; b.title = "Photos coming soon"; }
+    b.addEventListener("click", function () { state.colorway = c[0]; press(swBox, c[0]); render(); });
+    swBox.appendChild(b);
+  });
+  press(tierBox, "All"); press(swBox, "All");
 
   /* Grid */
-  var grid = document.getElementById("galGrid");
-  photos.forEach(function (p, k) {
+  var grid = document.getElementById("lkGrid"), drawn = 0;
+  function figure(p) {
+    var s = SHAPE[p.orientation];
     var fig = document.createElement("figure");
-    fig.className = "gal-item";
-    fig.dataset.tier = p.tier || "";
-    fig.dataset.colorway = p.colorway || "";
-    var b = tile(p, "", function () { return visible; });
-    b.appendChild(makeImg(p, { shape: p.shape, widths: [400, 600, 800, 1200], fallback: 800,
-      sizes: "(min-width: 1024px) min(calc((100vw - 128px) / 3), 400px), (min-width: 600px) calc((100vw - 104px) / 2), calc(100vw - 40px)", eager: k < 3 }));
+    fig.className = "lk-item is-" + p.orientation;
+    fig.style.setProperty("--ar", s.r);
+    fig.dataset.tier = p.tier || ""; fig.dataset.colorway = p.colorway || "";
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "lk-photo";
+    b.setAttribute("aria-label", "Open photo: " + p.alt);
+    var img = document.createElement("img");
+    var crop = "c_fill,g_auto,ar_" + s.ar + ",f_auto,q_auto";
+    img.sizes = p.orientation === "landscape"
+      ? "(min-width: 701px) min(calc((100vw - 104px) * 0.652), 800px), calc(100vw - 40px)"
+      : "(min-width: 701px) min(calc((100vw - 104px) * 0.348), 430px), calc(100vw - 40px)";
+    img.srcset = [400, 600, 800, 1200, 1600].map(function (w) { return cld(p.url, crop + ",w_" + w) + " " + w + "w"; }).join(", ");
+    img.src = cld(p.url, crop + ",w_800");
+    img.alt = p.alt;
+    img.width = 1000; img.height = Math.round(1000 / s.r);
+    img.loading = drawn < 2 ? "eager" : "lazy";
+    img.decoding = "async";
+    drawn++;
+    b.appendChild(img);
+    b.addEventListener("click", function () { openLightbox(visible, p, b); });
     fig.appendChild(b);
-    p.el = fig;
-    grid.appendChild(fig);
+    var cap = caption(p);
+    if (cap) { var fc = document.createElement("figcaption"); fc.className = "lk-cap"; fc.textContent = cap; fig.appendChild(fc); }
+    return fig;
+  }
+  function rows(list) {   // pair each landscape with the next portrait; alternate which side leads
+    var L = list.filter(function (p) { return p.orientation === "landscape"; });
+    var P = list.filter(function (p) { return p.orientation === "portrait"; });
+    var out = [];
+    while (L.length || P.length) {
+      if (L.length && P.length) { var l = L.shift(), q = P.shift(); out.push(out.length % 2 ? [q, l] : [l, q]); }
+      else if (L.length) out.push([L.shift()]);
+      else out.push(P.splice(0, 3));
+    }
+    return out;
+  }
+  function render() {
+    var list = photos.filter(function (p) {
+      return (state.tier === "All" || p.tier === state.tier) && (state.colorway === "All" || p.colorway === state.colorway);
+    });
+    grid.innerHTML = ""; drawn = 0; visible = [];
+    rows(list).forEach(function (r, i) {
+      var row = document.createElement("div");
+      row.className = "lk-row" + (r.length === 1 || r.every(function (p) { return p.orientation === "portrait"; }) ? " lk-row--solo" : "");
+      if (row.classList.contains("lk-row--solo") && i % 2) row.classList.add("lk-row--end");
+      r.forEach(function (p) { row.appendChild(figure(p)); visible.push(p); });
+      grid.appendChild(row);
+    });
+    document.getElementById("lkEmpty").hidden = list.length > 0;
+    grid.hidden = list.length === 0;
+  }
+  document.getElementById("lkReset").addEventListener("click", function () {
+    state.tier = "All"; state.colorway = "All"; press(tierBox, "All"); press(swBox, "All"); render();
   });
-
-  /* Filters (combine size + colorway; options with no photos are disabled) */
-  function pills(container, key, options) {
-    ["All"].concat(options).forEach(function (opt) {
-      var b = document.createElement("button");
-      b.type = "button";
-      b.className = "gal-pill";
-      b.textContent = opt;
-      b.dataset.value = opt;
-      var has = opt === "All" || photos.some(function (p) { return p[key] === opt; });
-      if (!has) { b.disabled = true; b.title = "Photos coming soon"; }
-      b.setAttribute("aria-pressed", opt === state[key] ? "true" : "false");
-      b.addEventListener("click", function () { state[key] = opt; sync(container); apply(); });
-      container.appendChild(b);
-    });
-  }
-  function sync(container) {
-    container.querySelectorAll(".gal-pill").forEach(function (b) {
-      var key = container.id === "galTierPills" ? "tier" : "colorway";
-      b.setAttribute("aria-pressed", b.dataset.value === state[key] ? "true" : "false");
-    });
-  }
-  function apply() {
-    visible = [];
-    photos.forEach(function (p) {
-      var show = (state.tier === "All" || p.tier === state.tier) && (state.colorway === "All" || p.colorway === state.colorway);
-      p.el.hidden = !show;
-      if (show) visible.push(p);
-    });
-    document.getElementById("galEmpty").hidden = visible.length > 0;
-    document.getElementById("galCount").textContent = visible.length + (visible.length === 1 ? " photo" : " photos");
-  }
-  var tierPills = document.getElementById("galTierPills"), colorPills = document.getElementById("galColorPills");
-  pills(tierPills, "tier", TIERS);
-  pills(colorPills, "colorway", COLORWAYS);
-  document.getElementById("galReset").addEventListener("click", function () {
-    state.tier = "All"; state.colorway = "All"; sync(tierPills); sync(colorPills); apply();
-  });
-  apply();
+  render();
 
   /* Lightbox: prev/next, arrow keys, swipe, Esc, tap outside */
   var lb = document.getElementById("galLightbox"), lbImg = document.getElementById("galLbImg");
+  var lbList = [], lbPos = 0, lbReturn = null;
   lbImg.addEventListener("load", function () { lbImg.classList.remove("is-loading"); });
   function show() {
     var p = lbList[lbPos];
     lbImg.classList.add("is-loading");          // hide the previous photo until the new one has loaded
     lbImg.sizes = "100vw";
-    lbImg.srcset = srcset(p, [800, 1200, 1600, 2400], "");
-    lbImg.src = url(p, "f_auto,q_auto,w_1600");
+    lbImg.srcset = [800, 1200, 1600, 2400].map(function (w) { return cld(p.url, "f_auto,q_auto,w_" + w) + " " + w + "w"; }).join(", ");
+    lbImg.src = cld(p.url, "f_auto,q_auto,w_1600");
     lbImg.alt = p.alt;
     if (lbImg.complete && lbImg.naturalWidth) lbImg.classList.remove("is-loading");
-    var tags = [p.tier, p.colorway].filter(Boolean).join(" · ");
-    document.getElementById("galLbCap").innerHTML = (tags ? '<span class="gal-lb-tags"></span>' : "") + '<span class="gal-lb-alt"></span>';
-    if (tags) document.querySelector("#galLbCap .gal-lb-tags").textContent = tags;
-    document.querySelector("#galLbCap .gal-lb-alt").textContent = p.alt;
+    var tags = caption(p), cap = document.getElementById("galLbCap");
+    cap.textContent = "";
+    if (tags) { var t = document.createElement("span"); t.className = "gal-lb-tags"; t.textContent = tags; cap.appendChild(t); }
+    var a = document.createElement("span"); a.textContent = p.alt; cap.appendChild(a);
     document.getElementById("galLbCount").textContent = (lbPos + 1) + " / " + lbList.length;
     var multi = lbList.length > 1;
     document.getElementById("galLbPrev").hidden = !multi;
@@ -622,7 +646,7 @@ var GALLERY_PHOTOS = [
   function closeLightbox() { if (lb.open) lb.close(); }
   lb.addEventListener("close", function () {
     document.documentElement.classList.remove("gal-lock");
-    if (lbReturn) lbReturn.focus();
+    if (lbReturn && document.body.contains(lbReturn)) lbReturn.focus();
   });
   document.getElementById("galLbClose").addEventListener("click", closeLightbox);
   document.getElementById("galLbPrev").addEventListener("click", function () { step(-1); });
@@ -631,7 +655,7 @@ var GALLERY_PHOTOS = [
     if (e.key === "ArrowLeft") { e.preventDefault(); step(-1); }
     else if (e.key === "ArrowRight") { e.preventDefault(); step(1); }
   });
-  lb.addEventListener("click", function (e) {   // tap outside the photo and controls closes
+  lb.addEventListener("click", function (e) {
     if (e.target === lb || e.target.id === "galLbStage") closeLightbox();
   });
   var x0 = null, y0 = 0;
