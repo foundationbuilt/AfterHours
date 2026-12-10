@@ -25,747 +25,1248 @@
   <meta name="twitter:description" content="Build your custom pool. Three sizes, all-in pricing, real specs. After Hours Pool Co. serves Phoenix, Scottsdale, and the Valley of the Sun.">
   <meta name="twitter:image" content="https://res.cloudinary.com/dueqxh9bo/image/upload/f_auto,q_auto/v1776539448/og-image_fgqjkp.png">
   <meta name="facebook-domain-verification" content="g802jqbjf23phbabhwm5ieop6rq2wl" />
+  <link rel="preconnect" href="https://res.cloudinary.com"/>
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
   <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=DM+Sans:wght@300;400;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'"/>
   <noscript><link href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=DM+Sans:wght@300;400;700&display=swap" rel="stylesheet"/></noscript>
   <style>
-
     *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
     :root{color-scheme:light only;}
     html{background:#F3EBE1!important;scroll-behavior:smooth;}
-    body{background:#F3EBE1!important;color:#1C0F06!important;font-family:"Courier Prime",monospace;font-weight:300;line-height:1.7;overflow-x:hidden;}
-
-    /* NAV */
-
-    /* SHARED */
-    .section{padding:88px 40px;background:#F3EBE1!important;}
-    hr.div{border:none;border-top:1px solid rgba(196,82,30,0.13);margin:0;}
-    .center{text-align:center;}
-    .inner{max-width:640px;margin:0 auto;}
-    .eyebrow{font-size:14px;letter-spacing:0.28em;text-transform:uppercase;color:#C4521E;margin-bottom:18px;}
-    h1,h2{font-family:"Courier Prime",monospace!important;font-weight:700!important;font-style:normal!important;font-size:clamp(28px,3.5vw,42px);color:#1C0F06;line-height:1.1;margin-bottom:20px;}
-    h2 em{font-style:italic;color:#C4521E;font-family:inherit;}
-    .sub{font-size:16px;color:#1C0F06;line-height:1.8;font-weight:400;}
-
-    /* HERO */
-    #hero{padding-top:96px;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding-bottom:32px;text-align:center;padding-left:24px;padding-right:24px;background-image:url("https://res.cloudinary.com/dueqxh9bo/image/upload/f_auto,q_auto/v1776023429/heroafterhours_cuqsgt.png");background-size:cover;background-position:center;position:relative;}#hero::before{content:"";position:absolute;inset:0;background:rgba(243,235,225,0.55);}#hero>*{position:relative;z-index:1;}
-    .hero-eye{font-size:14px;letter-spacing:0.3em;text-transform:uppercase;color:#C4521E;margin-bottom:28px;}
-    .hero-h{font-family:"Courier Prime",monospace;font-weight:700;font-size:clamp(52px,8vw,110px);line-height:0.95;color:#F3EBE1;}
-    .hero-h em{font-style:normal;color:#F3EBE1;display:block;font-family:"Courier Prime",monospace;}
-    .hero-sub{font-size:14px;color:#1C0F06;max-width:360px;margin:32px auto 40px;line-height:1.85;font-weight:300;}
-    .btn-fill{display:inline-block;background:#C4521E;color:#F3EBE1;padding:15px 38px;font-size:13px;font-weight:500;letter-spacing:0.18em;text-transform:uppercase;text-decoration:none;border-radius:100px;transition:opacity 0.2s;font-family:"DM Sans",sans-serif;}
-    .btn-fill:hover{opacity:0.85;}
-    .scroll-cue{margin-top:72px;display:flex;flex-direction:column;align-items:center;gap:10px;font-size:10px;letter-spacing:0.24em;text-transform:uppercase;color:#1C0F06;}
-    .scroll-cue i{width:1px;height:44px;background:#C4B09A;display:block;}
-
-    /* ── TIME CARD POOLS ── */
-    #pools .inner{max-width:700px;}
-    .timecard-wrap{position:relative;margin-top:44px;}
-
-    /* Stack of cards behind */
-    .timecard-stack{position:relative;}
-    
-
-    /* The actual card */
-    .timecard{
-      position:relative;z-index:2;
-      background:#F5EDD9;
-      border:1px solid rgba(196,82,30,0.25);
-      border-radius:2px;
-      padding:0;
-      overflow:hidden;
-      transition:opacity 0.3s;
-      box-shadow:0 2px 12px rgba(28,15,6,0.08);
-    }
-
-    .tc-header{
-      border-bottom:1px solid rgba(28,15,6,0.15);
-      padding:32px 28px;
-      display:block;
-    }
-    .tc-header-left{text-align:left;}
-    .tc-punch-label{font-size:13px;letter-spacing:0.2em;text-transform:uppercase;color:#1C0F06;margin-bottom:4px;}
-    .tc-pool-name{font-family:"Courier Prime",monospace;font-weight:700;font-size:32px;line-height:1.1;color:#1C0F06;}
-    .tc-header-right{text-align:center;}
-    .tc-no{font-size:14px;letter-spacing:0.12em;text-transform:uppercase;color:#1C0F06;margin-bottom:4px;}
-    .tc-price{font-family:"Courier Prime",monospace;font-size:26px;font-weight:300;color:#1C0F06;line-height:1.3;margin-top:10px;}
-    .tc-dims{font-size:14px;color:#1C0F06;letter-spacing:0.04em;margin-top:4px;}
-
-    /* Grid lines */
-    .tc-grid{border-top:1px solid rgba(196,82,30,0.2);}
-    .tc-row{
-      display:grid;
-      grid-template-columns:140px 1fr;
-      border-bottom:1px solid rgba(28,15,6,0.1);
-    }
-    .tc-row-label{
-      padding:14px;
-      border-right:1px solid rgba(196,82,30,0.2);
-      font-size:13px;letter-spacing:0.08em;text-transform:uppercase;color:#1C0F06;
-      display:flex;align-items:center;justify-content:center;text-align:center;
-    }
-    .tc-row-val{
-      padding:14px 16px;
-      font-size:16px;color:#1C0F06;font-weight:300;
-      display:flex;align-items:center;justify-content:flex-start;text-align:left;white-space:nowrap;
-    }
-    .tc-row-val.italic{font-family:"Courier Prime",monospace;font-size:14px;}
-
-    /* Pool image row */
-    .tc-img-row{border-bottom:1px solid rgba(196,82,30,0.12);}
-    .tc-img-row img{width:100%;display:block;object-fit:cover;}
-    .tc-img-row .ph{height:280px;display:flex;align-items:center;justify-content:center;font-size:14px;letter-spacing:0.14em;text-transform:uppercase;color:#1C0F06;}
-
-    /* Footer row */
-    .tc-footer{
-      padding:12px 24px;
-      display:flex;align-items:center;justify-content:space-between;
-      border-top:1px solid rgba(196,82,30,0.2);
-    }
-    .tc-footer-label{font-size:13px;letter-spacing:0.12em;text-transform:uppercase;color:#1C0F06;}
-    .tc-cta{font-size:13px;letter-spacing:0.12em;text-transform:uppercase;color:#1C0F06;text-decoration:none;border-bottom:1px solid #1C0F06;padding-bottom:1px;}
-
-    /* Card nav */
-    .card-nav{display:flex;align-items:center;justify-content:center;gap:20px;margin-top:28px;}
-    .card-arrow{width:36px;height:36px;border:1px solid rgba(28,15,6,0.18);border-radius:50%;background:none;cursor:pointer;font-size:14px;color:#1C0F06;transition:border-color 0.2s;}
-    .card-arrow:hover{border-color:#1C0F06;}
-    .card-counter{font-size:14px;letter-spacing:0.1em;color:#1C0F06;}
-
-    /* PROCESS */
-    .process-carousel{overflow:hidden;max-width:540px;margin:44px auto 0;}
-    .process-slides{display:flex;transition:transform 0.4s ease;}
-    .process-slide{min-width:100%;text-align:center;}
-    .proc-week{font-size:14px;letter-spacing:0.28em;text-transform:uppercase;color:#1C0F06;margin-bottom:8px;}
-    .proc-stage{font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:300;font-size:28px;color:#1C0F06;margin-bottom:22px;}
-    .proc-img{width:100%;aspect-ratio:1;background:rgba(28,15,6,0.05);border-radius:2px;display:flex;align-items:center;justify-content:center;overflow:hidden;}
-    .proc-img .ph{font-size:14px;letter-spacing:0.14em;text-transform:uppercase;color:#1C0F06;}
-    .dots{display:flex;align-items:center;justify-content:center;margin-top:24px;gap:0;}
-    .dot{width:22px;height:8px;cursor:pointer;display:flex;align-items:center;justify-content:center;}
-    .dot::before{content:"";width:5px;height:5px;border-radius:50%;background:rgba(28,15,6,0.15);display:block;transition:width 0.3s,background 0.3s;}
-    .dot.on::before{width:16px;border-radius:3px;background:#1C0F06;}
-    .dot-line{width:10px;height:1px;background:rgba(28,15,6,0.1);}
-    .proc-arrows{display:flex;justify-content:center;gap:10px;margin-top:16px;}
-    .proc-arrow{width:36px;height:36px;border:1px solid rgba(28,15,6,0.15);border-radius:50%;background:none;cursor:pointer;font-size:13px;color:#1C0F06;}
-    .proc-arrow:hover{border-color:#1C0F06;}
-
-    /* MISSION */
-    .mission-rule{width:28px;height:1px;background:#1C0F06;margin:0 auto 28px;}
-    .mission-text{font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:300;font-size:clamp(22px,3vw,38px);color:#1C0F06;max-width:700px;margin:0 auto 36px;line-height:1.35;}
-    .btn-outline{display:inline-block;border:1px solid rgba(28,15,6,0.25);border-radius:100px;padding:11px 30px;font-size:14px;letter-spacing:0.16em;text-transform:uppercase;color:#1C0F06;text-decoration:none;transition:border-color 0.2s;font-family:"DM Sans",sans-serif;}
-    .btn-outline:hover{border-color:#1C0F06;}
-
-    /* MARQUEE */
-    .marquee-wrap{border-top:1px solid rgba(196,82,30,0.13);border-bottom:1px solid rgba(196,82,30,0.13);padding:12px 0;overflow:hidden;background:#F3EBE1!important;}
-    .marquee-track{display:flex;white-space:nowrap;animation:marquee 26s linear infinite;}
-    .marquee-item{font-size:13px;letter-spacing:0.16em;text-transform:uppercase;color:#1C0F06;padding:0 28px;display:inline-flex;align-items:center;gap:28px;font-weight:400;}
-    .marquee-item::after{content:"·";color:#1C0F06;font-size:14px;}
-    @keyframes marquee{from{transform:translateX(0);}to{transform:translateX(-50%);}}
-
-    /* FAQ */
-    .faq-item{border-bottom:1px solid rgba(196,82,30,0.13);}
-    .faq-q{width:100%;text-align:left;background:none;border:none;cursor:pointer;padding:22px 0;font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:300;font-size:20px;color:#1C0F06;display:flex;justify-content:space-between;align-items:center;gap:16px;}
-    .faq-icon{font-style:normal;font-family:"DM Sans",sans-serif;font-size:18px;color:#1C0F06;flex-shrink:0;transition:transform 0.25s;}
-    .faq-item.open .faq-icon{transform:rotate(45deg);}
-    .faq-a{font-size:14px;color:#1C0F06;line-height:1.8;max-height:0;overflow:hidden;transition:max-height 0.35s ease,padding 0.2s;font-weight:300;}
-    .faq-item.open .faq-a{max-height:180px;padding-bottom:22px;}
-
-    /* CONTACT */
-    .contact-meta{display:flex;justify-content:center;gap:24px;flex-wrap:wrap;margin:24px 0 8px;}
-    .contact-meta a{font-size:15px;color:#1C0F06;text-decoration:none;transition:color 0.2s;}
-    .contact-meta a:hover{color:#C4521E;}
-    .service-areas{font-size:14px;color:#1C0F06;line-height:2.2;margin-bottom:40px;letter-spacing:0.06em;}
-    .form-grid{display:grid;grid-template-columns:90px 1fr;gap:12px;margin-bottom:12px;text-align:left;}
-    .form-field{display:flex;flex-direction:column;gap:6px;}
-    .form-field label{font-size:13px;letter-spacing:0.14em;text-transform:uppercase;color:#1C0F06;}
-    .form-field input,.form-field select,.form-field textarea{border:none;border-bottom:1px solid rgba(28,15,6,0.2);padding:14px 0;background:transparent;font-family:"Courier Prime",monospace;font-size:16px;font-weight:400;color:#1C0F06;outline:none;transition:border-color 0.2s;border-radius:0;width:100%;}
-    .form-field input:focus,.form-field select:focus,.form-field textarea:focus{border-color:#C4521E;}
-    .form-field textarea{resize:vertical;min-height:80px;}
-    .form-full{grid-column:1/-1;}
-    .form-submit{width:100%;padding:14px;background:#C4521E;color:#F3EBE1;border:none;font-family:"Courier Prime",monospace;font-size:15px;font-weight:400;letter-spacing:0.2em;text-transform:uppercase;cursor:pointer;margin-top:16px;border-radius:100px;transition:opacity 0.2s;}
-    .form-submit:hover{opacity:0.88;}
-    .form-note{font-size:13px;color:#1C0F06;margin-top:12px;line-height:1.65;}
-
-    /* FOOTER */
-
-
+    body{background:#F3EBE1!important;color:#1C0F06!important;font-family:"DM Sans",sans-serif;font-weight:400;line-height:1.6;overflow-x:hidden;padding-bottom:72px;}   /* room for the slim price bar */
+    img{display:block;max-width:100%;}
+    button{font:inherit;color:inherit;}
     .topbar{position:fixed;top:0;left:0;right:0;z-index:101;height:32px;background:#C4521E!important;display:flex;align-items:center;justify-content:center;}
     .topbar span{font-family:"DM Sans",sans-serif!important;font-size:11px;letter-spacing:0.22em;text-transform:uppercase;color:#F3EBE1;font-weight:400;}
-    @media(max-width:768px){
-      .section{padding:72px 20px;}
-      .form-grid{grid-template-columns:1fr;}
-      .tc-header{flex-direction:column;gap:8px;}
-      .tc-header-right{text-align:left;}
+
+    /* Sections: sand / cream alternation, footer (cream) last */
+    .pg-section{padding:96px 40px;background:#F3EBE1;}
+    .pg-section--sand{background:#EADFCF;}
+    .pg-wrap{max-width:1240px;margin:0 auto;}
+    .pg-h2{font-family:"Courier Prime",monospace;font-weight:700;font-size:clamp(34px,4vw,52px);line-height:1.1;color:#1C0F06;text-align:center;text-wrap:balance;}
+    .pg-lede{margin:12px auto 0;max-width:560px;text-align:center;font-size:18px;line-height:1.6;color:rgba(28,15,6,0.65);}
+    .card{background:#FFFFFF;border:1px solid rgba(28,15,6,0.08);border-radius:4px;box-shadow:0 1px 2px rgba(28,15,6,.05),0 10px 28px rgba(28,15,6,.07);}
+    .label{font-family:"Courier Prime",monospace;font-weight:700;font-size:13px;letter-spacing:0.15em;text-transform:uppercase;color:#C4521E;}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 28px;border-radius:100px;font-family:"DM Sans",sans-serif;font-size:14px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;text-decoration:none;cursor:pointer;transition:opacity 0.2s,background-color 0.2s,color 0.2s;}
+    .btn--fill{background:#C4521E;color:#F3EBE1;border:0;}
+    .btn--line{background:transparent;color:#1C0F06;border:1.5px solid #1C0F06;}
+    .btn--text{min-height:44px;padding:0 4px;background:none;border:0;color:#C4521E;text-decoration:underline;text-underline-offset:4px;}
+    @media(hover:hover){.btn--fill:hover{opacity:0.88;}.btn--line:hover{background:#1C0F06;color:#F3EBE1;}}
+    :focus-visible{outline:2px solid #C4521E;outline-offset:3px;}
+
+    /* 1. Intro */
+    #build{padding-top:152px;}
+    .intro{text-align:center;}
+    .intro .label{display:block;}
+    .intro h1{margin-top:14px;font-family:"Courier Prime",monospace;font-weight:700;font-size:clamp(40px,5vw,64px);line-height:1.05;color:#1C0F06;text-wrap:balance;}
+    .intro p{margin-top:12px;font-size:20px;color:rgba(28,15,6,0.65);}
+
+    /* 2. Configurator: sticky visual + price (left), selections (right) */
+    .cfg{display:grid;grid-template-columns:minmax(0,440px) minmax(0,1fr);column-gap:56px;align-items:start;margin-top:56px;}
+    .cfg-visual{position:sticky;top:120px;padding:28px;}
+    .cfg-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;}
+    .cfg-tier{font-family:"Courier Prime",monospace;font-weight:700;font-size:28px;line-height:1.1;}
+    .cfg-dims{font-size:14px;color:rgba(28,15,6,0.65);}
+    .cfg-art{display:grid;grid-template-columns:minmax(0,0.75fr) minmax(0,1fr);gap:16px;margin-top:20px;align-items:end;}
+    .cfg-render{aspect-ratio:540/900;background:#FFFFFF;}
+    .cfg-render img{width:100%;height:100%;object-fit:contain;}
+    .cfg-board img{width:100%;height:auto;aspect-ratio:1;object-fit:contain;}
+    .cfg-cap{margin-top:8px;font-size:13px;line-height:1.4;color:rgba(28,15,6,0.65);text-align:center;}
+    .cfg-cap strong{display:block;color:#1C0F06;font-weight:700;}
+    .price{margin-top:24px;padding-top:20px;border-top:1px solid rgba(28,15,6,0.12);}
+    .price-total{margin-top:4px;font-family:"Courier Prime",monospace;font-weight:700;font-size:40px;line-height:1.1;color:#1C0F06;}
+    .price-mo{margin-top:4px;font-size:15px;color:#1C0F06;}
+    .price-mo a{color:rgba(28,15,6,0.65);font-size:13px;}
+    .price-inc{margin-top:6px;font-size:14px;color:rgba(28,15,6,0.65);}
+    .cfg-visual .btn{width:100%;margin-top:18px;}
+
+    .cfg-steps{display:flex;flex-direction:column;gap:64px;}
+    .step-head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;}
+    .step-no{font-family:"Courier Prime",monospace;font-weight:700;font-size:16px;letter-spacing:0.1em;color:#C4521E;}
+    .step-title{font-family:"Courier Prime",monospace;font-weight:700;font-size:30px;line-height:1.15;color:#1C0F06;}
+    .step-sub{margin-top:6px;font-size:15px;color:rgba(28,15,6,0.65);}
+    .group-label{margin:32px 0 14px;}
+
+    /* Option cards (fit + design & lifestyle) */
+    .opt{position:relative;display:flex;flex-direction:column;width:100%;min-height:44px;padding:0;text-align:left;background:#FFFFFF;border:1px solid rgba(28,15,6,0.12);border-radius:4px;cursor:pointer;transition:border-color 0.2s,box-shadow 0.2s;}
+    .opt[aria-checked="true"],.opt[aria-pressed="true"]{border-color:#C4521E;box-shadow:0 0 0 1px #C4521E;}
+    @media(hover:hover){.opt:hover{border-color:rgba(196,82,30,0.6);}}
+    .opt-tick{position:absolute;top:12px;right:12px;width:22px;height:22px;border-radius:50%;border:1.5px solid rgba(28,15,6,0.25);background:#FFFFFF;}
+    .opt[aria-checked="true"] .opt-tick,.opt[aria-pressed="true"] .opt-tick{border-color:#C4521E;background:#C4521E url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23F3EBE1' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center/14px no-repeat;}
+    .fit-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:24px;}
+    .fit-grid .opt{padding:22px 20px;}
+    .opt-name{font-family:"Courier Prime",monospace;font-weight:700;font-size:22px;line-height:1.2;}
+    .opt-price{margin-top:4px;font-family:"Courier Prime",monospace;font-size:18px;}
+    .opt-specs{display:block;margin-top:14px;font-size:14px;line-height:1.7;color:rgba(28,15,6,0.75);}
+    .opt-specs span{display:block;}
+
+    /* Palette */
+    .pal-chips{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin-top:24px;}
+    .pal-chip{display:flex;flex-direction:column;align-items:center;gap:8px;min-height:44px;padding:10px 4px;background:none;border:0;border-radius:4px;cursor:pointer;}
+    .pal-dot{width:52px;height:52px;border-radius:50%;box-shadow:0 0 0 1px rgba(28,15,6,0.12);overflow:hidden;}
+    .pal-dot img{width:100%;height:100%;}
+    .pal-chip[aria-checked="true"] .pal-dot{box-shadow:0 0 0 3px #F3EBE1,0 0 0 5px #C4521E;}
+    .pal-name{font-family:"Courier Prime",monospace;font-weight:700;font-size:13px;letter-spacing:0.08em;text-transform:uppercase;text-align:center;line-height:1.2;}
+    .pal-chip[aria-checked="true"] .pal-name{color:#C4521E;}
+    .pal-price{font-size:12px;color:rgba(28,15,6,0.65);}
+    .pal-board{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:28px;align-items:center;margin-top:20px;padding:24px;}
+    .pal-board img{width:100%;height:auto;aspect-ratio:1;object-fit:contain;}
+    .pal-board-name{font-family:"Courier Prime",monospace;font-weight:700;font-size:24px;line-height:1.2;}
+    .pal-board-price{margin-top:2px;font-size:15px;color:rgba(28,15,6,0.65);}
+    .pal-board ul{margin-top:14px;list-style:none;font-size:15px;line-height:1.9;}
+    .pal-board li::before{content:"";display:inline-block;width:8px;height:8px;margin-right:10px;border-radius:50%;background:#C4521E;vertical-align:1px;}
+    .pal-more{margin-top:12px;font-size:14px;}
+    .pal-more a{color:#C4521E;}
+
+    /* Design & Lifestyle cards */
+    .life-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;}
+    .life-grid .opt{overflow:hidden;}
+    .life-img{position:relative;display:block;aspect-ratio:3/2;background:#FFFFFF;border-bottom:1px solid rgba(28,15,6,0.08);}
+    .life-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;}
+    .life-img--plan img{object-fit:contain;padding:10px;}
+    .life-body{display:block;padding:16px 18px 18px;}
+    .life-top,.life-desc,.life-note{display:block;}
+    .life-top{display:flex;}
+    .life-top{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:2px 8px;}
+    .life-name{font-family:"Courier Prime",monospace;font-weight:700;font-size:19px;line-height:1.2;}
+    .life-price{font-family:"Courier Prime",monospace;font-size:15px;white-space:nowrap;color:#C4521E;}
+    .life-desc{margin-top:6px;font-size:14px;line-height:1.5;color:rgba(28,15,6,0.75);}
+    .life-note{margin-top:8px;font-size:13px;line-height:1.45;color:#1C0F06;}
+    .wf-choose{margin-top:16px;padding:20px;}
+    .wf-choose[hidden]{display:none;}
+    .wf-choose p{font-size:15px;font-weight:700;}
+    .wf-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px;}
+    .wf-grid .opt{overflow:hidden;}
+    .wf-grid img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;}
+    .wf-grid .opt-name{padding:12px 14px;font-size:17px;}
+
+    /* Compact rows (water comfort, maintenance) */
+    .rows{display:flex;flex-direction:column;}
+    .row{display:grid;grid-template-columns:auto minmax(0,1fr) auto;column-gap:16px;align-items:start;padding:16px 18px;cursor:pointer;}
+    .row + .row{border-top:1px solid rgba(28,15,6,0.08);}
+    .row input{appearance:none;width:24px;height:24px;margin-top:1px;border:1.5px solid rgba(28,15,6,0.35);border-radius:4px;background:#FFFFFF;cursor:pointer;}
+    .row input:checked{border-color:#C4521E;background:#C4521E url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23F3EBE1' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center/15px no-repeat;}
+    .row-name{font-family:"Courier Prime",monospace;font-weight:700;font-size:17px;line-height:1.3;}
+    .row-desc{margin-top:2px;font-size:14px;line-height:1.5;color:rgba(28,15,6,0.7);}
+    .row-why{margin-top:6px;font-size:13px;line-height:1.45;color:#C4521E;}
+    .row-why:empty{display:none;}
+    .row-price{font-family:"Courier Prime",monospace;font-size:16px;white-space:nowrap;}
+    .row.is-off{cursor:not-allowed;}
+    .row.is-off .row-name,.row.is-off .row-desc,.row.is-off .row-price,.row.is-off input{opacity:0.45;}
+
+    /* 3. Summary */
+    .sum{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);margin-top:48px;}
+    .sum-lines{padding:36px 40px;}
+    .sum-lines h3{margin-bottom:8px;}
+    .sum-line{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:14px 0;border-bottom:1px solid rgba(28,15,6,0.08);}
+    .sum-line:last-child{border-bottom:0;}
+    .sum-item{font-size:16px;line-height:1.4;}
+    .sum-item small{display:block;font-size:13px;color:rgba(28,15,6,0.65);}
+    .sum-amt{font-family:"Courier Prime",monospace;font-size:17px;white-space:nowrap;}
+    .sum-side{padding:36px 40px;background:#FBF7F2;border-left:1px solid rgba(28,15,6,0.08);border-radius:0 4px 4px 0;}
+    .sum-total{margin-top:6px;font-family:"Courier Prime",monospace;font-weight:700;font-size:44px;line-height:1.1;}
+    .sum-note{margin-top:14px;font-size:13px;line-height:1.5;color:rgba(28,15,6,0.65);}
+    .sum-actions{display:flex;flex-direction:column;gap:12px;margin-top:28px;}
+    .sum-actions .btn{width:100%;}
+    .save-status{min-height:20px;font-size:13px;line-height:1.5;color:#1C0F06;}
+    .save-status input{width:100%;margin-top:6px;padding:8px 10px;font:inherit;font-size:13px;border:1px solid rgba(28,15,6,0.2);border-radius:4px;background:#FFFFFF;}
+    .disclaimer{margin-top:24px;font-size:12px;line-height:1.6;color:rgba(28,15,6,0.55);}
+
+    /* 4. Premium comes standard */
+    .std{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:48px;}
+    .std-group{padding:32px 28px;}
+    .std-group + .std-group{border-left:1px solid rgba(28,15,6,0.08);}
+    .std-icon{display:block;color:#C4521E;line-height:0;}
+    .std-icon svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;}
+    .std-title{margin-top:14px;font-family:"Courier Prime",monospace;font-weight:700;font-size:16px;letter-spacing:0.04em;text-transform:uppercase;}
+    .std-group ul{margin-top:10px;list-style:none;font-size:15px;line-height:1.8;color:rgba(28,15,6,0.8);}
+    .std-foot{margin-top:20px;text-align:center;font-size:14px;line-height:1.6;color:rgba(28,15,6,0.65);}
+
+    /* 5. Real life */
+    .real{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-top:48px;}
+    .real figure img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:2px;}
+    .real figcaption{margin-top:10px;font-family:"Courier Prime",monospace;font-size:12px;letter-spacing:0.14em;text-transform:uppercase;color:rgba(28,15,6,0.6);}
+    .real-link{margin-top:32px;text-align:center;}
+
+    /* 6. FAQ */
+    .qa-list{max-width:760px;margin:48px auto 0;display:flex;flex-direction:column;gap:12px;}
+    .qa-item summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:44px;padding:20px 24px;}
+    .qa-item summary::-webkit-details-marker{display:none;}
+    .qa-q{font-family:"Courier Prime",monospace;font-weight:700;font-size:18px;line-height:1.35;}
+    .qa-chev{flex-shrink:0;width:10px;height:10px;margin-top:-5px;border-right:2px solid #C4521E;border-bottom:2px solid #C4521E;transform:rotate(45deg);transition:transform 0.2s,margin 0.2s;}
+    .qa-item[open] .qa-chev{transform:rotate(-135deg);margin-top:5px;}
+    .qa-a{padding:0 24px 22px;font-size:15px;line-height:1.7;}
+    .qa-a a{color:#C4521E;}
+
+    /* Slim price bar: shows whenever neither the panel price nor the summary total is on screen */
+    .pbar{position:fixed;left:0;right:0;bottom:0;z-index:90;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 20px calc(10px + env(safe-area-inset-bottom));background:#1C0F06;color:#F3EBE1;transform:translateY(110%);transition:transform 0.25s ease;}
+    .pbar.is-on{transform:none;}
+    .pbar-label{font-size:11px;letter-spacing:0.14em;text-transform:uppercase;opacity:0.75;}
+    .pbar-total{font-family:"Courier Prime",monospace;font-weight:700;font-size:22px;line-height:1.1;}
+    .pbar-total small{font-family:"DM Sans",sans-serif;font-weight:400;font-size:13px;opacity:0.8;margin-left:8px;}
+    .pbar .btn{min-height:44px;padding:0 20px;font-size:13px;}
+    .pbar-inner{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;max-width:1240px;margin:0 auto;}
+
+    /* Consultation pop-up */
+    .bd{width:min(720px,100%);max-width:100%;max-height:100dvh;margin:auto;padding:0;border:0;border-radius:4px;background:#F3EBE1;color:#1C0F06;}
+    .bd::backdrop{background:rgba(28,15,6,0.6);}
+    .bd-close{position:absolute;top:8px;right:8px;width:44px;height:44px;border:0;background:none;font-size:28px;line-height:1;cursor:pointer;}
+    .bd-sum{padding:40px 40px 24px;}
+    .bd-sum h2{margin-top:6px;font-family:"Courier Prime",monospace;font-weight:700;font-size:30px;line-height:1.15;}
+    .bd-rows{margin-top:16px;font-size:15px;line-height:1.6;}
+    .bd-rows div{display:flex;gap:8px;padding:6px 0;border-bottom:1px solid rgba(28,15,6,0.08);}
+    .bd-rows dt{min-width:96px;font-weight:700;}
+    .bd-rows dd{margin:0;}
+    .bd-form{padding:0 24px 24px;}
+    .bd-form iframe{display:block;width:100%;height:760px;border:0;border-radius:4px;background:#FFFFFF;}
+    html.bd-lock{overflow:hidden;}
+
+    @media(max-width:1060px){
+      .cfg{grid-template-columns:minmax(0,1fr);row-gap:40px;}
+      .cfg-visual{position:static;max-width:560px;width:100%;margin:0 auto;}
+      .std{grid-template-columns:repeat(2,minmax(0,1fr));}
+      .std-group:nth-child(3){border-left:0;}
+      .std-group:nth-child(n+3){border-top:1px solid rgba(28,15,6,0.08);}
+      .real{grid-template-columns:repeat(2,minmax(0,1fr));}
     }
-
-  @media(max-width:768px) {
-    .comparison-row { grid-template-columns: 1fr !important; }
-    .comparison-row > div { border-right: none !important; border-bottom: 1px solid rgba(28,15,6,0.1); }
-    .comparison-header { display: none !important; }
-    .comparison-val::before { font-family: "Courier Prime", monospace; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: #957060; display: block; margin-bottom: 4px; }
-    .comparison-ah::before { content: "After Hours"; }
-    .comparison-bb::before { content: "Budget Builders"; }
-  }
-
-  @media(max-width:600px) {
-    .comp-row, .comp-header { grid-template-columns: 1.2fr 1fr 1fr !important; }
-    .comp-header > div { padding: 10px 6px !important; display: flex !important; align-items: center !important; justify-content: center !important; }
-    .comp-header > div span { font-family: "Courier Prime", monospace !important; font-weight: 700 !important; font-size: 14px !important; }
-    .comp-row > div { padding: 10px 6px !important; font-size: 10px !important; display: flex !important; flex-direction: column !important; align-items: center !important; justify-content: center !important; }
-    .comp-row .comp-feature { font-weight: 700 !important; font-size: 14px !important; text-transform: none !important; letter-spacing: 0 !important; display: flex !important; align-items: center !important; justify-content: center !important; text-align: center !important; }
-    .comp-row > div span:not([style*="width:28px"]) { font-size: 10px !important; }
-    .comp-row > div span[style*="width:28px"] { width: 24px !important; height: 24px !important; font-size: 16px !important; margin-bottom: 2px !important; }
-  }
-
-  
-
-  /* PAGE */
-  .pools-page { padding-bottom: 120px; }
-
-  /* SPEC CARD */
-  .spec-card {
-    background: #fff;
-    border: 1px solid rgba(28,15,6,0.12);
-    border-radius: 4px;
-    overflow: hidden;
-    max-width: 640px;
-    margin: 0 auto 48px;
-  }
-  .spec-card-header {
-    padding: 24px 28px 20px;
-    border-bottom: 1px solid rgba(28,15,6,0.1);
-  }
-  .spec-card-title {
-    font-family: "Courier Prime", monospace;
-    font-weight: 700;
-    font-size: 20px;
-    color: #1C0F06;
-    margin-bottom: 4px;
-  }
-  .spec-card-sub {
-    font-family: "DM Sans", sans-serif;
-    font-size: 13px;
-    color: #1C0F06;
-    opacity: 0.5;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-  }
-  .spec-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 0;
-  }
-  .spec-item {
-    padding: 16px 20px;
-    border-bottom: 1px solid rgba(28,15,6,0.07);
-    border-right: 1px solid rgba(28,15,6,0.07);
-  }
-  .spec-item:nth-child(even) { border-right: none; }
-  .spec-item-label {
-    font-family: "DM Sans", sans-serif;
-    font-size: 10px;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: #1C0F06;
-    opacity: 0.45;
-    margin-bottom: 4px;
-  }
-  .spec-item-val {
-    font-family: "Courier Prime", monospace;
-    font-size: 13px;
-    color: #1C0F06;
-    line-height: 1.5;
-  }
-  .spec-included {
-    padding: 16px 20px;
-    border-bottom: 1px solid rgba(28,15,6,0.07);
-    grid-column: 1 / -1;
-  }
-  .spec-included-list {
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-    margin-top: 8px;
-  }
-  .spec-included-list span {
-    font-family: "Courier Prime", monospace;
-    font-size: 13px;
-    color: #1C0F06;
-    display: flex;
-    gap: 8px;
-  }
-  @media(max-width:520px) {
-    .spec-grid { grid-template-columns: 1fr; }
-    .spec-item { border-right: none; }
-  }
-
-  /* BUILD SECTION */
-  .build-heading {
-    font-family: "Courier Prime", monospace;
-    font-weight: 700;
-    font-size: clamp(22px, 3vw, 32px);
-    color: #1C0F06;
-    margin-bottom: 8px;
-  }
-  .build-sub {
-    font-family: "DM Sans", sans-serif;
-    font-size: 13px;
-    color: #1C0F06;
-    opacity: 0.5;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    margin-bottom: 28px;
-  }
-
-  /* POOL SELECTOR */
-  .pool-selector { display: flex; flex-direction: column; gap: 12px; margin-bottom: 40px; }
-  .pool-option {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 18px 20px;
-    border: 1.5px solid rgba(28,15,6,0.15);
-    border-radius: 4px;
-    cursor: pointer;
-    background: #fff;
-    transition: border-color 0.2s, background 0.2s;
-  }
-  .pool-option.selected {
-    border-color: #C4521E;
-    background: rgba(196,82,30,0.04);
-  }
-  .pool-option-left {}
-  .pool-option-name {
-    font-family: "Courier Prime", monospace;
-    font-weight: 700;
-    font-size: 17px;
-    color: #1C0F06;
-    margin-bottom: 2px;
-  }
-  .pool-option-dims {
-    font-family: "DM Sans", sans-serif;
-    font-size: 12px;
-    color: #1C0F06;
-    opacity: 0.5;
-  }
-  .pool-option-price {
-    font-family: "Courier Prime", monospace;
-    font-size: 17px;
-    color: #1C0F06;
-    font-weight: 400;
-  }
-
-  /* SECTION LABEL */
-  .section-label {
-    font-family: "DM Sans", sans-serif;
-    font-size: 11px;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    color: #1C0F06;
-    opacity: 0.45;
-    margin-bottom: 16px;
-  }
-
-  /* COLOR PACKAGES */
-  .color-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 12px;
-    margin-bottom: 40px;
-  }
-  .color-option {
-    cursor: pointer;
-    text-align: center;
-  }
-  .color-swatch {
-    width: 100%;
-    aspect-ratio: 1;
-    border-radius: 4px;
-    border: 2px solid transparent;
-    margin-bottom: 8px;
-    background: #E8E3DC;
-    transition: border-color 0.2s;
-    position: relative;
-    overflow: hidden;
-  }
-  .color-swatch img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-  }
-  .color-option.selected .color-swatch { border-color: #C4521E; }
-  .color-option-name {
-    font-family: "Courier Prime", monospace;
-    font-size: 12px;
-    color: #1C0F06;
-  }
-  .color-option-price {
-    font-family: "DM Sans", sans-serif;
-    font-size: 10px;
-    color: #1C0F06;
-    opacity: 0.45;
-    letter-spacing: 0.08em;
-  }
-  /* Swatch placeholder colors */
-  .swatch-ivory { background: #F5F0E8; }
-  .swatch-dune { background: #C9B99A; }
-  .swatch-agave { background: #8FA88A; }
-  .swatch-terracotta { background: #C4521E; }
-  .swatch-blue { background: #5B8FA8; }
-  .swatch-slate { background: #4A4F54; }
-
-  /* ADD-ONS */
-  .addon-row {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 16px 0;
-    border-bottom: 1px solid rgba(28,15,6,0.08);
-    gap: 16px;
-  }
-  .addon-row:last-child { border-bottom: none; }
-  .addon-left { display: flex; align-items: center; gap: 12px; flex: 1; }
-  .addon-left input[type="checkbox"] {
-    width: 20px; height: 20px;
-    accent-color: #C4521E;
-    cursor: pointer;
-    flex-shrink: 0;
-  }
-  .addon-name {
-    font-family: "Courier Prime", monospace;
-    font-size: 14px;
-    color: #1C0F06;
-    cursor: pointer;
-  }
-  .addon-right {
-    font-family: "Courier Prime", monospace;
-    font-size: 14px;
-    color: #1C0F06;
-    white-space: nowrap;
-    opacity: 0.6;
-  }
-  .addon-free { color: #C4521E !important; opacity: 1 !important; font-weight: 700; }
-
-  /* STICKY BOTTOM BAR */
-  .sticky-bar {
-    position: fixed;
-    bottom: 0; left: 0; right: 0;
-    background: #C4521E;
-    padding: 16px 24px;
-    z-index: 1000;
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-  }
-  .sticky-bar-top {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 12px;
-  }
-  .sticky-toggle {
-    display: flex;
-    background: rgba(255,255,255,0.15);
-    border-radius: 100px;
-    overflow: hidden;
-  }
-  .sticky-toggle button {
-    padding: 6px 16px;
-    border: none;
-    background: transparent;
-    color: rgba(255,255,255,0.7);
-    font-family: "DM Sans", sans-serif;
-    font-size: 12px;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    cursor: pointer;
-    transition: all 0.2s;
-    border-radius: 100px;
-  }
-  .sticky-toggle button.active {
-    background: #fff;
-    color: #C4521E;
-  }
-  .sticky-price-label {
-    font-family: "DM Sans", sans-serif;
-    font-size: 10px;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-    color: rgba(255,255,255,0.65);
-  }
-  .sticky-price {
-    font-family: "Courier Prime", monospace;
-    font-size: 28px;
-    font-weight: 700;
-    color: #fff;
-    line-height: 1;
-  }
-  .sticky-monthly {
-    font-family: "DM Sans", sans-serif;
-    font-size: 13px;
-    color: rgba(255,255,255,0.7);
-  }
-  .sticky-cta {
-    display: block;
-    background: #fff;
-    color: #C4521E;
-    text-align: center;
-    padding: 14px;
-    border-radius: 100px;
-    font-family: "DM Sans", sans-serif;
-    font-size: 13px;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    text-decoration: none;
-    font-weight: 400;
-    margin-top: 4px;
-  }
-
-  /* Desktop: center sticky bar payment toggle, price, and CTA */
-  @media (min-width:601px) {
-    .sticky-bar-top { justify-content: center; gap: 24px; }
-    .sticky-cta { width: auto; margin: 0 auto; }
-  }
-
-  .build-inner { max-width: 640px; margin: 0 auto; }
-    /* ===== Pool Configuration Showcase ===== */
-    .config-showcase{max-width:640px;margin:0 auto 48px;}
-    .config-showcase .tc-header{text-align:center;background:#FFFFFF;}
-    .config-showcase .config-stage{background:#FFFFFF;}
-    .config-showcase .config-caption{background:#FFFFFF;}
-    .config-showcase .tier-selector{background:#FFFFFF;}
-    .wf-showcase .tier-selector{grid-template-columns:repeat(2,1fr);}
-    .config-stage{position:relative;padding:8px;}
-    .config-arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:2;width:44px;height:44px;border-radius:50%;
-      border:1px solid rgba(196,82,30,0.4);background:rgba(255,255,255,0.85);color:#C4521E;
-      font-size:20px;line-height:1;cursor:pointer;display:flex;align-items:center;
-      justify-content:center;transition:background 0.2s,color 0.2s;font-family:"Courier Prime",monospace;
-      box-shadow:0 1px 3px rgba(0,0,0,0.12);}
-    #cfg-prev{left:12px;}
-    #cfg-next{right:12px;}
-    .config-arrow:hover{background:#C4521E;color:#F3EBE1;}
-    .config-image{position:relative;aspect-ratio:4/3;border:none;border-radius:2px;overflow:hidden;background:#FFFFFF;}
-    .config-image img{width:100%;height:100%;display:block;object-fit:contain;}
-    .config-ph{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;
-      justify-content:center;gap:8px;text-align:center;padding:16px;
-      background:repeating-linear-gradient(45deg,#F3EBE1,#F3EBE1 12px,#EFE6D6 12px,#EFE6D6 24px);}
-    .config-ph-tier{font-family:"Courier Prime",monospace;font-weight:700;font-size:clamp(20px,4vw,30px);letter-spacing:0.12em;color:#C4521E;}
-    .config-ph-name{font-family:"Courier Prime",monospace;font-weight:700;font-size:clamp(16px,3vw,24px);letter-spacing:0.08em;color:#1C0F06;}
-    .config-ph-tag{font-size:11px;letter-spacing:0.18em;text-transform:uppercase;color:#957060;margin-top:6px;}
-    .config-caption{text-align:center;padding:4px 24px 20px;}
-    .config-name{font-family:"Courier Prime",monospace;font-weight:700;font-size:22px;color:#1C0F06;}
-    .config-size{font-size:13px;letter-spacing:0.08em;color:#957060;margin-top:4px;}
-    .tier-selector{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;
-      padding:20px 24px 24px;border-top:1px solid rgba(196,82,30,0.2);}
-    .tier-btn{font-family:"Courier Prime",monospace;font-weight:700;font-size:13px;letter-spacing:0.1em;
-      text-transform:uppercase;padding:12px 8px;cursor:pointer;border-radius:100px;
-      border:1px solid rgba(196,82,30,0.4);background:#F3EBE1;color:#1C0F06;
-      transition:background 0.2s,color 0.2s,border-color 0.2s;}
-    .tier-btn:hover{border-color:#C4521E;}
-    .tier-btn.is-active{background:#C4521E;color:#F3EBE1;border-color:#C4521E;}
-    @media(max-width:600px){
-      .config-stage{padding:8px 6px;}
-      .config-arrow{font-size:17px;}
-      #cfg-prev{left:6px;}
-      #cfg-next{right:6px;}
-      .config-name{font-size:19px;}
-      .tier-selector{gap:8px;padding:16px;}
-      .tier-btn{font-size:12px;padding:11px 4px;letter-spacing:0.06em;}
+    @media(max-width:900px){
+      .pg-section{padding:72px 20px;}
+      #build{padding-top:128px;}
+      .sum{grid-template-columns:minmax(0,1fr);}
+      .sum-lines{padding:28px 24px 12px;}
+      .sum-side{padding:28px 24px;border-left:0;border-top:1px solid rgba(28,15,6,0.08);border-radius:0 0 4px 4px;}
     }
-
-    /* ===== Schedule Your Escape Modal ===== */
-    .ty-modal{position:fixed;inset:0;z-index:2000;display:flex;align-items:flex-start;justify-content:center;padding:24px 16px;overflow-y:auto;}
-    .ty-modal-backdrop{position:fixed;inset:0;background:rgba(28,15,6,0.6);}
-    .ty-modal-content{position:relative;z-index:1;width:100%;max-width:560px;margin:auto;background:#F5EDD9;border:1px solid rgba(196,82,30,0.25);border-radius:4px;box-shadow:0 12px 48px rgba(28,15,6,0.3);overflow:hidden;animation:tyModalIn 0.28s ease;}
-    @keyframes tyModalIn{from{opacity:0;transform:translateY(16px);}to{opacity:1;transform:translateY(0);}}
-    .ty-modal-close{position:absolute;top:12px;right:14px;z-index:3;width:36px;height:36px;border:none;background:transparent;color:#1C0F06;font-size:28px;line-height:1;cursor:pointer;border-radius:50%;transition:color 0.2s,background 0.2s;font-family:"Courier Prime",monospace;}
-    .ty-modal-close:hover{color:#C4521E;background:rgba(196,82,30,0.08);}
-    .ty-modal-summary{padding:32px 28px 24px;border-bottom:1px solid rgba(196,82,30,0.2);background:#F5EDD9;}
-    .ty-modal-summary .tc-punch-label{margin-bottom:4px;}
-    .ty-modal-summary h2{font-size:clamp(24px,3vw,30px);margin-bottom:20px;}
-    .ty-modal-config{display:flex;flex-direction:column;}
-    .ty-config-row{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:11px 0;border-bottom:1px solid rgba(28,15,6,0.1);}
-    .ty-config-row:last-child{border-bottom:none;}
-    .ty-config-label{font-family:"DM Sans",sans-serif;font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:#1C0F06;opacity:0.55;flex-shrink:0;}
-    .ty-config-row span:last-child{font-family:"Courier Prime",monospace;font-size:15px;color:#1C0F06;text-align:right;}
-    .ty-config-total{margin-top:6px;padding-top:16px;border-top:1px solid rgba(196,82,30,0.3);border-bottom:none;}
-    .ty-config-total .ty-config-label{opacity:1;font-weight:700;}
-    #ty-config-price{font-weight:700;font-size:24px!important;color:#C4521E!important;}
-    .ty-modal-form{padding:20px 20px 24px;background:#F3EBE1;}
-    .ty-modal-form iframe{display:block;width:100%;border:none;border-radius:4px;background:#F3EBE1;}
-    @media(max-width:600px){
-      .ty-modal{padding:0;}
-      .ty-modal-content{max-width:none;min-height:100vh;border:none;border-radius:0;margin:0;}
-      .ty-modal-summary{padding:56px 20px 20px;}
-      .ty-modal-form{padding:16px 12px 24px;}
+    @media(max-width:700px){
+      .fit-grid,.life-grid{grid-template-columns:minmax(0,1fr);}
+      .life-grid .opt{display:grid;grid-template-columns:120px minmax(0,1fr);}
+      .life-img{aspect-ratio:auto;height:100%;min-height:120px;border-bottom:0;border-right:1px solid rgba(28,15,6,0.08);}
+      .life-body{padding-right:48px;}   /* clear of the selection circle */
+      .pal-chips{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:12px;}
+      .pal-board{grid-template-columns:minmax(0,1fr);padding:20px;gap:16px;}
+      .pal-board img{max-width:280px;margin:0 auto;}
+      .cfg-visual{padding:20px;}
+      .cfg-tier{font-size:24px;}
+      .price-total{font-size:34px;}
+      .step-title{font-size:26px;}
+      .std{grid-template-columns:minmax(0,1fr);}
+      .std-group + .std-group{border-left:0;border-top:1px solid rgba(28,15,6,0.08);}
+      .std-group{padding:24px;}
+      .real{grid-template-columns:minmax(0,1fr);}
+      .sum-total{font-size:38px;}
+      .row{padding:14px 16px;column-gap:12px;}
+      .bd-sum{padding:48px 20px 16px;}
+      .bd-form{padding:0 12px 16px;}
+      .pbar{padding:10px 16px calc(10px + env(safe-area-inset-bottom));}
+      .pbar-label{display:none;}   /* one slim row on phones: total + button */
+      .pbar-total{font-size:20px;}
     }
+    @media(max-height:760px) and (min-width:1061px){.cfg-visual{position:static;}}
   </style>
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "HomeAndConstructionBusiness",
-    "@id": "https://afterhourspoolco.com/#business",
-    "name": "After Hours Pool Co.",
-    "alternateName": "After Hours Pools",
-    "url": "https://afterhourspoolco.com",
-    "logo": "https://res.cloudinary.com/dueqxh9bo/image/upload/f_auto,q_auto/v1776023429/heroafterhours_cuqsgt.png",
-    "image": "https://res.cloudinary.com/dueqxh9bo/image/upload/f_auto,q_auto/v1776023429/heroafterhours_cuqsgt.png",
-    "description": "Custom pool builder serving the Phoenix metro area with transparent pricing and an 8-week build timeline.",
-    "address": {
-      "@type": "PostalAddress",
-      "addressLocality": "Phoenix",
-      "addressRegion": "AZ",
-      "addressCountry": "US"
-    },
-    "telephone": "+1-602-803-3095",
-    "priceRange": "$$$",
-    "currenciesAccepted": "USD",
-    "paymentAccepted": "Cash, Credit Card, Financing",
-    "areaServed": [
-      {"@type": "City", "name": "Phoenix", "containedInPlace": {"@type": "State", "name": "Arizona"}},
-      {"@type": "City", "name": "Scottsdale", "containedInPlace": {"@type": "State", "name": "Arizona"}},
-      {"@type": "City", "name": "Peoria", "containedInPlace": {"@type": "State", "name": "Arizona"}},
-      {"@type": "City", "name": "Mesa", "containedInPlace": {"@type": "State", "name": "Arizona"}},
-      {"@type": "City", "name": "Gilbert", "containedInPlace": {"@type": "State", "name": "Arizona"}},
-      {"@type": "City", "name": "Chandler", "containedInPlace": {"@type": "State", "name": "Arizona"}}
-    ],
-    "openingHoursSpecification": {
-      "@type": "OpeningHoursSpecification",
-      "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
-      "opens": "08:00",
-      "closes": "17:00"
-    },
-    "founder": [
-      {"@type": "Person", "name": "Michael Schinzel"},
-      {"@type": "Person", "name": "Kayne Zamorano"}
-    ],
-    "sameAs": [
-      "https://www.instagram.com/afterhourspoolco"
-    ]
-  }
-  </script>
-  <script type="application/ld+json">
-  [
+{
+  "@context": "https://schema.org",
+  "@type": "HomeAndConstructionBusiness",
+  "@id": "https://afterhourspoolco.com/#business",
+  "name": "After Hours Pool Co.",
+  "alternateName": "After Hours Pools",
+  "url": "https://afterhourspoolco.com",
+  "logo": {
+    "@type": "ImageObject",
+    "url": "https://res.cloudinary.com/dueqxh9bo/image/upload/f_png,w_600/v1796849108/After_Hours_Final_Logo_fhnxgt.png",
+    "width": 600,
+    "height": 600
+  },
+  "image": "https://res.cloudinary.com/dueqxh9bo/image/upload/f_auto,q_auto/v1776023429/heroafterhours_cuqsgt.png",
+  "description": "Pool builder serving the Phoenix metro area with fixed, transparent pricing and an 8-week build timeline.",
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Phoenix",
+    "addressRegion": "AZ",
+    "addressCountry": "US"
+  },
+  "telephone": "+1-602-803-3095",
+  "priceRange": "$$$",
+  "currenciesAccepted": "USD",
+  "paymentAccepted": "Cash, Credit Card, Financing",
+  "areaServed": [
     {
-      "@context": "https://schema.org",
-      "@type": "Service",
-      "serviceType": "Custom Pool Construction",
-      "name": "Private",
-      "description": "10' × 18' pool with 4.5' depth. All-in pricing. Built in Phoenix, AZ.",
-      "provider": {"@id": "https://afterhourspoolco.com/#business"},
-      "areaServed": [
-        {"@type": "City", "name": "Phoenix"},
-        {"@type": "City", "name": "Scottsdale"},
-        {"@type": "City", "name": "Peoria"},
-        {"@type": "City", "name": "Mesa"},
-        {"@type": "City", "name": "Gilbert"},
-        {"@type": "City", "name": "Chandler"}
-      ],
-      "offers": {
-        "@type": "Offer",
-        "price": "45000",
-        "priceCurrency": "USD",
-        "availability": "https://schema.org/InStock"
-      },
-      "hasOfferCatalog": {
-        "@type": "OfferCatalog",
-        "name": "Available Add-Ons",
-        "itemListElement": [
-          {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Baja Shelf"}, "price": "0", "priceCurrency": "USD", "description": "Included at no additional charge"},
-          {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Salt System"}, "price": "4000", "priceCurrency": "USD"},
-          {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Water Feature"}, "price": "7500", "priceCurrency": "USD"},
-          {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Heater (includes gas plumbing and electrical)"}, "price": "9500", "priceCurrency": "USD"},
-          {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Heat/Cool Pump (includes plumbing and electrical)"}, "price": "8500", "priceCurrency": "USD"},
-          {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Chiller (includes plumbing and electrical)"}, "price": "6500", "priceCurrency": "USD"},
-          {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Infloor Cleaning (Paramount system)"}, "price": "12500", "priceCurrency": "USD"},
-          {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Spa"}, "price": "25000", "priceCurrency": "USD"}
-        ]
+      "@type": "City",
+      "name": "Phoenix",
+      "containedInPlace": {
+        "@type": "State",
+        "name": "Arizona"
       }
     },
     {
-      "@context": "https://schema.org",
-      "@type": "Service",
-      "serviceType": "Custom Pool Construction",
-      "name": "Social",
-      "description": "12' × 24' pool with 5' depth. All-in pricing. Built in Phoenix, AZ.",
-      "provider": {"@id": "https://afterhourspoolco.com/#business"},
-      "areaServed": [
-        {"@type": "City", "name": "Phoenix"},
-        {"@type": "City", "name": "Scottsdale"},
-        {"@type": "City", "name": "Peoria"},
-        {"@type": "City", "name": "Mesa"},
-        {"@type": "City", "name": "Gilbert"},
-        {"@type": "City", "name": "Chandler"}
-      ],
-      "offers": {
-        "@type": "Offer",
-        "price": "52500",
-        "priceCurrency": "USD",
-        "availability": "https://schema.org/InStock"
-      },
-      "hasOfferCatalog": {
-        "@type": "OfferCatalog",
-        "name": "Available Add-Ons",
-        "itemListElement": [
-          {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Baja Shelf"}, "price": "0", "priceCurrency": "USD", "description": "Included at no additional charge"},
-          {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Salt System"}, "price": "4000", "priceCurrency": "USD"},
-          {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Water Feature"}, "price": "7500", "priceCurrency": "USD"},
-          {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Heater (includes gas plumbing and electrical)"}, "price": "9500", "priceCurrency": "USD"},
-          {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Heat/Cool Pump (includes plumbing and electrical)"}, "price": "8500", "priceCurrency": "USD"},
-          {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Chiller (includes plumbing and electrical)"}, "price": "6500", "priceCurrency": "USD"},
-          {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Infloor Cleaning (Paramount system)"}, "price": "12500", "priceCurrency": "USD"},
-          {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Spa"}, "price": "25000", "priceCurrency": "USD"}
-        ]
+      "@type": "City",
+      "name": "Scottsdale",
+      "containedInPlace": {
+        "@type": "State",
+        "name": "Arizona"
       }
     },
     {
-      "@context": "https://schema.org",
-      "@type": "Service",
-      "serviceType": "Custom Pool Construction",
-      "name": "Gathering",
-      "description": "14' × 28' pool with 5.5' depth. All-in pricing. Built in Phoenix, AZ.",
-      "provider": {"@id": "https://afterhourspoolco.com/#business"},
-      "areaServed": [
-        {"@type": "City", "name": "Phoenix"},
-        {"@type": "City", "name": "Scottsdale"},
-        {"@type": "City", "name": "Peoria"},
-        {"@type": "City", "name": "Mesa"},
-        {"@type": "City", "name": "Gilbert"},
-        {"@type": "City", "name": "Chandler"}
-      ],
-      "offers": {
-        "@type": "Offer",
-        "price": "60000",
-        "priceCurrency": "USD",
-        "availability": "https://schema.org/InStock"
-      },
-      "hasOfferCatalog": {
-        "@type": "OfferCatalog",
-        "name": "Available Add-Ons",
-        "itemListElement": [
-          {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Baja Shelf"}, "price": "0", "priceCurrency": "USD", "description": "Included at no additional charge"},
-          {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Salt System"}, "price": "4000", "priceCurrency": "USD"},
-          {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Water Feature"}, "price": "7500", "priceCurrency": "USD"},
-          {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Heater (includes gas plumbing and electrical)"}, "price": "9500", "priceCurrency": "USD"},
-          {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Heat/Cool Pump (includes plumbing and electrical)"}, "price": "8500", "priceCurrency": "USD"},
-          {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Chiller (includes plumbing and electrical)"}, "price": "6500", "priceCurrency": "USD"},
-          {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Infloor Cleaning (Paramount system)"}, "price": "12500", "priceCurrency": "USD"},
-          {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Spa"}, "price": "25000", "priceCurrency": "USD"}
-        ]
+      "@type": "City",
+      "name": "Paradise Valley",
+      "containedInPlace": {
+        "@type": "State",
+        "name": "Arizona"
+      }
+    },
+    {
+      "@type": "City",
+      "name": "Cave Creek",
+      "containedInPlace": {
+        "@type": "State",
+        "name": "Arizona"
+      }
+    },
+    {
+      "@type": "City",
+      "name": "Carefree",
+      "containedInPlace": {
+        "@type": "State",
+        "name": "Arizona"
+      }
+    },
+    {
+      "@type": "City",
+      "name": "Anthem",
+      "containedInPlace": {
+        "@type": "State",
+        "name": "Arizona"
+      }
+    },
+    {
+      "@type": "City",
+      "name": "Peoria",
+      "containedInPlace": {
+        "@type": "State",
+        "name": "Arizona"
+      }
+    },
+    {
+      "@type": "City",
+      "name": "Glendale",
+      "containedInPlace": {
+        "@type": "State",
+        "name": "Arizona"
+      }
+    },
+    {
+      "@type": "City",
+      "name": "Surprise",
+      "containedInPlace": {
+        "@type": "State",
+        "name": "Arizona"
+      }
+    },
+    {
+      "@type": "City",
+      "name": "Goodyear",
+      "containedInPlace": {
+        "@type": "State",
+        "name": "Arizona"
+      }
+    },
+    {
+      "@type": "City",
+      "name": "Buckeye",
+      "containedInPlace": {
+        "@type": "State",
+        "name": "Arizona"
+      }
+    },
+    {
+      "@type": "City",
+      "name": "Litchfield Park",
+      "containedInPlace": {
+        "@type": "State",
+        "name": "Arizona"
+      }
+    },
+    {
+      "@type": "City",
+      "name": "Avondale",
+      "containedInPlace": {
+        "@type": "State",
+        "name": "Arizona"
+      }
+    },
+    {
+      "@type": "City",
+      "name": "Mesa",
+      "containedInPlace": {
+        "@type": "State",
+        "name": "Arizona"
+      }
+    },
+    {
+      "@type": "City",
+      "name": "Gilbert",
+      "containedInPlace": {
+        "@type": "State",
+        "name": "Arizona"
+      }
+    },
+    {
+      "@type": "City",
+      "name": "Chandler",
+      "containedInPlace": {
+        "@type": "State",
+        "name": "Arizona"
+      }
+    },
+    {
+      "@type": "City",
+      "name": "Tempe",
+      "containedInPlace": {
+        "@type": "State",
+        "name": "Arizona"
+      }
+    },
+    {
+      "@type": "City",
+      "name": "Ahwatukee",
+      "containedInPlace": {
+        "@type": "State",
+        "name": "Arizona"
+      }
+    },
+    {
+      "@type": "City",
+      "name": "Queen Creek",
+      "containedInPlace": {
+        "@type": "State",
+        "name": "Arizona"
       }
     }
+  ],
+  "openingHoursSpecification": {
+    "@type": "OpeningHoursSpecification",
+    "dayOfWeek": [
+      "Monday",
+      "Tuesday",
+      "Wednesday",
+      "Thursday",
+      "Friday"
+    ],
+    "opens": "08:00",
+    "closes": "17:00"
+  },
+  "founder": [
+    {
+      "@type": "Person",
+      "name": "Michael Schinzel"
+    },
+    {
+      "@type": "Person",
+      "name": "Kayne Zamorano"
+    }
+  ],
+  "sameAs": [
+    "https://www.instagram.com/afterhourspoolco"
   ]
+}
   </script>
   <script type="application/ld+json">
+[
   {
     "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    "itemListElement": [
-      {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://afterhourspoolco.com/"},
-      {"@type": "ListItem", "position": 2, "name": "Our Pools", "item": "https://afterhourspoolco.com/pools"}
-    ]
+    "@type": "Service",
+    "serviceType": "Swimming Pool Construction",
+    "name": "Private",
+    "description": "10' × 18' pool, 5' depth, with an optional 4' Baja shelf.",
+    "provider": {
+      "@id": "https://afterhourspoolco.com/#business"
+    },
+    "areaServed": [
+      {
+        "@type": "City",
+        "name": "Phoenix",
+        "containedInPlace": {
+          "@type": "State",
+          "name": "Arizona"
+        }
+      },
+      {
+        "@type": "City",
+        "name": "Scottsdale",
+        "containedInPlace": {
+          "@type": "State",
+          "name": "Arizona"
+        }
+      },
+      {
+        "@type": "City",
+        "name": "Paradise Valley",
+        "containedInPlace": {
+          "@type": "State",
+          "name": "Arizona"
+        }
+      },
+      {
+        "@type": "City",
+        "name": "Cave Creek",
+        "containedInPlace": {
+          "@type": "State",
+          "name": "Arizona"
+        }
+      },
+      {
+        "@type": "City",
+        "name": "Carefree",
+        "containedInPlace": {
+          "@type": "State",
+          "name": "Arizona"
+        }
+      },
+      {
+        "@type": "City",
+        "name": "Anthem",
+        "containedInPlace": {
+          "@type": "State",
+          "name": "Arizona"
+        }
+      },
+      {
+        "@type": "City",
+        "name": "Peoria",
+        "containedInPlace": {
+          "@type": "State",
+          "name": "Arizona"
+        }
+      },
+      {
+        "@type": "City",
+        "name": "Glendale",
+        "containedInPlace": {
+          "@type": "State",
+          "name": "Arizona"
+        }
+      },
+      {
+        "@type": "City",
+        "name": "Surprise",
+        "containedInPlace": {
+          "@type": "State",
+          "name": "Arizona"
+        }
+      },
+      {
+        "@type": "City",
+        "name": "Goodyear",
+        "containedInPlace": {
+          "@type": "State",
+          "name": "Arizona"
+        }
+      },
+      {
+        "@type": "City",
+        "name": "Buckeye",
+        "containedInPlace": {
+          "@type": "State",
+          "name": "Arizona"
+        }
+      },
+      {
+        "@type": "City",
+        "name": "Litchfield Park",
+        "containedInPlace": {
+          "@type": "State",
+          "name": "Arizona"
+        }
+      },
+      {
+        "@type": "City",
+        "name": "Avondale",
+        "containedInPlace": {
+          "@type": "State",
+          "name": "Arizona"
+        }
+      },
+      {
+        "@type": "City",
+        "name": "Mesa",
+        "containedInPlace": {
+          "@type": "State",
+          "name": "Arizona"
+        }
+      },
+      {
+        "@type": "City",
+        "name": "Gilbert",
+        "containedInPlace": {
+          "@type": "State",
+          "name": "Arizona"
+        }
+      },
+      {
+        "@type": "City",
+        "name": "Chandler",
+        "containedInPlace": {
+          "@type": "State",
+          "name": "Arizona"
+        }
+      },
+      {
+        "@type": "City",
+        "name": "Tempe",
+        "containedInPlace": {
+          "@type": "State",
+          "name": "Arizona"
+        }
+      },
+      {
+        "@type": "City",
+        "name": "Ahwatukee",
+        "containedInPlace": {
+          "@type": "State",
+          "name": "Arizona"
+        }
+      },
+      {
+        "@type": "City",
+        "name": "Queen Creek",
+        "containedInPlace": {
+          "@type": "State",
+          "name": "Arizona"
+        }
+      }
+    ],
+    "offers": {
+      "@type": "Offer",
+      "price": "45000",
+      "priceCurrency": "USD",
+      "availability": "https://schema.org/InStock"
+    },
+    "hasOfferCatalog": {
+      "@type": "OfferCatalog",
+      "name": "Available Upgrades",
+      "itemListElement": [
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Baja Shelf"
+          },
+          "price": "0",
+          "priceCurrency": "USD",
+          "description": "Included at no additional charge"
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Water Feature or Rain Curtain"
+          },
+          "price": "7500",
+          "priceCurrency": "USD"
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Spa (includes iAquaLink automation and Jandy 2.7 VSPLUSHP pump)"
+          },
+          "price": "25000",
+          "priceCurrency": "USD"
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Salt System"
+          },
+          "price": "4000",
+          "priceCurrency": "USD"
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Heater (includes gas plumbing and electrical)"
+          },
+          "price": "9500",
+          "priceCurrency": "USD"
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Heat & Cool Pump (includes plumbing and electrical)"
+          },
+          "price": "8500",
+          "priceCurrency": "USD"
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Chiller (includes plumbing and electrical)"
+          },
+          "price": "6500",
+          "priceCurrency": "USD"
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "In-Floor Cleaning (Paramount system)"
+          },
+          "price": "12500",
+          "priceCurrency": "USD"
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Slate palette"
+          },
+          "price": "5000",
+          "priceCurrency": "USD"
+        }
+      ]
+    }
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "serviceType": "Swimming Pool Construction",
+    "name": "Social",
+    "description": "12' × 24' pool, 5'6\" depth, with an optional 5' Baja shelf.",
+    "provider": {
+      "@id": "https://afterhourspoolco.com/#business"
+    },
+    "areaServed": [
+      {
+        "@type": "City",
+        "name": "Phoenix",
+        "containedInPlace": {
+          "@type": "State",
+          "name": "Arizona"
+        }
+      },
+      {
+        "@type": "City",
+        "name": "Scottsdale",
+        "containedInPlace": {
+          "@type": "State",
+          "name": "Arizona"
+        }
+      },
+      {
+        "@type": "City",
+        "name": "Paradise Valley",
+        "containedInPlace": {
+          "@type": "State",
+          "name": "Arizona"
+        }
+      },
+      {
+        "@type": "City",
+        "name": "Cave Creek",
+        "containedInPlace": {
+          "@type": "State",
+          "name": "Arizona"
+        }
+      },
+      {
+        "@type": "City",
+        "name": "Carefree",
+        "containedInPlace": {
+          "@type": "State",
+          "name": "Arizona"
+        }
+      },
+      {
+        "@type": "City",
+        "name": "Anthem",
+        "containedInPlace": {
+          "@type": "State",
+          "name": "Arizona"
+        }
+      },
+      {
+        "@type": "City",
+        "name": "Peoria",
+        "containedInPlace": {
+          "@type": "State",
+          "name": "Arizona"
+        }
+      },
+      {
+        "@type": "City",
+        "name": "Glendale",
+        "containedInPlace": {
+          "@type": "State",
+          "name": "Arizona"
+        }
+      },
+      {
+        "@type": "City",
+        "name": "Surprise",
+        "containedInPlace": {
+          "@type": "State",
+          "name": "Arizona"
+        }
+      },
+      {
+        "@type": "City",
+        "name": "Goodyear",
+        "containedInPlace": {
+          "@type": "State",
+          "name": "Arizona"
+        }
+      },
+      {
+        "@type": "City",
+        "name": "Buckeye",
+        "containedInPlace": {
+          "@type": "State",
+          "name": "Arizona"
+        }
+      },
+      {
+        "@type": "City",
+        "name": "Litchfield Park",
+        "containedInPlace": {
+          "@type": "State",
+          "name": "Arizona"
+        }
+      },
+      {
+        "@type": "City",
+        "name": "Avondale",
+        "containedInPlace": {
+          "@type": "State",
+          "name": "Arizona"
+        }
+      },
+      {
+        "@type": "City",
+        "name": "Mesa",
+        "containedInPlace": {
+          "@type": "State",
+          "name": "Arizona"
+        }
+      },
+      {
+        "@type": "City",
+        "name": "Gilbert",
+        "containedInPlace": {
+          "@type": "State",
+          "name": "Arizona"
+        }
+      },
+      {
+        "@type": "City",
+        "name": "Chandler",
+        "containedInPlace": {
+          "@type": "State",
+          "name": "Arizona"
+        }
+      },
+      {
+        "@type": "City",
+        "name": "Tempe",
+        "containedInPlace": {
+          "@type": "State",
+          "name": "Arizona"
+        }
+      },
+      {
+        "@type": "City",
+        "name": "Ahwatukee",
+        "containedInPlace": {
+          "@type": "State",
+          "name": "Arizona"
+        }
+      },
+      {
+        "@type": "City",
+        "name": "Queen Creek",
+        "containedInPlace": {
+          "@type": "State",
+          "name": "Arizona"
+        }
+      }
+    ],
+    "offers": {
+      "@type": "Offer",
+      "price": "52500",
+      "priceCurrency": "USD",
+      "availability": "https://schema.org/InStock"
+    },
+    "hasOfferCatalog": {
+      "@type": "OfferCatalog",
+      "name": "Available Upgrades",
+      "itemListElement": [
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Baja Shelf"
+          },
+          "price": "0",
+          "priceCurrency": "USD",
+          "description": "Included at no additional charge"
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Water Feature or Rain Curtain"
+          },
+          "price": "7500",
+          "priceCurrency": "USD"
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Spa (includes iAquaLink automation and Jandy 2.7 VSPLUSHP pump)"
+          },
+          "price": "25000",
+          "priceCurrency": "USD"
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Salt System"
+          },
+          "price": "4000",
+          "priceCurrency": "USD"
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Heater (includes gas plumbing and electrical)"
+          },
+          "price": "9500",
+          "priceCurrency": "USD"
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Heat & Cool Pump (includes plumbing and electrical)"
+          },
+          "price": "8500",
+          "priceCurrency": "USD"
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Chiller (includes plumbing and electrical)"
+          },
+          "price": "6500",
+          "priceCurrency": "USD"
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "In-Floor Cleaning (Paramount system)"
+          },
+          "price": "12500",
+          "priceCurrency": "USD"
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Slate palette"
+          },
+          "price": "5000",
+          "priceCurrency": "USD"
+        }
+      ]
+    }
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "serviceType": "Swimming Pool Construction",
+    "name": "Gathering",
+    "description": "14' × 28' pool, 6' depth, with an optional 6' Baja shelf.",
+    "provider": {
+      "@id": "https://afterhourspoolco.com/#business"
+    },
+    "areaServed": [
+      {
+        "@type": "City",
+        "name": "Phoenix",
+        "containedInPlace": {
+          "@type": "State",
+          "name": "Arizona"
+        }
+      },
+      {
+        "@type": "City",
+        "name": "Scottsdale",
+        "containedInPlace": {
+          "@type": "State",
+          "name": "Arizona"
+        }
+      },
+      {
+        "@type": "City",
+        "name": "Paradise Valley",
+        "containedInPlace": {
+          "@type": "State",
+          "name": "Arizona"
+        }
+      },
+      {
+        "@type": "City",
+        "name": "Cave Creek",
+        "containedInPlace": {
+          "@type": "State",
+          "name": "Arizona"
+        }
+      },
+      {
+        "@type": "City",
+        "name": "Carefree",
+        "containedInPlace": {
+          "@type": "State",
+          "name": "Arizona"
+        }
+      },
+      {
+        "@type": "City",
+        "name": "Anthem",
+        "containedInPlace": {
+          "@type": "State",
+          "name": "Arizona"
+        }
+      },
+      {
+        "@type": "City",
+        "name": "Peoria",
+        "containedInPlace": {
+          "@type": "State",
+          "name": "Arizona"
+        }
+      },
+      {
+        "@type": "City",
+        "name": "Glendale",
+        "containedInPlace": {
+          "@type": "State",
+          "name": "Arizona"
+        }
+      },
+      {
+        "@type": "City",
+        "name": "Surprise",
+        "containedInPlace": {
+          "@type": "State",
+          "name": "Arizona"
+        }
+      },
+      {
+        "@type": "City",
+        "name": "Goodyear",
+        "containedInPlace": {
+          "@type": "State",
+          "name": "Arizona"
+        }
+      },
+      {
+        "@type": "City",
+        "name": "Buckeye",
+        "containedInPlace": {
+          "@type": "State",
+          "name": "Arizona"
+        }
+      },
+      {
+        "@type": "City",
+        "name": "Litchfield Park",
+        "containedInPlace": {
+          "@type": "State",
+          "name": "Arizona"
+        }
+      },
+      {
+        "@type": "City",
+        "name": "Avondale",
+        "containedInPlace": {
+          "@type": "State",
+          "name": "Arizona"
+        }
+      },
+      {
+        "@type": "City",
+        "name": "Mesa",
+        "containedInPlace": {
+          "@type": "State",
+          "name": "Arizona"
+        }
+      },
+      {
+        "@type": "City",
+        "name": "Gilbert",
+        "containedInPlace": {
+          "@type": "State",
+          "name": "Arizona"
+        }
+      },
+      {
+        "@type": "City",
+        "name": "Chandler",
+        "containedInPlace": {
+          "@type": "State",
+          "name": "Arizona"
+        }
+      },
+      {
+        "@type": "City",
+        "name": "Tempe",
+        "containedInPlace": {
+          "@type": "State",
+          "name": "Arizona"
+        }
+      },
+      {
+        "@type": "City",
+        "name": "Ahwatukee",
+        "containedInPlace": {
+          "@type": "State",
+          "name": "Arizona"
+        }
+      },
+      {
+        "@type": "City",
+        "name": "Queen Creek",
+        "containedInPlace": {
+          "@type": "State",
+          "name": "Arizona"
+        }
+      }
+    ],
+    "offers": {
+      "@type": "Offer",
+      "price": "60000",
+      "priceCurrency": "USD",
+      "availability": "https://schema.org/InStock"
+    },
+    "hasOfferCatalog": {
+      "@type": "OfferCatalog",
+      "name": "Available Upgrades",
+      "itemListElement": [
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Baja Shelf"
+          },
+          "price": "0",
+          "priceCurrency": "USD",
+          "description": "Included at no additional charge"
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Water Feature or Rain Curtain"
+          },
+          "price": "7500",
+          "priceCurrency": "USD"
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Spa (includes iAquaLink automation and Jandy 2.7 VSPLUSHP pump)"
+          },
+          "price": "25000",
+          "priceCurrency": "USD"
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Salt System"
+          },
+          "price": "4000",
+          "priceCurrency": "USD"
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Heater (includes gas plumbing and electrical)"
+          },
+          "price": "9500",
+          "priceCurrency": "USD"
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Heat & Cool Pump (includes plumbing and electrical)"
+          },
+          "price": "8500",
+          "priceCurrency": "USD"
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Chiller (includes plumbing and electrical)"
+          },
+          "price": "6500",
+          "priceCurrency": "USD"
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "In-Floor Cleaning (Paramount system)"
+          },
+          "price": "12500",
+          "priceCurrency": "USD"
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Slate palette"
+          },
+          "price": "5000",
+          "priceCurrency": "USD"
+        }
+      ]
+    }
   }
+]
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://afterhourspoolco.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Price My Pool",
+      "item": "https://afterhourspoolco.com/pools"
+    }
+  ]
+}
   </script>
 <!-- Meta Pixel Code -->
 <script>
@@ -933,257 +1434,249 @@ src="https://www.facebook.com/tr?id=1472955013947840&ev=PageView&noscript=1"
 })();
 </script>
 
-<h1 style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;">Custom Pool Designs in Phoenix, AZ</h1>
+<main>
 
-<section class="section" style="background:#F3EBE1!important;padding-top:120px;padding-bottom:40px;">
-  <div class="inner" style="max-width:680px;">
+<!-- 1-2. INTRO + BUILD & PRICE -->
+<section id="build" class="pg-section pg-section--sand" aria-labelledby="build-title">
+  <div class="pg-wrap">
+    <header class="intro">
+      <span class="label">The After Hours Collection</span>
+      <h1 id="build-title">Build &amp; Price Your Pool</h1>
+      <p>Make It Yours.</p>
+    </header>
 
-    <h2 style="margin-bottom:8px;text-align:center;">Our Pools</h2>
-    <p class="sub" style="margin-bottom:8px;text-align:center;">Three sizes. All-in pricing.</p>
-    <p class="sub" style="margin-bottom:40px;text-align:center;">Built in Phoenix, AZ.</p>
+    <div class="cfg">
+      <!-- Visual + running price (sticky on desktop) -->
+      <aside class="cfg-visual card" aria-label="Your pool">
+        <div class="cfg-head">
+          <p class="cfg-tier" id="vTier">Private</p>
+          <p class="cfg-dims" id="vDims">10' &times; 18' &middot; 5' depth</p>
+        </div>
+        <div class="cfg-art">
+          <figure>
+            <div class="cfg-render"><img id="vRender" src="https://res.cloudinary.com/dueqxh9bo/image/upload/c_crop,x_270,y_95,w_540,h_900/f_auto,q_auto,w_540/v1781287641/Private_Standard_actbd6.png" alt="Plan view of the Private pool, Standard layout" width="540" height="900"></div>
+            <figcaption class="cfg-cap"><strong id="vLayout">Standard layout</strong>Plan view</figcaption>
+          </figure>
+          <figure>
+            <div class="cfg-board"><img id="vBoard" src="https://res.cloudinary.com/dueqxh9bo/image/upload/f_auto,q_auto,w_600/v1780158887/ivory_gx74ih.png" alt="Ivory collection: coping, waterline tile and interior finish" width="600" height="600"></div>
+            <figcaption class="cfg-cap"><strong id="vColor">Ivory</strong>Your palette</figcaption>
+          </figure>
+        </div>
+        <div class="price" id="panelPrice">
+          <p class="label">Your Pool Price</p>
+          <p class="price-total" id="vTotal" aria-live="polite">$45,000</p>
+          <p class="price-mo">Est. <span id="vMonthly">$299</span>/mo <a href="#finance-note">estimate*</a></p>
+          <p class="price-inc">Plans, permits &amp; construction included.</p>
+        </div>
+        <a class="btn btn--line" href="#summary">Review My Pool</a>
+      </aside>
 
-    <!-- POOL CONFIG SHOWCASE -->
-    <div class="timecard config-showcase">
-      <div class="tc-header">
-        <div class="tc-punch-label">Explore Configurations</div>
-        <div class="tc-pool-name" id="cfg-tier-name">Private</div>
-      </div>
+      <!-- Selections -->
+      <div class="cfg-steps">
 
-      <div class="config-stage">
-        <button type="button" class="config-arrow" id="cfg-prev" aria-label="Previous configuration">&#8592;</button>
-        <div class="config-image" id="cfg-image">
-          <div class="config-ph">
-            <div class="config-ph-tier">PRIVATE</div>
-            <div class="config-ph-name">STANDARD</div>
-            <div class="config-ph-tag">(Placeholder)</div>
+        <!-- 01 -->
+        <section class="step" aria-labelledby="s1">
+          <div class="step-head"><span class="step-no">01 /</span><h2 class="step-title" id="s1">Find Your Fit</h2></div>
+          <div class="fit-grid" role="radiogroup" aria-labelledby="s1">
+            <button type="button" class="opt" role="radio" aria-checked="true" data-tier="private">
+              <span class="opt-tick" aria-hidden="true"></span>
+              <span class="opt-name">Private</span>
+              <span class="opt-price">$45,000</span>
+              <span class="opt-specs"><span>10' &times; 18'</span><span>5' depth</span><span>4' Baja shelf</span></span>
+            </button>
+            <button type="button" class="opt" role="radio" aria-checked="false" data-tier="social">
+              <span class="opt-tick" aria-hidden="true"></span>
+              <span class="opt-name">Social</span>
+              <span class="opt-price">$52,500</span>
+              <span class="opt-specs"><span>12' &times; 24'</span><span>5'6" depth</span><span>5' Baja shelf</span></span>
+            </button>
+            <button type="button" class="opt" role="radio" aria-checked="false" data-tier="gathering">
+              <span class="opt-tick" aria-hidden="true"></span>
+              <span class="opt-name">Gathering</span>
+              <span class="opt-price">$60,000</span>
+              <span class="opt-specs"><span>14' &times; 28'</span><span>6' depth</span><span>6' Baja shelf</span></span>
+            </button>
           </div>
-        </div>
-        <button type="button" class="config-arrow" id="cfg-next" aria-label="Next configuration">&#8594;</button>
-      </div>
+        </section>
 
-      <div class="config-caption">
-        <div class="config-name" id="cfg-config-name">Standard</div>
-        <div class="config-size" id="cfg-config-size">10×18</div>
-      </div>
-
-      <div class="tier-selector" role="group" aria-label="Select pool tier">
-        <button type="button" class="tier-btn is-active" data-tier="private" aria-pressed="true">Private</button>
-        <button type="button" class="tier-btn" data-tier="social" aria-pressed="false">Social</button>
-        <button type="button" class="tier-btn" data-tier="gathering" aria-pressed="false">Gathering</button>
-      </div>
-    </div>
-    <!-- SPEC CARD -->
-    <div class="spec-card">
-      <div class="spec-card-header">
-        <div class="spec-card-title">What Every Pool Includes</div>
-        <div class="spec-card-sub">Standard across all three packages</div>
-      </div>
-      <div class="spec-grid">
-        <div class="spec-item">
-          <div class="spec-item-label">Construction</div>
-          <div class="spec-item-val">Shotcrete</div>
-        </div>
-        <div class="spec-item">
-          <div class="spec-item-label">Entry</div>
-          <div class="spec-item-val">3 Entry Steps</div>
-        </div>
-        <div class="spec-item">
-          <div class="spec-item-label">Coping</div>
-          <div class="spec-item-val">Limestone, Travertine, or Porcelain</div>
-        </div>
-        <div class="spec-item">
-          <div class="spec-item-label">Waterline Tile</div>
-          <div class="spec-item-val">Imported Porcelain</div>
-        </div>
-        <div class="spec-item">
-          <div class="spec-item-label">Interior Finish</div>
-          <div class="spec-item-val">PebbleTec PebbleSheen</div>
-        </div>
-        <div class="spec-item">
-          <div class="spec-item-label">Equipment</div>
-          <div class="spec-item-val">Jandy CV460, FloPro VS 1.85, iAqualink, Watercolors RGB</div>
-        </div>
-        <div class="spec-included" style="grid-column:1/-1;">
-          <div class="spec-item-label">Included in Every Build</div>
-          <div class="spec-included-list">
-            <span>✓ &nbsp;Plans, Permits &amp; Engineering</span>
-            <span>✓ &nbsp;All construction &amp; finishes — excavation through start up (pool to coping only)</span>
-            <span>✓ &nbsp;Pool equipment as specified</span>
-            <span>✓ &nbsp;Start up — chemical balancing &amp; equipment programming</span>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <hr class="div" style="margin-bottom:48px;"/>
-
-    <!-- BUILD YOUR POOL -->
-    <div class="build-inner">
-      <h2 class="build-heading">Build Your Dream Pool.</h2>
-      <p class="build-sub">Select your size and add-ons below</p>
-
-      <!-- POOL SIZE -->
-      <p class="section-label">Choose Your Pool</p>
-      <div class="pool-selector">
-        <div class="pool-option selected" onclick="selectPool(0)" id="pool-opt-0">
-          <div class="pool-option-left">
-            <div class="pool-option-name">Private</div>
-            <div class="pool-option-dims">10' × 18' &nbsp;·&nbsp; 4.5' depth</div>
-          </div>
-          <div class="pool-option-price">$45,000</div>
-        </div>
-        <div class="pool-option" onclick="selectPool(1)" id="pool-opt-1">
-          <div class="pool-option-left">
-            <div class="pool-option-name">Social</div>
-            <div class="pool-option-dims">12' × 24' &nbsp;·&nbsp; 5' depth</div>
-          </div>
-          <div class="pool-option-price">$52,500</div>
-        </div>
-        <div class="pool-option" onclick="selectPool(2)" id="pool-opt-2">
-          <div class="pool-option-left">
-            <div class="pool-option-name">Gathering</div>
-            <div class="pool-option-dims">14' × 28' &nbsp;·&nbsp; 5.5' depth</div>
-          </div>
-          <div class="pool-option-price">$60,000</div>
-        </div>
-      </div>
-
-      <!-- COLOR PACKAGES -->
-      <p class="section-label">Choose Your Colorway</p>
-      <div class="color-grid" style="margin-bottom:12px;">
-        <div class="color-option selected" onclick="selectColor(this, 0)" id="color-0">
-          <div class="color-swatch swatch-ivory"></div>
-          <div class="color-option-name">Ivory</div>
-          <div class="color-option-price">Included</div>
-        </div>
-        <div class="color-option" onclick="selectColor(this, 0)" id="color-1">
-          <div class="color-swatch swatch-dune"></div>
-          <div class="color-option-name">Sand</div>
-          <div class="color-option-price">Included</div>
-        </div>
-        <div class="color-option" onclick="selectColor(this, 0)" id="color-2">
-          <div class="color-swatch swatch-agave"></div>
-          <div class="color-option-name">Agave</div>
-          <div class="color-option-price">Included</div>
-        </div>
-        <div class="color-option" onclick="selectColor(this, 0)" id="color-3">
-          <div class="color-swatch swatch-terracotta"></div>
-          <div class="color-option-name">Clementine</div>
-          <div class="color-option-price">Included</div>
-        </div>
-        <div class="color-option" onclick="selectColor(this, 0)" id="color-4">
-          <div class="color-swatch swatch-blue"></div>
-          <div class="color-option-name">Sky Blue</div>
-          <div class="color-option-price">Included</div>
-        </div>
-        <div class="color-option" onclick="selectColor(this, 5000)" id="color-5">
-          <div class="color-swatch swatch-slate"></div>
-          <div class="color-option-name">Slate</div>
-          <div class="color-option-price">+$5,000</div>
-        </div>
-      </div>
-      <p style="font-family:'DM Sans',sans-serif;font-size:14px;color:#1C0F06;letter-spacing:0.04em;text-align:center;margin-bottom:40px;">Check out our <a href="/materials" style="color:#C4521E;text-decoration:underline;">materials</a> page for photos of colorways</p>
-
-      <!-- ADD-ONS -->
-      <p class="section-label">Add-ons</p>
-      <div style="margin-bottom:40px;">
-        <div class="addon-row">
-          <div class="addon-left">
-            <input type="checkbox" id="ao-baja" onchange="recalc()">
-            <label class="addon-name" for="ao-baja">Baja Shelf</label>
-          </div>
-          <div class="addon-right addon-free">FREE</div>
-        </div>
-        <div class="addon-row">
-          <div class="addon-left">
-            <input type="checkbox" id="ao-salt" data-price="4000" onchange="recalc()">
-            <label class="addon-name" for="ao-salt">Salt System</label>
-          </div>
-          <div class="addon-right">+$4,000</div>
-        </div>
-        <div class="addon-row">
-          <div class="addon-left">
-            <input type="checkbox" id="ao-waterfeature" data-price="7500" onchange="recalc()">
-            <label class="addon-name" for="ao-waterfeature">Water Feature</label>
-          </div>
-          <div class="addon-right">+$7,500</div>
-        </div>
-        <div class="addon-row">
-          <div class="addon-left">
-            <input type="checkbox" id="ao-heater" data-price="9500" onchange="recalc()">
+        <!-- 02 -->
+        <section class="step" aria-labelledby="s2">
+          <div class="step-head"><span class="step-no">02 /</span><h2 class="step-title" id="s2">Find Your Palette</h2></div>
+          <p class="step-sub">Each palette pairs coping, waterline tile and interior finish.</p>
+          <div class="pal-chips" role="radiogroup" aria-labelledby="s2" id="palChips"></div>
+          <div class="pal-board card">
+            <img id="palBoard" src="https://res.cloudinary.com/dueqxh9bo/image/upload/f_auto,q_auto,w_600/v1780158887/ivory_gx74ih.png" alt="Ivory collection: coping, waterline tile and interior finish" width="600" height="600">
             <div>
-              <label class="addon-name" for="ao-heater">Heater</label>
-              <div style="font-family:'DM Sans',sans-serif;font-size:11px;color:#1C0F06;opacity:0.5;letter-spacing:0.04em;line-height:1.5;margin-top:2px;">includes gas plumbing &amp; electrical</div>
+              <p class="pal-board-name" id="palName">Ivory</p>
+              <p class="pal-board-price" id="palPrice">Included</p>
+              <ul><li>Coping</li><li>Waterline tile</li><li>Interior finish</li></ul>
+              <p class="pal-more">See every palette in person on our <a href="/materials">Materials page</a>.</p>
             </div>
           </div>
-          <div class="addon-right">+$9,500</div>
-        </div>
-        <div class="addon-row">
-          <div class="addon-left">
-            <input type="checkbox" id="ao-heatcool" data-price="8500" onchange="recalc()">
-            <div>
-              <label class="addon-name" for="ao-heatcool">Heat/Cool Pump</label>
-              <div style="font-family:'DM Sans',sans-serif;font-size:11px;color:#1C0F06;opacity:0.5;letter-spacing:0.04em;line-height:1.5;margin-top:2px;">includes plumbing &amp; electrical</div>
-            </div>
-          </div>
-          <div class="addon-right">+$8,500</div>
-        </div>
-        <div class="addon-row">
-          <div class="addon-left">
-            <input type="checkbox" id="ao-chiller" data-price="6500" onchange="recalc()">
-            <div>
-              <label class="addon-name" for="ao-chiller">Chiller</label>
-              <div style="font-family:'DM Sans',sans-serif;font-size:11px;color:#1C0F06;opacity:0.5;letter-spacing:0.04em;line-height:1.5;margin-top:2px;">includes plumbing &amp; electrical</div>
-            </div>
-          </div>
-          <div class="addon-right">+$6,500</div>
-        </div>
-        <div class="addon-row">
-          <div class="addon-left">
-            <input type="checkbox" id="ao-infloor" data-price="12500" onchange="recalc()">
-            <div>
-              <label class="addon-name" for="ao-infloor">Infloor Cleaning</label>
-              <div style="font-family:'DM Sans',sans-serif;font-size:11px;color:#1C0F06;opacity:0.5;letter-spacing:0.04em;line-height:1.5;margin-top:2px;">Paramount system</div>
-            </div>
-          </div>
-          <div class="addon-right">+$12,500</div>
-        </div>
-        <div class="addon-row">
-          <div class="addon-left">
-            <input type="checkbox" id="ao-spa" data-price="25000" onchange="recalc()">
-            <div>
-              <label class="addon-name" for="ao-spa">Spa</label>
-              <div style="font-family:'DM Sans',sans-serif;font-size:11px;color:#1C0F06;opacity:0.5;letter-spacing:0.04em;line-height:1.5;margin-top:2px;">includes gas heater</div>
-            </div>
-          </div>
-          <div class="addon-right">+$25,000</div>
-        </div>
-      </div>
+        </section>
 
-      <!-- WATER FEATURE SHOWCASE -->
-      <div class="timecard config-showcase wf-showcase">
-        <div class="tc-header">
-          <div class="tc-punch-label">Water Feature Options</div>
-          <div class="tc-pool-name" id="wf-name">Water Feature</div>
-        </div>
-        <div class="config-stage wf-stage">
-          <div class="config-image wf-image" id="wf-image">
-            <img src="https://res.cloudinary.com/dueqxh9bo/image/upload/f_auto,q_auto/v1781305555/image0_9_bomf4r.png" alt="Water Feature">
-          </div>
-        </div>
-        <div class="config-caption">
-          <div class="config-name" id="wf-caption">Water Feature</div>
-        </div>
-        <div class="tier-selector wf-selector" role="group" aria-label="Select water feature style">
-          <button type="button" class="tier-btn is-active" data-wf="water-feature" aria-pressed="true">Water Feature</button>
-          <button type="button" class="tier-btn" data-wf="rain-curtain" aria-pressed="false">Rain Curtain</button>
-        </div>
-      </div>
-      <p style="font-family:'DM Sans',sans-serif;font-size:11px;color:#1C0F06;opacity:0.35;letter-spacing:0.06em;line-height:1.7;margin-top:24px;">After Hours Pool Co. is not a lender. Estimated monthly payments are based on 6.99% APR over 30 years and are for illustrative purposes only. Actual rates and terms are subject to credit approval through our lending partner.</p>
+        <!-- 03 -->
+        <section class="step" aria-labelledby="s3">
+          <div class="step-head"><span class="step-no">03 /</span><h2 class="step-title" id="s3">Elevate Your Pool</h2></div>
 
+          <p class="label group-label">Design &amp; Lifestyle</p>
+          <div class="life-grid">
+            <button type="button" class="opt" aria-pressed="false" data-add="baja">
+              <span class="life-img"><img src="https://res.cloudinary.com/dueqxh9bo/image/upload/f_auto,q_auto,w_600/v1794599325/Private_Sand_Zoomed_Out_1_mxcsej.jpg" alt="Lounger on a Baja shelf in a Private pool" width="600" height="399" loading="lazy"></span>
+              <span class="life-body">
+                <span class="life-top"><span class="life-name">Baja Shelf</span><span class="life-price">Included</span></span>
+                <span class="life-desc">A shallow lounge ledge for chairs, kids and sunning.</span>
+              </span>
+              <span class="opt-tick" aria-hidden="true"></span>
+            </button>
+            <button type="button" class="opt" aria-pressed="false" data-add="water-feature" aria-controls="wfChoose">
+              <span class="life-img"><img src="https://res.cloudinary.com/dueqxh9bo/image/upload/c_fill,ar_3:2,g_center,f_auto,q_auto,w_600/v1781305555/image0_9_bomf4r.png" alt="Illustration of a sheer-descent water feature" width="600" height="400" loading="lazy"></span>
+              <span class="life-body">
+                <span class="life-top"><span class="life-name">Water Feature</span><span class="life-price">+$7,500</span></span>
+                <span class="life-desc">The sound of moving water, day and night.</span>
+              </span>
+              <span class="opt-tick" aria-hidden="true"></span>
+            </button>
+            <button type="button" class="opt" aria-pressed="false" data-add="spa">
+              <span class="life-img life-img--plan"><img id="spaPlan" src="https://res.cloudinary.com/dueqxh9bo/image/upload/e_trim/f_auto,q_auto,w_400/v1781287641/Private_Standard_Spa_sjivlj.png" alt="Plan view of the pool with an attached spa" width="400" height="667" loading="lazy"></span>
+              <span class="life-body">
+                <span class="life-top"><span class="life-name">Spa</span><span class="life-price">+$25,000</span></span>
+                <span class="life-desc">A heated spa built into your pool.</span>
+                <span class="life-note">Spa builds upgrade to iAquaLink automation and the Jandy 2.7 VSPLUSHP pump.</span>
+              </span>
+              <span class="opt-tick" aria-hidden="true"></span>
+            </button>
+          </div>
+          <div class="wf-choose card" id="wfChoose" hidden>
+            <p>Choose your water feature <span style="font-weight:400;color:rgba(28,15,6,0.65);">(same price)</span></p>
+            <div class="wf-grid" role="radiogroup" aria-label="Water feature style">
+              <button type="button" class="opt" role="radio" aria-checked="true" data-wf="water-feature">
+                <img src="https://res.cloudinary.com/dueqxh9bo/image/upload/c_fill,ar_3:2,g_center,f_auto,q_auto,w_600/v1781305555/image0_9_bomf4r.png" alt="Water Feature: three sheer-descent spillways" width="600" height="400" loading="lazy">
+                <span class="opt-name">Water Feature</span>
+                <span class="opt-tick" aria-hidden="true"></span>
+              </button>
+              <button type="button" class="opt" role="radio" aria-checked="false" data-wf="rain-curtain">
+                <img src="https://res.cloudinary.com/dueqxh9bo/image/upload/c_fill,ar_3:2,g_center,f_auto,q_auto,w_600/v1781305555/image1_5_gzxlwk.png" alt="Rain Curtain: a wide curtain of falling water" width="600" height="400" loading="lazy">
+                <span class="opt-name">Rain Curtain</span>
+                <span class="opt-tick" aria-hidden="true"></span>
+              </button>
+            </div>
+          </div>
+
+          <p class="label group-label">Water Comfort</p>
+          <div class="rows card">
+            <label class="row" data-row="salt">
+              <input type="checkbox" data-add="salt">
+              <span><span class="row-name">Salt System</span><span class="row-desc" style="display:block">Makes its own chlorine from salt. Softer water, fewer chemicals to handle.</span><span class="row-why" aria-live="polite"></span></span>
+              <span class="row-price">+$4,000</span>
+            </label>
+            <label class="row" data-row="heater">
+              <input type="checkbox" data-add="heater">
+              <span><span class="row-name">Heater</span><span class="row-desc" style="display:block">Gas heat for evening swims and cooler months. Includes gas plumbing and electrical.</span><span class="row-why" aria-live="polite"></span></span>
+              <span class="row-price">+$9,500</span>
+            </label>
+            <label class="row" data-row="heat-cool">
+              <input type="checkbox" data-add="heat-cool">
+              <span><span class="row-name">Heat &amp; Cool Pump</span><span class="row-desc" style="display:block">One electric unit that warms the water in winter and cools it in summer. Includes plumbing and electrical.</span><span class="row-why" aria-live="polite"></span></span>
+              <span class="row-price">+$8,500</span>
+            </label>
+            <label class="row" data-row="chiller">
+              <input type="checkbox" data-add="chiller">
+              <span><span class="row-name">Chiller</span><span class="row-desc" style="display:block">Takes the heat out of peak-summer water. Includes plumbing and electrical.</span><span class="row-why" aria-live="polite"></span></span>
+              <span class="row-price">+$6,500</span>
+            </label>
+          </div>
+
+          <p class="label group-label">Maintenance</p>
+          <div class="rows card">
+            <label class="row" data-row="in-floor">
+              <input type="checkbox" data-add="in-floor">
+              <span><span class="row-name">In-Floor Cleaning</span><span class="row-desc" style="display:block">Pop-up jets in the floor push debris to the drain, so the pool mostly cleans itself. Paramount system.</span><span class="row-why"></span></span>
+              <span class="row-price">+$12,500</span>
+            </label>
+          </div>
+        </section>
+      </div>
     </div>
   </div>
 </section>
+
+<!-- 3. SUMMARY -->
+<section id="summary" class="pg-section" aria-labelledby="sum-title">
+  <div class="pg-wrap">
+    <h2 class="pg-h2" id="sum-title">Your Pool Summary</h2>
+    <div class="sum card">
+      <div class="sum-lines">
+        <p class="label">Your Build</p>
+        <div id="sumLines"></div>
+      </div>
+      <div class="sum-side">
+        <p class="label">Total</p>
+        <p class="sum-total" id="sumTotal">$45,000</p>
+        <p class="price-mo">Est. <span id="sumMonthly">$299</span>/mo <a href="#finance-note">estimate*</a></p>
+        <p class="price-inc">Plans, permits &amp; construction included.</p>
+        <p class="sum-note">Phoenix and Chandler builds include a required $1,750 bonding grid per city code.</p>
+        <div class="sum-actions">
+          <button type="button" class="btn btn--fill" id="openConsult">Schedule a Consultation</button>
+          <button type="button" class="btn btn--line" id="saveBuild">Save My Pool</button>
+          <p class="save-status" id="saveStatus" aria-live="polite"></p>
+          <a class="btn btn--text" href="/financing">Explore Financing</a>
+        </div>
+        <p class="disclaimer" id="finance-note">*After Hours Pool Co. is not a lender. Estimated monthly payments are based on <span id="aprText">6.99% APR over 30 years</span> and are for illustrative purposes only. Actual rates and terms are subject to credit approval through our lending partner.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4. PREMIUM COMES STANDARD -->
+<section id="standard" class="pg-section pg-section--sand" aria-labelledby="std-title">
+  <div class="pg-wrap">
+    <h2 class="pg-h2" id="std-title">Premium Comes Standard.</h2>
+    <p class="pg-lede">Included in every pool, at every size.</p>
+    <div class="std card">
+      <div class="std-group"><span class="std-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="m9 15 2 2 4-4"/></svg></span><h3 class="std-title">Engineering &amp; Permits</h3><ul><li>Engineered structural plans</li><li>City permit fees</li><li>All required inspections</li></ul></div>
+      <div class="std-group"><span class="std-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m15 12-8.373 8.373a1 1 0 1 1-3-3L12 9"/><path d="m18 15 4-4"/><path d="m21.5 11.5-1.914-1.914A2 2 0 0 1 19 8.172V7l-2.26-2.26a6 6 0 0 0-4.202-1.756L9 2.96l.92.82A6.18 6.18 0 0 1 12 8.4V10l2 2h1.172a2 2 0 0 1 1.414.586L18.5 14.5"/></svg></span><h3 class="std-title">Construction</h3><ul><li>Excavation, plumbing, rebar and electric</li><li>Shotcrete shell</li><li>3 entry steps</li><li>Limestone, travertine or porcelain coping</li><li>Imported porcelain waterline tile</li></ul></div>
+      <div class="std-group"><span class="std-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m12 14 4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/></svg></span><h3 class="std-title">Equipment</h3><ul><li>TCX automation</li><li>Jandy 1.85 VS pump</li><li>460 cartridge filter</li><li>Color-changing LED lights</li></ul></div>
+      <div class="std-group"><span class="std-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/></svg></span><h3 class="std-title">Finish &amp; Startup</h3><ul><li>PebbleTec PebbleSheen interior</li><li>Chemistry startup</li><li>Owner walkthrough</li><li>Pool orientation</li></ul></div>
+    </div>
+    <p class="std-foot">Scope is pool to coping. Spa builds upgrade to iAquaLink automation and the Jandy 2.7 VSPLUSHP pump.</p>
+  </div>
+</section>
+
+<!-- 5. SEE IT IN REAL LIFE -->
+<section id="real-life" class="pg-section" aria-labelledby="real-title">
+  <div class="pg-wrap">
+    <h2 class="pg-h2" id="real-title">See It in Real Life</h2>
+    <div class="real">
+      <figure><img src="https://res.cloudinary.com/dueqxh9bo/image/upload/f_auto,q_auto,w_640/v1794599331/Sky_Blue_Gathering_Drone_2_mc82gi.jpg" alt="Drone view of a Gathering pool in the Sky Blue palette, framed by pavers set in turf" width="640" height="426" loading="lazy"><figcaption>Gathering &middot; Sky Blue</figcaption></figure>
+      <figure><img src="https://res.cloudinary.com/dueqxh9bo/image/upload/f_auto,q_auto,w_640/v1794599325/Private_Sand_Zoomed_Out_2_zxe8st.jpg" alt="Private pool in the Sand palette at dusk with a lounger on the Baja shelf" width="640" height="427" loading="lazy"><figcaption>Private &middot; Sand</figcaption></figure>
+      <figure><img src="https://res.cloudinary.com/dueqxh9bo/image/upload/f_auto,q_auto,w_640/v1794599309/Agave_Gathering_Zoomed_Out_p2wefn.jpg" alt="Gathering pool in the Agave palette at sunset" width="640" height="427" loading="lazy"><figcaption>Gathering &middot; Agave</figcaption></figure>
+      <figure><img src="https://res.cloudinary.com/dueqxh9bo/image/upload/f_auto,q_auto,w_640/v1794599332/Sky_Blue_Closeup_Tile_ckizyw.jpg" alt="Close-up of Sky Blue waterline tile at golden hour" width="640" height="427" loading="lazy"><figcaption>Gathering &middot; Sky Blue</figcaption></figure>
+    </div>
+    <p class="real-link"><a class="btn btn--line" href="/gallery">View the Gallery</a></p>
+  </div>
+</section>
+
+<!-- 6. FAQ -->
+<section id="faq" class="pg-section pg-section--sand" aria-labelledby="faq-title">
+  <div class="pg-wrap">
+    <h2 class="pg-h2" id="faq-title">A Few Things Worth Knowing</h2>
+    <div class="qa-list">
+      <details class="qa-item card"><summary><h3 class="qa-q">Is the price fixed?</h3><span class="qa-chev" aria-hidden="true"></span></summary><p class="qa-a">Yes, for the build itself. Your price covers the pool exactly as configured here, and every upgrade is priced up front. You see your total before we ever meet.</p></details>
+      <details class="qa-item card"><summary><h3 class="qa-q">Can anything change my total?</h3><span class="qa-chev" aria-hidden="true"></span></summary><p class="qa-a">Site conditions can. Demolition, longer electrical runs, tight excavation access, or specialty equipment to reach the build area are additional. We identify these on the qualifying call and the site visit, not after you sign. Phoenix and Chandler also require a $1,750 bonding grid per city code.</p></details>
+      <details class="qa-item card"><summary><h3 class="qa-q">What does the price include?</h3><span class="qa-chev" aria-hidden="true"></span></summary><p class="qa-a">Plans, permits, engineering, construction, equipment and finishes, from excavation through startup. Scope is pool to coping, so decking and landscaping are not included.</p></details>
+      <details class="qa-item card"><summary><h3 class="qa-q">Can we change the pool size?</h3><span class="qa-chev" aria-hidden="true"></span></summary><p class="qa-a">To a degree. If 10' &times; 18' won't fit your yard and you need something like 8' &times; 20', we can work within your footprint. We don't go beyond each model's square footage or build one-off shapes. Set designs are what let us hold our pricing and timeline.</p></details>
+      <details class="qa-item card"><summary><h3 class="qa-q">What does my yard need?</h3><span class="qa-chev" aria-hidden="true"></span></summary><p class="qa-a">A relatively flat yard with no demolition required. Grass or pavers need to be removed before we build, and we can't build on slopes or hillsides. We need at least 3 feet of gate access for equipment, pool equipment within 40 feet of the pool, and a main power run of 100 feet or less.</p></details>
+      <details class="qa-item card"><summary><h3 class="qa-q">Heater, Chiller or Heat &amp; Cool Pump?</h3><span class="qa-chev" aria-hidden="true"></span></summary><p class="qa-a">A gas heater warms the water fast. A chiller cools it in peak summer. The Heat &amp; Cool Pump does both with one electric unit, which is why it isn't combined with the other two. A heater and a chiller together is fine.</p></details>
+      <details class="qa-item card"><summary><h3 class="qa-q">What equipment comes standard?</h3><span class="qa-chev" aria-hidden="true"></span></summary><p class="qa-a">Every pool includes TCX automation, a Jandy 1.85 variable-speed pump, a 460 cartridge filter and color-changing LED lights. Adding a spa upgrades you to iAquaLink automation and the Jandy 2.7 VSPLUSHP pump.</p></details>
+      <details class="qa-item card"><summary><h3 class="qa-q">How long does a build take?</h3><span class="qa-chev" aria-hidden="true"></span></summary><p class="qa-a">Eight weeks from construction start to first swim.</p></details>
+      <details class="qa-item card"><summary><h3 class="qa-q">What's the warranty?</h3><span class="qa-chev" aria-hidden="true"></span></summary><p class="qa-a">A 2-year workmanship warranty on everything we build, a 5-year PebbleTec manufacturer warranty on the interior finish, and a 3-year Jandy manufacturer warranty on equipment.</p></details>
+      <details class="qa-item card"><summary><h3 class="qa-q">Do you offer financing?</h3><span class="qa-chev" aria-hidden="true"></span></summary><p class="qa-a">Yes, through a lending partner that specializes in pool financing. The monthly figure in the builder is an estimate. Rates and how to apply are on our <a href="/financing">Financing page</a>.</p></details>
+    </div>
+  </div>
+</section>
+
+</main>
 
 <!-- SITE FOOTER: identical on every page; edit all pages together -->
 <footer class="sf">
@@ -1230,130 +1723,289 @@ src="https://www.facebook.com/tr?id=1472955013947840&ev=PageView&noscript=1"
   </div>
 </footer>
 
-<!-- STICKY BAR -->
-<div class="sticky-bar">
-  <div class="sticky-bar-top">
+<!-- SLIM PRICE BAR -->
+<div class="pbar" id="pbar" aria-hidden="true">
+  <div class="pbar-inner">
     <div>
-      <div class="sticky-price-label" id="bar-label">Your Price</div>
-      <div class="sticky-price" id="bar-price">$45,000</div>
-      <div class="sticky-monthly" id="bar-monthly" style="display:none;">Est. <span id="bar-mo">$299</span>/mo</div>
+      <p class="pbar-label">Your Pool Price</p>
+      <p class="pbar-total"><span id="bTotal">$45,000</span><small>est. <span id="bMonthly">$299</span>/mo</small></p>
     </div>
-    <div class="sticky-toggle">
-      <button class="active" onclick="setMode('cash')">Cash</button>
-      <button onclick="setMode('finance')">Finance</button>
-    </div>
-  </div>
-  <a href="/contact" class="sticky-cta">Schedule Your Escape</a>
-</div>
-
-<!-- MOBILE MENU -->
-
-<!-- SCHEDULE MODAL -->
-<div id="ty-modal" class="ty-modal" style="display:none;" role="dialog" aria-modal="true" aria-labelledby="ty-modal-title">
-  <div class="ty-modal-backdrop"></div>
-  <div class="ty-modal-content">
-    <button type="button" class="ty-modal-close" aria-label="Close">&times;</button>
-
-    <div class="ty-modal-summary">
-      <div class="tc-punch-label">Your Pool Build</div>
-      <h2 id="ty-modal-title">Almost There</h2>
-      <div class="ty-modal-config">
-        <div class="ty-config-row">
-          <span class="ty-config-label">Pool:</span>
-          <span id="ty-config-pool"></span>
-        </div>
-        <div class="ty-config-row">
-          <span class="ty-config-label">Colorway:</span>
-          <span id="ty-config-colorway"></span>
-        </div>
-        <div class="ty-config-row" id="ty-config-addons-row" style="display:none;">
-          <span class="ty-config-label">Upgrades:</span>
-          <span id="ty-config-addons"></span>
-        </div>
-        <div class="ty-config-row ty-config-total">
-          <span class="ty-config-label">Total:</span>
-          <span id="ty-config-price"></span>
-        </div>
-      </div>
-    </div>
-
-    <div class="ty-modal-form">
-      <iframe id="ty-modal-iframe" src="" frameborder="0"
-        style="width:100%;border:none;min-height:1150px;"
-        data-layout-iframe-id="inline-DFi2hvVk1yUjuOS5tIRl"
-        data-form-id="DFi2hvVk1yUjuOS5tIRl"
-        title="Contact form"></iframe>
-    </div>
+    <a class="btn btn--fill" href="#summary" tabindex="-1">Review My Pool</a>
   </div>
 </div>
-<script src="https://link.msgsndr.com/js/form_embed.js"></script>
+
+<!-- CONSULTATION POP-UP: build summary + contact form (configuration pre-filled into Notes) -->
+<dialog class="bd" id="consult" aria-labelledby="bdTitle">
+  <button type="button" class="bd-close" id="bdClose" aria-label="Close">&times;</button>
+  <div class="bd-sum">
+    <p class="label">Your Pool Build</p>
+    <h2 id="bdTitle" tabindex="-1">Almost There</h2>
+    <dl class="bd-rows">
+      <div><dt>Pool</dt><dd id="bdPool"></dd></div>
+      <div><dt>Palette</dt><dd id="bdColor"></dd></div>
+      <div><dt>Upgrades</dt><dd id="bdAdds"></dd></div>
+      <div><dt>Total</dt><dd id="bdTotal"></dd></div>
+    </dl>
+  </div>
+  <div class="bd-form">
+    <iframe
+      src="about:blank"
+      id="inline-DFi2hvVk1yUjuOS5tIRl"
+      data-layout="{'id':'INLINE'}"
+      data-trigger-type="alwaysShow"
+      data-trigger-value=""
+      data-activation-type="alwaysActivated"
+      data-activation-value=""
+      data-deactivation-type="neverDeactivate"
+      data-deactivation-value=""
+      data-form-name="AFTER HOURS"
+      data-height="760"
+      data-layout-iframe-id="inline-DFi2hvVk1yUjuOS5tIRl"
+      data-form-id="DFi2hvVk1yUjuOS5tIRl"
+      title="After Hours Pool Co. consultation form"></iframe>
+  </div>
+</dialog>
 
 <script>
-  var basePrices = [45000, 52500, 60000];
-  var selectedPool = 0;
-  var colorAddon = 0;
-  var mode = "cash";
+/* =====================================================================
+   BUILD & PRICE
+   Change prices, options or finance terms here. Everything on the page
+   (panel, summary, price bar, consultation notes, share links) reads from
+   these values.
+   ===================================================================== */
+var FINANCE = { APR_PERCENT: 6.99, TERM_YEARS: 30 };
 
-  function selectPool(i) {
-    selectedPool = i;
-    document.querySelectorAll(".pool-option").forEach(function(el, idx) {
-      el.classList.toggle("selected", idx === i);
-    });
-    recalc();
+var CLD = "https://res.cloudinary.com/dueqxh9bo/image/upload/";
+var RENDER_CROP = "c_crop,x_270,y_95,w_540,h_900/f_auto,q_auto,";   // same frame for all 12 plan renders
+
+var TIERS = {
+  private:   { name: "Private",   price: 45000, dims: "10' × 18'", depth: "5' depth",   baja: "4' Baja shelf",
+               renders: { "Standard": "v1781287641/Private_Standard_actbd6.png", "Standard + Spa": "v1781287641/Private_Standard_Spa_sjivlj.png",
+                          "Baja": "v1781287641/Private_Baja_fqtnor.png", "Baja + Spa": "v1781287640/Private_Baja_Spa_o5nefa.png" } },
+  social:    { name: "Social",    price: 52500, dims: "12' × 24'", depth: "5'6\" depth", baja: "5' Baja shelf",
+               renders: { "Standard": "v1781287626/Social_Standard_mfdcwp.png", "Standard + Spa": "v1781287626/Social_Standard_Spa_kgbozs.png",
+                          "Baja": "v1781287626/Social_Baja_gr6w2o.png", "Baja + Spa": "v1781287626/Social_Baja_Spa_zecjbx.png" } },
+  gathering: { name: "Gathering", price: 60000, dims: "14' × 28'", depth: "6' depth",   baja: "6' Baja shelf",
+               renders: { "Standard": "v1781287617/Gathering_Standard_br7wr2.png", "Standard + Spa": "v1781287617/Gathering_Standard_Spa_xpkt7j.png",
+                          "Baja": "v1781287617/Gathering_Baja_t7m9uq.png", "Baja + Spa": "v1781287617/Gathering_Baja_Spa_h0dqo6.png" } }
+};
+
+/* Palettes: key, name, price, swatch board, and the circle crop (x, y, size) used for its chip */
+var PALETTES = [
+  { key: "ivory",      name: "Ivory",      price: 0,    board: "v1780158887/ivory_gx74ih.png",      chip: [150, 600, 300] },
+  { key: "sand",       name: "Sand",       price: 0,    board: "v1780158887/sand_fbd6s2.png",       chip: [170, 650, 300] },
+  { key: "agave",      name: "Agave",      price: 0,    board: "v1780158887/agave_ot0nky.png",      chip: [100, 700, 300] },
+  { key: "clementine", name: "Clementine", price: 0,    board: "v1780158887/clementine_fq4z7k.png", chip: [200, 400, 330] },
+  { key: "sky-blue",   name: "Sky Blue",   price: 0,    board: "v1780158887/sky_blue_iwpq3e.png",   chip: [170, 640, 300] },
+  { key: "slate",      name: "Slate",      price: 5000, board: "v1780158887/slate_vdqcjo.png",      chip: [240, 620, 240] }
+];
+
+/* Upgrades, in the order they appear in the summary */
+var ADDONS = {
+  "baja":          { name: "Baja Shelf",        price: 0 },
+  "water-feature": { name: "Water Feature",     price: 7500 },
+  "spa":           { name: "Spa",               price: 25000 },
+  "salt":          { name: "Salt System",       price: 4000 },
+  "heater":        { name: "Heater",            price: 9500 },
+  "heat-cool":     { name: "Heat & Cool Pump",  price: 8500 },
+  "chiller":       { name: "Chiller",           price: 6500 },
+  "in-floor":      { name: "In-Floor Cleaning", price: 12500 }
+};
+var WATER_FEATURES = { "water-feature": "Water Feature", "rain-curtain": "Rain Curtain" };
+
+/* Heat & Cool Pump does both jobs, so it can't be combined with a Heater or Chiller (Heater + Chiller is fine) */
+var CONFLICTS = { "heat-cool": ["heater", "chiller"], "heater": ["heat-cool"], "chiller": ["heat-cool"] };
+var CONFLICT_NOTE = {
+  "heater":    "Not available with the Heat & Cool Pump, which already heats the water.",
+  "chiller":   "Not available with the Heat & Cool Pump, which already cools the water.",
+  "heat-cool": "Not available with a Heater or Chiller. The Heat & Cool Pump replaces both."
+};
+
+var state = { tier: "private", palette: "ivory", adds: {}, wf: "water-feature" };
+
+/* ---------- helpers ---------- */
+function money(n) { return "$" + Math.round(n).toLocaleString("en-US"); }
+function monthly(total) {
+  var r = FINANCE.APR_PERCENT / 100 / 12, n = FINANCE.TERM_YEARS * 12;
+  return total * r * Math.pow(1 + r, n) / (Math.pow(1 + r, n) - 1);
+}
+function palette() { for (var i = 0; i < PALETTES.length; i++) if (PALETTES[i].key === state.palette) return PALETTES[i]; return PALETTES[0]; }
+function layoutName() { return (state.adds.baja ? "Baja" : "Standard") + (state.adds.spa ? " + Spa" : ""); }
+function blocked(key) { return (CONFLICTS[key] || []).some(function (k) { return state.adds[k]; }); }
+function addonLabel(key) {
+  var a = ADDONS[key], t = TIERS[state.tier];
+  if (key === "water-feature") return state.wf === "water-feature" ? a.name : a.name + ": " + WATER_FEATURES[state.wf];
+  if (key === "baja") return a.name + " (" + t.baja.replace(" Baja shelf", "") + ")";
+  return a.name;
+}
+function chosenAddons() { return Object.keys(ADDONS).filter(function (k) { return state.adds[k]; }); }
+function total() {
+  var sum = TIERS[state.tier].price + palette().price;
+  chosenAddons().forEach(function (k) { sum += ADDONS[k].price; });
+  return sum;
+}
+function setText(id, v) { var el = document.getElementById(id); if (el) el.textContent = v; }
+
+/* ---------- palette chips ---------- */
+(function buildChips() {
+  var box = document.getElementById("palChips");
+  PALETTES.forEach(function (p) {
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "pal-chip"; b.setAttribute("role", "radio"); b.dataset.palette = p.key;
+    var c = p.chip, crop = "c_crop,x_" + c[0] + ",y_" + c[1] + ",w_" + c[2] + ",h_" + c[2] + "/c_fill,w_104,h_104/r_max/f_auto,q_auto/";
+    b.innerHTML = '<span class="pal-dot"><img src="' + CLD + crop + p.board + '" alt="" width="52" height="52"></span>' +
+                  '<span class="pal-name">' + p.name + '</span><span class="pal-price">' + (p.price ? "+" + money(p.price) : "Included") + "</span>";
+    box.appendChild(b);
+  });
+})();
+
+/* ---------- render ---------- */
+function render() {
+  var t = TIERS[state.tier], p = palette(), tot = total(), mo = monthly(tot), lay = layoutName();
+
+  // selections
+  document.querySelectorAll("[data-tier]").forEach(function (b) { b.setAttribute("aria-checked", b.dataset.tier === state.tier ? "true" : "false"); });
+  document.querySelectorAll("[data-palette]").forEach(function (b) { b.setAttribute("aria-checked", b.dataset.palette === state.palette ? "true" : "false"); b.tabIndex = b.dataset.palette === state.palette ? 0 : -1; });
+  document.querySelectorAll("button[data-add]").forEach(function (b) { b.setAttribute("aria-pressed", state.adds[b.dataset.add] ? "true" : "false"); });
+  document.querySelectorAll("[data-wf]").forEach(function (b) { b.setAttribute("aria-checked", b.dataset.wf === state.wf ? "true" : "false"); });
+  document.getElementById("wfChoose").hidden = !state.adds["water-feature"];
+  document.querySelectorAll("input[data-add]").forEach(function (cb) {
+    var k = cb.dataset.add, off = blocked(k);
+    cb.checked = !!state.adds[k]; cb.disabled = off;
+    var row = cb.closest(".row"); row.classList.toggle("is-off", off);
+    row.querySelector(".row-why").textContent = off ? CONFLICT_NOTE[k] : "";
+  });
+
+  // visual panel
+  setText("vTier", t.name);
+  setText("vDims", t.dims + " · " + t.depth);
+  var rImg = document.getElementById("vRender");
+  rImg.src = CLD + RENDER_CROP + "w_540/" + t.renders[lay];
+  rImg.alt = "Plan view of the " + t.name + " pool, " + lay + " layout";
+  setText("vLayout", lay + " layout");
+  ["vBoard", "palBoard"].forEach(function (id) {
+    var im = document.getElementById(id); im.src = CLD + "f_auto,q_auto,w_600/" + p.board;
+    im.alt = p.name + " collection: coping, waterline tile and interior finish";
+  });
+  setText("vColor", p.name);
+  setText("palName", p.name);
+  setText("palPrice", p.price ? "+" + money(p.price) : "Included");
+  var spa = document.getElementById("spaPlan");
+  spa.src = CLD + "e_trim/f_auto,q_auto,w_400/" + t.renders[(state.adds.baja ? "Baja" : "Standard") + " + Spa"];   // card art only, so trim the white margin
+
+  // prices
+  ["vTotal", "sumTotal", "bTotal"].forEach(function (id) { setText(id, money(tot)); });
+  ["vMonthly", "sumMonthly", "bMonthly"].forEach(function (id) { setText(id, money(mo)); });
+  setText("aprText", FINANCE.APR_PERCENT + "% APR over " + FINANCE.TERM_YEARS + " years");
+
+  // summary lines
+  var lines = [[t.name + " pool", t.dims + ", " + t.depth, money(t.price)],
+               [p.name + " palette", "Coping, waterline tile and interior finish", p.price ? "+" + money(p.price) : "Included"]];
+  chosenAddons().forEach(function (k) { lines.push([addonLabel(k), "", ADDONS[k].price ? "+" + money(ADDONS[k].price) : "Included"]); });
+  if (!chosenAddons().length) lines.push(["No upgrades selected", "", ""]);
+  var box = document.getElementById("sumLines"); box.innerHTML = "";
+  lines.forEach(function (l) {
+    var d = document.createElement("div"); d.className = "sum-line";
+    var a = document.createElement("span"); a.className = "sum-item"; a.textContent = l[0];
+    if (l[1]) { var s = document.createElement("small"); s.textContent = l[1]; a.appendChild(s); }
+    var b = document.createElement("span"); b.className = "sum-amt"; b.textContent = l[2];
+    d.appendChild(a); d.appendChild(b); box.appendChild(d);
+  });
+}
+
+/* ---------- interactions ---------- */
+document.querySelectorAll("[data-tier]").forEach(function (b) { b.addEventListener("click", function () { state.tier = b.dataset.tier; render(); }); });
+document.getElementById("palChips").addEventListener("click", function (e) {
+  var b = e.target.closest("[data-palette]"); if (!b) return; state.palette = b.dataset.palette; render();
+});
+document.getElementById("palChips").addEventListener("keydown", function (e) {   // arrow keys move through the radio group
+  if (["ArrowRight", "ArrowLeft", "ArrowDown", "ArrowUp"].indexOf(e.key) < 0) return;
+  e.preventDefault();
+  var i = PALETTES.indexOf(palette()), d = (e.key === "ArrowRight" || e.key === "ArrowDown") ? 1 : -1;
+  state.palette = PALETTES[(i + d + PALETTES.length) % PALETTES.length].key; render();
+  document.querySelector('[data-palette="' + state.palette + '"]').focus();
+});
+document.querySelectorAll("button[data-add]").forEach(function (b) {
+  b.addEventListener("click", function () { var k = b.dataset.add; state.adds[k] = !state.adds[k]; render(); });
+});
+document.querySelectorAll("[data-wf]").forEach(function (b) { b.addEventListener("click", function () { state.wf = b.dataset.wf; render(); }); });
+document.querySelectorAll("input[data-add]").forEach(function (cb) {
+  cb.addEventListener("change", function () { var k = cb.dataset.add; if (blocked(k)) { cb.checked = false; return; } state.adds[k] = cb.checked; render(); });
+});
+
+/* ---------- Save My Pool: shareable link that restores this build ---------- */
+function shareURL() {
+  var q = new URLSearchParams();
+  q.set("size", state.tier); q.set("palette", state.palette);
+  var adds = chosenAddons(); if (adds.length) q.set("add", adds.join(","));
+  if (state.adds["water-feature"]) q.set("wf", state.wf);
+  return location.origin + "/pools?" + q.toString() + "#build";
+}
+(function restoreFromURL() {
+  var q = new URLSearchParams(location.search);
+  if (TIERS[q.get("size")]) state.tier = q.get("size");
+  if (PALETTES.some(function (p) { return p.key === q.get("palette"); })) state.palette = q.get("palette");
+  if (WATER_FEATURES[q.get("wf")]) state.wf = q.get("wf");
+  (q.get("add") || "").split(",").forEach(function (k) { if (ADDONS[k] && !blocked(k)) state.adds[k] = true; });
+})();
+document.getElementById("saveBuild").addEventListener("click", function () {
+  var url = shareURL(), status = document.getElementById("saveStatus");
+  function fallback() {
+    status.innerHTML = "Copy this link to come back to your pool anytime:";
+    var inp = document.createElement("input"); inp.readOnly = true; inp.value = url; inp.setAttribute("aria-label", "Link to your pool");
+    status.appendChild(inp); inp.focus(); inp.select();
   }
+  if (navigator.clipboard && window.isSecureContext) {
+    navigator.clipboard.writeText(url).then(function () {
+      status.textContent = "Link copied. Open it anytime to pick up right where you left off.";
+    }, fallback);
+  } else fallback();
+});
 
-  function selectColor(el, price) {
-    colorAddon = price;
-    document.querySelectorAll(".color-option").forEach(function(c) { c.classList.remove("selected"); });
-    el.classList.add("selected");
-    recalc();
+/* ---------- consultation pop-up ---------- */
+(function () {
+  var dlg = document.getElementById("consult"), frame = document.getElementById("inline-DFi2hvVk1yUjuOS5tIRl");
+  var FORM = "https://api.leadconnectorhq.com/widget/form/DFi2hvVk1yUjuOS5tIRl";
+  function open() {
+    var t = TIERS[state.tier], p = palette(), adds = chosenAddons().map(addonLabel), tot = total();
+    setText("bdPool", t.name + " (" + t.dims + ")");
+    setText("bdColor", p.name);
+    setText("bdAdds", adds.length ? adds.join(", ") : "None");
+    setText("bdTotal", money(tot));
+    var notes = "Pool Build Configuration:\n" +
+      "• Pool: " + t.name + " (" + t.dims + ", " + t.depth + ")\n" +
+      "• Palette: " + p.name + "\n" +
+      "• Upgrades: " + (adds.length ? adds.join(", ") : "None") + "\n" +
+      "• Estimated Price: " + money(tot) + "\n" +
+      "• Saved build: " + shareURL();
+    frame.src = FORM + "?notes=" + encodeURIComponent(notes);   // GHL Notes field query key is "notes"
+    document.documentElement.classList.add("bd-lock");
+    dlg.showModal();
+    document.getElementById("bdTitle").focus();
   }
+  dlg.addEventListener("close", function () {
+    document.documentElement.classList.remove("bd-lock");
+    frame.src = "about:blank";
+    document.getElementById("openConsult").focus();
+  });
+  document.getElementById("bdClose").addEventListener("click", function () { dlg.close(); });
+  dlg.addEventListener("click", function (e) { if (e.target === dlg) dlg.close(); });   // click on the backdrop
+  document.getElementById("openConsult").addEventListener("click", open);
+})();
 
-  function getTotal() {
-    var total = basePrices[selectedPool] + colorAddon;
-    document.querySelectorAll(".addon-row input[data-price]").forEach(function(cb) {
-      if (cb.checked) total += parseInt(cb.getAttribute("data-price"));
-    });
-    return total;
-  }
+/* ---------- slim price bar: visible when neither the panel price nor the summary total is on screen ---------- */
+(function () {
+  var bar = document.getElementById("pbar"), seen = { panel: true, summary: false };
+  if (!("IntersectionObserver" in window)) { bar.classList.add("is-on"); return; }
+  function update() { var on = !seen.panel && !seen.summary; bar.classList.toggle("is-on", on); bar.setAttribute("aria-hidden", on ? "false" : "true"); bar.querySelector("a").tabIndex = on ? 0 : -1; }
+  // "on screen" means clear of the fixed nav (96px) and of the bar's own strip at the bottom
+  var area = { rootMargin: "-96px 0px -80px 0px" };
+  new IntersectionObserver(function (es) { es.forEach(function (e) { seen.panel = e.isIntersecting; }); update(); }, area).observe(document.getElementById("vTotal"));
+  new IntersectionObserver(function (es) { es.forEach(function (e) { seen.summary = e.isIntersecting; }); update(); }, area).observe(document.getElementById("sumTotal"));
+})();
 
-  function calcMonthly(total) {
-    var r = 6.99 / 100 / 12;
-    var n = 360;
-    return total * (r * Math.pow(1+r, n)) / (Math.pow(1+r, n) - 1);
-  }
-
-  function recalc() {
-    var total = getTotal();
-    var priceEl = document.getElementById("bar-price");
-    var labelEl = document.getElementById("bar-label");
-    var monthlyEl = document.getElementById("bar-monthly");
-    var moEl = document.getElementById("bar-mo");
-
-    if (mode === "cash") {
-      priceEl.textContent = "$" + total.toLocaleString();
-      labelEl.textContent = "Your Price";
-      monthlyEl.style.display = "none";
-    } else {
-      var mo = calcMonthly(total);
-      priceEl.textContent = "$" + Math.round(mo).toLocaleString() + "/mo";
-      labelEl.textContent = "Est. Monthly Payment";
-      monthlyEl.style.display = "none";
-    }
-  }
-
-  function setMode(m) {
-    mode = m;
-    document.querySelectorAll(".sticky-toggle button").forEach(function(btn, i) {
-      btn.classList.toggle("active", (i === 0 && m === "cash") || (i === 1 && m === "finance"));
-    });
-    recalc();
-  }
-
-
-  document.getElementById('year').textContent = new Date().getFullYear();
-
-  recalc();
+render();
+document.getElementById("year").textContent = new Date().getFullYear();
 </script>
 
 <script>
@@ -1368,212 +2020,6 @@ src="https://www.facebook.com/tr?id=1472955013947840&ev=PageView&noscript=1"
     }
   });
 </script>
-<script>
-  // Pool configuration showcase. To go live with photos, replace the 12 "PLACEHOLDER"
-  // strings below with Cloudinary URLs — no other code changes needed.
-  const poolConfigs = {
-    private: {
-      label: "Private", size: "10×18",
-      configs: [
-        { name: "Standard",       image: "https://res.cloudinary.com/dueqxh9bo/image/upload/f_auto,q_auto/v1781287641/Private_Standard_actbd6.png" },
-        { name: "Standard + Spa", image: "https://res.cloudinary.com/dueqxh9bo/image/upload/f_auto,q_auto/v1781287641/Private_Standard_Spa_sjivlj.png" },
-        { name: "Baja",           image: "https://res.cloudinary.com/dueqxh9bo/image/upload/f_auto,q_auto/v1781287641/Private_Baja_fqtnor.png" },
-        { name: "Baja + Spa",     image: "https://res.cloudinary.com/dueqxh9bo/image/upload/f_auto,q_auto/v1781287640/Private_Baja_Spa_o5nefa.png" }
-      ]
-    },
-    social: {
-      label: "Social", size: "12×24",
-      configs: [
-        { name: "Standard",       image: "https://res.cloudinary.com/dueqxh9bo/image/upload/f_auto,q_auto/v1781287626/Social_Standard_mfdcwp.png" },
-        { name: "Standard + Spa", image: "https://res.cloudinary.com/dueqxh9bo/image/upload/f_auto,q_auto/v1781287626/Social_Standard_Spa_kgbozs.png" },
-        { name: "Baja",           image: "https://res.cloudinary.com/dueqxh9bo/image/upload/f_auto,q_auto/v1781287626/Social_Baja_gr6w2o.png" },
-        { name: "Baja + Spa",     image: "https://res.cloudinary.com/dueqxh9bo/image/upload/f_auto,q_auto/v1781287626/Social_Baja_Spa_zecjbx.png" }
-      ]
-    },
-    gathering: {
-      label: "Gathering", size: "14×28",
-      configs: [
-        { name: "Standard",       image: "https://res.cloudinary.com/dueqxh9bo/image/upload/f_auto,q_auto/v1781287617/Gathering_Standard_br7wr2.png" },
-        { name: "Standard + Spa", image: "https://res.cloudinary.com/dueqxh9bo/image/upload/f_auto,q_auto/v1781287617/Gathering_Standard_Spa_xpkt7j.png" },
-        { name: "Baja",           image: "https://res.cloudinary.com/dueqxh9bo/image/upload/f_auto,q_auto/v1781287617/Gathering_Baja_t7m9uq.png" },
-        { name: "Baja + Spa",     image: "https://res.cloudinary.com/dueqxh9bo/image/upload/f_auto,q_auto/v1781287617/Gathering_Baja_Spa_h0dqo6.png" }
-      ]
-    }
-  };
-
-  document.addEventListener('DOMContentLoaded', function() {
-    var currentTier = 'private';
-    var currentIndex = 0;
-
-    var imageEl  = document.getElementById('cfg-image');
-    if (!imageEl) return;
-
-    var tierName = document.getElementById('cfg-tier-name');
-    var cfgName  = document.getElementById('cfg-config-name');
-    var cfgSize  = document.getElementById('cfg-config-size');
-    var prevBtn  = document.getElementById('cfg-prev');
-    var nextBtn  = document.getElementById('cfg-next');
-    var tierBtns = document.querySelectorAll('.tier-btn');
-
-    function render() {
-      var tier = poolConfigs[currentTier];
-      var cfg = tier.configs[currentIndex];
-      tierName.textContent = tier.label;
-      cfgName.textContent = cfg.name;
-      cfgSize.textContent = tier.size;
-
-      if (cfg.image && cfg.image !== "PLACEHOLDER") {
-        var img = document.createElement('img');
-        img.src = cfg.image;
-        img.alt = tier.label + " pool — " + cfg.name + " configuration";
-        imageEl.innerHTML = '';
-        imageEl.appendChild(img);
-      } else {
-        imageEl.innerHTML =
-          '<div class="config-ph">' +
-            '<div class="config-ph-tier">' + tier.label.toUpperCase() + '</div>' +
-            '<div class="config-ph-name">' + cfg.name.toUpperCase() + '</div>' +
-            '<div class="config-ph-tag">(Placeholder)</div>' +
-          '</div>';
-      }
-
-      tierBtns.forEach(function(btn) {
-        var active = btn.getAttribute('data-tier') === currentTier;
-        btn.classList.toggle('is-active', active);
-        btn.setAttribute('aria-pressed', active ? 'true' : 'false');
-      });
-    }
-
-    function selectTier(tier) { currentTier = tier; currentIndex = 0; render(); }
-    function cycle(dir) {
-      var len = poolConfigs[currentTier].configs.length;
-      currentIndex = (currentIndex + dir + len) % len;
-      render();
-    }
-
-    prevBtn.addEventListener('click', function() { cycle(-1); });
-    nextBtn.addEventListener('click', function() { cycle(1); });
-    tierBtns.forEach(function(btn) {
-      btn.addEventListener('click', function() { selectTier(btn.getAttribute('data-tier')); });
-    });
-
-    render();
-  });
-</script>
-<script>
-  // Water feature showcase — simpler than pool config (no tier switching, no arrows, just 2 options)
-  const waterFeatures = {
-    'water-feature': { label: "Water Feature", image: "https://res.cloudinary.com/dueqxh9bo/image/upload/f_auto,q_auto/v1781305555/image0_9_bomf4r.png" },
-    'rain-curtain':  { label: "Rain Curtain",  image: "https://res.cloudinary.com/dueqxh9bo/image/upload/f_auto,q_auto/v1781305555/image1_5_gzxlwk.png" }
-  };
-  document.addEventListener('DOMContentLoaded', function() {
-    var imageEl = document.getElementById('wf-image');
-    if (!imageEl) return;
-    var nameEl = document.getElementById('wf-name');
-    var captionEl = document.getElementById('wf-caption');
-    var btns = document.querySelectorAll('.wf-selector .tier-btn');
-    function selectWF(key) {
-      var wf = waterFeatures[key];
-      var img = document.createElement('img');
-      img.src = wf.image; img.alt = wf.label;
-      imageEl.innerHTML = ''; imageEl.appendChild(img);
-      nameEl.textContent = wf.label; captionEl.textContent = wf.label;
-      btns.forEach(function(btn) {
-        var active = btn.getAttribute('data-wf') === key;
-        btn.classList.toggle('is-active', active);
-        btn.setAttribute('aria-pressed', active ? 'true' : 'false');
-      });
-    }
-    btns.forEach(function(btn) {
-      btn.addEventListener('click', function() { selectWF(btn.getAttribute('data-wf')); });
-    });
-    selectWF('water-feature'); // default
-  });
-</script>
-<script>
-  // Schedule Your Escape modal — shows the customer's current build, then loads the
-  // existing GHL contact form with the build summary pre-filled into the Notes field.
-  document.addEventListener('DOMContentLoaded', function() {
-    var modal = document.getElementById('ty-modal');
-    if (!modal) return;
-
-    var iframe      = document.getElementById('ty-modal-iframe');
-    var closeBtn    = modal.querySelector('.ty-modal-close');
-    var backdrop    = modal.querySelector('.ty-modal-backdrop');
-    var scheduleBtn = document.querySelector('.sticky-cta');
-
-    var TIER_NAMES = ['Private', 'Social', 'Gathering'];
-    var TIER_SIZES = ["10' × 18'", "12' × 24'", "14' × 28'"];
-
-    function getCurrentBuild() {
-      // selectedPool and getTotal() are defined in the pricing script above (page globals).
-      var tier = TIER_NAMES[selectedPool] || TIER_NAMES[0];
-      var size = TIER_SIZES[selectedPool] || TIER_SIZES[0];
-
-      var colorEl  = document.querySelector('.color-option.selected .color-option-name');
-      var colorway = colorEl ? colorEl.textContent.trim() : 'Ivory';
-
-      var price = getTotal();
-
-      var addonsList = [];
-      document.querySelectorAll('input[type="checkbox"][id^="ao-"]:checked').forEach(function(cb) {
-        var label = document.querySelector('label[for="' + cb.id + '"]');
-        if (label) addonsList.push(label.textContent.trim());
-      });
-
-      return { tier: tier, size: size, colorway: colorway, price: price, addons: addonsList };
-    }
-
-    function formatPrice(p) { return '$' + p.toLocaleString(); }
-
-    function openModal() {
-      var build = getCurrentBuild();
-
-      document.getElementById('ty-config-pool').textContent     = build.tier + ' (' + build.size + ')';
-      document.getElementById('ty-config-colorway').textContent = build.colorway;
-      document.getElementById('ty-config-price').textContent    = formatPrice(build.price);
-
-      if (build.addons.length > 0) {
-        document.getElementById('ty-config-addons').textContent = build.addons.join(', ');
-        document.getElementById('ty-config-addons-row').style.display = 'flex';
-      } else {
-        document.getElementById('ty-config-addons-row').style.display = 'none';
-      }
-
-      var notesContent = 'Pool Build Configuration:\n' +
-        '• Tier: ' + build.tier + ' (' + build.size + ')\n' +
-        '• Colorway: ' + build.colorway + '\n' +
-        '• Upgrades: ' + (build.addons.length > 0 ? build.addons.join(', ') : 'None') + '\n' +
-        '• Estimated Price: ' + formatPrice(build.price);
-
-      // GHL Notes field query key is "notes" (data-q="notes" on the form).
-      iframe.src = 'https://api.leadconnectorhq.com/widget/form/DFi2hvVk1yUjuOS5tIRl' +
-        '?notes=' + encodeURIComponent(notesContent);
-
-      modal.style.display = 'flex';
-      document.body.style.overflow = 'hidden'; // lock background scroll
-    }
-
-    function closeModal() {
-      modal.style.display = 'none';
-      document.body.style.overflow = '';
-      iframe.src = ''; // reset iframe
-    }
-
-    if (scheduleBtn) {
-      scheduleBtn.addEventListener('click', function(e) {
-        e.preventDefault();
-        e.stopPropagation();
-        openModal();
-      });
-    }
-
-    closeBtn.addEventListener('click', closeModal);
-    backdrop.addEventListener('click', closeModal);
-    document.addEventListener('keydown', function(e) {
-      if (e.key === 'Escape' && modal.style.display === 'flex') closeModal();
-    });
-  });
-</script>
+<script src="https://link.msgsndr.com/js/form_embed.js" defer></script>
 </body>
 </html>
