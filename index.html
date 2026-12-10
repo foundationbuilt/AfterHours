@@ -51,9 +51,9 @@
     .bg-terra{--section-bg:#C4521E;}
     .bg-white{--section-bg:#FFFFFF;}
 
-    /* WHAT YOU'RE GETTING: editorial brochure layout in one cream panel on the sand section.
+    /* WHAT YOU'RE GETTING: editorial brochure layout on a flat cream section (the panel box keeps the content width and padding; it is no longer drawn).
        Header (eyebrow, headline, accent) / 8 icon features + 9:16 walkthrough embed sized to the grid's height / hairline / What's Included row */
-    .wyg-panel{box-sizing:border-box;max-width:1240px;margin:0 auto;padding:64px 56px;background:#F3EBE1;border-radius:4px;text-align:left;}
+    .wyg-panel{box-sizing:border-box;max-width:1240px;margin:0 auto;padding:64px 56px;text-align:left;}
     #whats-included .wyg-headline{font-size:clamp(32px,3.5vw,48px);line-height:1.1;color:#1C0F06;margin:0;text-align:center;}
     .wyg-accent{display:block;width:88px;height:2px;background:#C4521E;margin-top:22px;}
     .wyg-accent--sm{width:68px;margin-top:18px;} /* same scale as every section h2; 18ch (Courier is 0.6em per glyph) breaks it "Details That Make / A Better Pool" at any size */
@@ -700,7 +700,7 @@ src="https://www.facebook.com/tr?id=1472955013947840&ev=PageView&noscript=1"
 </section>
 
 <!-- POOLS -->
-<section id="pools" class="section center">
+<section id="pools" class="section center bg-sand">
   <div class="inner">
     <h2>Our Pools</h2>
     <p class="sub">Three sizes. All-in pricing.</p>
@@ -809,7 +809,7 @@ src="https://www.facebook.com/tr?id=1472955013947840&ev=PageView&noscript=1"
 </section>
 
 <!-- WHAT YOU'RE GETTING -->
-<section id="whats-included" class="section bg-sand">
+<section id="whats-included" class="section">
   <div class="wyg-panel">
     <header class="wyg-head">
       <h2 class="wyg-headline">Details That Make A Better Pool</h2>
@@ -883,7 +883,7 @@ src="https://www.facebook.com/tr?id=1472955013947840&ev=PageView&noscript=1"
 </section>
 
 <!-- TESTIMONIALS -->
-<section id="reviews" class="section center">
+<section id="reviews" class="section center bg-sand">
   <div class="inner">
     <h2>Real Owners. Real Pools.<br>Real Reviews.</h2>
   </div>
@@ -938,7 +938,7 @@ src="https://www.facebook.com/tr?id=1472955013947840&ev=PageView&noscript=1"
 </section>
 
 <!-- HOW THIS WORKS -->
-<section id="how-it-works" class="section center bg-sand">
+<section id="how-it-works" class="section center">
   <div class="inner" style="max-width:1000px;">
     <h2>How This Works</h2>
     <p class="sub">Buying a pool shouldn't feel like getting pitched. Here's what working with us actually looks like.</p>
