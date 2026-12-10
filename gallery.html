@@ -266,6 +266,7 @@
     .lk-swatch-name{font-family:"Courier Prime",monospace;font-weight:700;font-size:13px;line-height:1.2;letter-spacing:0.1em;text-transform:uppercase;white-space:nowrap;color:#1C0F06;transition:color 0.2s;}
     .lk-swatch:hover:not(:disabled) .lk-swatch-name,.lk-swatch[aria-pressed="true"] .lk-swatch-name{color:#C4521E;}
     .lk-swatch[aria-pressed="true"] .lk-chip{box-shadow:0 0 0 3px #F3EBE1,0 0 0 4px #C4521E;}
+    .lk-div{display:none;}   /* size-tab dividers: mobile only */
     .lk-tier:disabled,.lk-swatch:disabled{opacity:0.35;cursor:default;}
     .lk-tier:focus-visible,.lk-swatch:focus-visible,.lk-photo:focus-visible{outline:2px solid #C4521E;outline-offset:4px;}
 
@@ -313,9 +314,16 @@
       .lk-scroll{justify-content:flex-start;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;margin:0 -20px;padding:0 20px;}
       .lk-scroll::-webkit-scrollbar{display:none;}
       .lk-tiers,.lk-swatches{margin-left:auto;margin-right:auto;}
-      .lk-tiers{gap:10px;}
-      .lk-tier{font-size:14px;}
-      .lk-swatches{gap:16px;margin-top:16px;padding-right:20px;}
+      /* size tabs: one line, thin dividers centred between options */
+      .lk-scroll:first-child{padding:0 8px;}
+      .lk-tiers{flex:1 1 auto;max-width:420px;justify-content:space-between;align-items:center;gap:6px;}
+      .lk-tier{font-size:14px;margin-right:-0.1em;}   /* cancel the trailing letter-spacing so dividers sit centred on the text */
+      .lk-div{display:block;flex:none;width:1px;height:14px;background:rgba(28,15,6,0.25);}
+      /* colorway swatches: wrap, 4 on top and 3 below, no scrolling */
+      .lk-swatches{flex:1 1 auto;flex-wrap:wrap;justify-content:center;column-gap:20px;row-gap:0;margin-top:16px;}
+      .lk-swatches::after{content:"";flex-basis:100%;height:0;order:2;}
+      .lk-swatch:nth-child(-n+4){order:1;}
+      .lk-swatch:nth-child(n+5){order:3;margin-top:12px;}
       .lk-grid{margin-top:40px;}
       .gal-cta{padding:56px 20px;}
       .gal-lb-stage{padding:64px 12px 12px;}
@@ -529,6 +537,7 @@ var GALLERY_PHOTOS = [
   var tierBox = document.getElementById("lkTiers");
   TIERS.forEach(function (t) {
     var b = document.createElement("button");
+    if (tierBox.children.length) { var d = document.createElement("span"); d.className = "lk-div"; d.setAttribute("aria-hidden", "true"); tierBox.appendChild(d); }
     b.type = "button"; b.className = "lk-tier"; b.dataset.value = t[0]; b.textContent = t[1];
     if (!has("tier", t[0])) { b.disabled = true; b.title = "Photos coming soon"; }
     b.addEventListener("click", function () { state.tier = t[0]; press(tierBox, t[0]); render(); });
