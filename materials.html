@@ -36,16 +36,6 @@
     body{background:#F3EBE1!important;color:#1C0F06!important;font-family:"Courier Prime",monospace;font-weight:300;line-height:1.7;overflow-x:hidden;}
 
     /* NAV */
-    nav{position:fixed;top:32px;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:0 40px;height:64px;background:#F3EBE1!important;border-bottom:1px solid rgba(196,82,30,0.12);}
-    .nav-logo{text-decoration:none;display:flex;flex-direction:column;gap:3px;}
-    .nav-logo svg{height:22px;width:auto;}
-    .nav-logo span{font-size:9px;letter-spacing:0.26em;text-transform:uppercase;color:#1C0F06;}
-    .nav-links{display:flex;gap:36px;list-style:none;}
-    .nav-links a{font-size:13px;letter-spacing:0.16em;text-transform:uppercase;color:#1C0F06;text-decoration:none;transition:color 0.2s;}
-    .nav-links a:hover{color:#C4521E;}
-    .nav-cta{font-size:13px;letter-spacing:0.16em;text-transform:uppercase;color:#1C0F06;text-decoration:none;border-bottom:1px solid #1C0F06;padding-bottom:1px;}
-    .hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none;padding:2px;}
-    .hamburger span{width:20px;height:1px;background:#1C0F06;display:block;}
 
     /* SHARED */
     .section{padding:88px 40px;background:#F3EBE1!important;}
@@ -201,9 +191,6 @@
     .topbar{position:fixed;top:0;left:0;right:0;z-index:101;height:32px;background:#C4521E!important;display:flex;align-items:center;justify-content:center;}
     .topbar span{font-family:"DM Sans",sans-serif!important;font-size:11px;letter-spacing:0.22em;text-transform:uppercase;color:#F3EBE1;font-weight:400;}
     @media(max-width:768px){
-      nav{padding:0 20px;}
-      .nav-links,.nav-cta{display:none;}
-      .hamburger{display:flex;}
       .section{padding:72px 20px;}
       .form-grid{grid-template-columns:1fr;}
       .tc-header{flex-direction:column;gap:8px;}
@@ -228,18 +215,7 @@
     .comp-row > div span:not([style*="width:28px"]) { font-size: 10px !important; }
     .comp-row > div span[style*="width:28px"] { width: 24px !important; height: 24px !important; font-size: 16px !important; margin-bottom: 2px !important; }
   }
-  nav .nav-links a { font-family: "DM Sans", sans-serif !important; }
-  nav .hamburger span { background: #1C0F06; }
 
-    #
-    #mobileMenu a {
-      font-family: "DM Sans", sans-serif;
-      font-size: 16px;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: #1C0F06;
-      text-decoration: none;
-    }
   </style>
   <script type="application/ld+json">
   {
@@ -353,30 +329,112 @@ src="https://www.facebook.com/tr?id=1472955013947840&ev=PageView&noscript=1"
     }
   </style>
   <style>
-    /* SITE NAV: the full 9-link bar needs ~1200px; narrower screens use the hamburger menu */
-    @media(max-width:1240px){.nav-links{display:none;}.hamburger{display:flex;}}
+    /* SITE NAV: identical on every page; edit all pages together. full bar above 1090px, menu button at 1090px and below */
+    .sn{position:fixed;top:32px;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;gap:24px;height:64px;padding:0 40px;background:#F3EBE1!important;border-bottom:1px solid rgba(196,82,30,0.12);font-family:"DM Sans",sans-serif;}
+    .sn ul{list-style:none;margin:0;padding:0;}
+    .sn-logo{display:flex;align-items:center;min-height:44px;flex-shrink:0;}
+    .sn-logo img{display:block;width:auto;height:24px;}
+    .sn-links{display:flex;align-items:center;gap:clamp(18px,2vw,28px);}   /* tightens a little on narrower laptops so the full bar fits */
+    .sn-links a,.sn-dd-btn{display:inline-flex;align-items:center;min-height:44px;font-family:"DM Sans",sans-serif;font-size:14px;font-weight:400;line-height:1;letter-spacing:0.05em;text-transform:uppercase;white-space:nowrap;color:#1C0F06;text-decoration:none;transition:color 0.2s;}
+    .sn-links a:hover,.sn-dd-btn:hover,.sn-dd.is-open .sn-dd-btn{color:#C4521E;}
+    .sn-links .sn-phone{font-weight:500;}
+    .sn-links .sn-cta{position:relative;min-height:40px;padding:0 22px;border-radius:100px;background:#C4521E;color:#F3EBE1;transition:opacity 0.2s;}
+    .sn-links .sn-cta:hover{color:#F3EBE1;opacity:0.88;}
+    .sn-links .sn-cta::after{content:"";position:absolute;left:0;right:0;top:-2px;bottom:-2px;}   /* 44px tap area */
+    .sn-dd{position:relative;}
+    .sn-dd-btn{gap:6px;padding:0;border:0;background:none;cursor:pointer;}
+    .sn-dd-btn svg{flex-shrink:0;transition:transform 0.2s;}
+    .sn-dd.is-open .sn-dd-btn svg{transform:rotate(180deg);}
+    .sn-dd-menu{display:none;position:absolute;top:calc(100% + 10px);left:50%;transform:translateX(-50%);min-width:190px;padding:8px 0;background:#EADFCF;border-radius:4px;box-shadow:0 8px 24px rgba(28,15,6,0.12);}
+    .sn-dd-menu::before{content:"";position:absolute;left:0;right:0;top:-10px;height:10px;}   /* hover bridge from the toggle */
+    .sn-dd.is-open .sn-dd-menu{display:block;}
+    .sn-dd-menu a{display:flex;padding:0 22px;}
+    .sn a:focus-visible,.sn button:focus-visible,.sn-menu a:focus-visible{outline:2px solid #C4521E;outline-offset:2px;}
+    .sn-burger{display:none;flex-direction:column;align-items:center;justify-content:center;gap:5px;width:44px;height:44px;margin-right:-12px;padding:0;border:0;background:none;cursor:pointer;}
+    .sn-burger span{display:block;width:20px;height:1px;background:#1C0F06;}
+    .sn-menu{position:fixed;top:96px;left:0;right:0;z-index:9999;max-height:calc(100vh - 96px);max-height:calc(100dvh - 96px);overflow-y:auto;padding:12px 24px 28px;background:#F3EBE1;border-bottom:1px solid rgba(28,15,6,0.1);box-shadow:0 4px 12px rgba(28,15,6,0.08);font-family:"DM Sans",sans-serif;}
+    .sn-menu[hidden]{display:none;}
+    .sn-menu ul{list-style:none;margin:0;padding:0;}
+    .sn-menu a{display:flex;align-items:center;min-height:44px;font-size:16px;font-weight:400;letter-spacing:0.05em;text-transform:uppercase;color:#1C0F06;text-decoration:none;}
+    .sn-menu a:hover{color:#C4521E;}
+    .sn-menu-label{margin:16px 0 2px;font-family:"Courier Prime",monospace;font-weight:700;font-size:12px;letter-spacing:0.15em;text-transform:uppercase;color:#C4521E;}
+    .sn-menu-contact{margin-top:16px;padding-top:12px;border-top:1px solid rgba(28,15,6,0.12);}
+    .sn-menu .sn-phone{font-weight:500;}
+    .sn-menu .sn-cta{justify-content:center;min-height:48px;margin-top:12px;border-radius:100px;background:#C4521E;color:#F3EBE1;}
+    .sn-menu .sn-cta:hover{color:#F3EBE1;opacity:0.88;}
+    @media(max-width:1090px){.sn-links{display:none;}.sn-burger{display:flex;}}
+    @media(min-width:1091px){.sn-menu{display:none!important;}}
+    @media(max-width:768px){.sn{padding:0 20px;}}
   </style>
 </head>
 <body>
 
 <div class="topbar"><span>Serving the Valley of the Sun</span></div>
-<nav>
-  <a class="nav-logo" href="/">
-    <svg xmlns="http://www.w3.org/2000/svg" width="943" height="147" viewBox="0 0 943 147"><path d="M 681 12 L 680 13 L 684 19 L 686 28 L 686 35 L 687 36 L 687 105 L 689 114 L 693 122 L 701 130 L 706 133 L 717 136 L 731 136 L 744 132 L 756 120 L 760 107 L 760 29 L 761 28 L 762 18 L 765 14 L 765 12 L 734 12 L 738 20 L 740 38 L 741 39 L 742 86 L 741 87 L 741 97 L 737 108 L 730 113 L 718 112 L 713 107 L 709 97 L 709 84 L 708 83 L 709 48 L 710 47 L 712 24 L 716 12 Z M 497 12 L 501 19 L 502 31 L 503 32 L 503 105 L 502 106 L 501 122 L 497 134 L 532 134 L 532 132 L 528 125 L 527 113 L 526 112 L 526 103 L 525 102 L 525 67 L 526 66 L 555 66 L 556 67 L 556 105 L 555 106 L 554 122 L 550 134 L 584 134 L 585 133 L 582 129 L 580 121 L 579 106 L 578 105 L 578 86 L 577 85 L 577 80 L 578 79 L 577 76 L 578 34 L 579 33 L 580 20 L 584 12 L 550 12 L 553 17 L 555 25 L 555 33 L 556 34 L 556 47 L 555 48 L 556 49 L 555 50 L 526 50 L 525 49 L 527 21 L 531 12 Z M 345 12 L 349 20 L 350 25 L 351 55 L 352 56 L 351 110 L 350 111 L 349 124 L 345 133 L 346 134 L 381 134 L 381 132 L 377 125 L 376 112 L 375 111 L 375 100 L 374 99 L 374 76 L 375 75 L 380 75 L 387 80 L 393 90 L 397 104 L 399 120 L 402 131 L 405 134 L 433 134 L 433 131 L 430 130 L 425 123 L 421 109 L 420 100 L 416 89 L 411 80 L 402 70 L 403 68 L 414 62 L 421 53 L 423 47 L 423 35 L 420 27 L 411 18 L 396 12 Z M 375 25 L 388 25 L 398 35 L 399 38 L 398 52 L 393 58 L 388 61 L 384 62 L 375 62 L 374 61 L 374 26 Z M 188 12 L 186 36 L 188 37 L 192 36 L 196 30 L 203 26 L 212 25 L 214 27 L 214 99 L 213 100 L 212 119 L 207 134 L 244 134 L 239 118 L 238 96 L 237 95 L 237 26 L 238 25 L 248 26 L 252 28 L 260 37 L 261 36 L 263 37 L 264 36 L 264 12 Z M 112 12 L 117 22 L 118 41 L 119 42 L 119 100 L 118 101 L 117 121 L 113 133 L 114 134 L 148 134 L 145 127 L 144 116 L 143 115 L 142 70 L 145 68 L 164 68 L 168 70 L 171 70 L 172 69 L 172 51 L 168 51 L 164 53 L 154 53 L 153 54 L 152 53 L 149 54 L 148 53 L 143 53 L 142 52 L 142 29 L 144 26 L 165 26 L 170 28 L 175 33 L 177 37 L 180 37 L 182 35 L 182 13 L 181 12 Z M 36 12 L 39 18 L 39 23 L 40 24 L 38 30 L 38 35 L 34 48 L 34 52 L 29 69 L 28 78 L 19 114 L 15 126 L 10 133 L 11 134 L 44 134 L 43 110 L 44 109 L 46 91 L 48 89 L 70 89 L 73 91 L 75 100 L 75 108 L 77 117 L 77 131 L 76 134 L 109 134 L 110 133 L 106 128 L 103 119 L 92 75 L 91 66 L 86 50 L 84 37 L 79 21 L 78 12 Z M 59 28 L 67 56 L 68 66 L 70 72 L 69 75 L 51 75 L 49 73 L 49 67 L 53 51 L 54 41 L 57 30 Z M 887 11 L 879 13 L 867 20 L 861 30 L 860 42 L 862 48 L 870 60 L 902 91 L 905 97 L 905 105 L 901 110 L 897 112 L 881 111 L 874 107 L 862 94 L 861 95 L 861 127 L 867 131 L 879 135 L 903 136 L 914 133 L 920 130 L 927 123 L 932 110 L 932 100 L 930 91 L 925 82 L 917 72 L 890 47 L 885 40 L 884 34 L 885 31 L 890 26 L 902 25 L 909 28 L 919 39 L 921 39 L 922 35 L 921 34 L 921 19 L 922 18 L 915 14 L 908 12 Z M 771 12 L 774 18 L 776 26 L 777 50 L 778 51 L 777 112 L 776 113 L 775 125 L 771 133 L 772 134 L 807 134 L 803 124 L 802 111 L 801 110 L 801 100 L 800 99 L 800 76 L 802 75 L 810 78 L 814 82 L 819 91 L 823 106 L 823 112 L 826 128 L 829 134 L 857 134 L 850 122 L 843 92 L 836 79 L 828 71 L 829 68 L 837 64 L 843 58 L 848 48 L 848 35 L 845 27 L 841 22 L 834 17 L 820 12 L 814 12 L 813 11 Z M 802 25 L 812 25 L 821 31 L 824 38 L 824 49 L 819 57 L 809 62 L 803 62 L 800 60 L 800 27 Z M 269 12 L 273 20 L 274 38 L 275 39 L 275 98 L 274 99 L 273 119 L 270 130 L 268 133 L 269 134 L 337 134 L 340 121 L 341 94 L 336 93 L 331 103 L 323 109 L 306 110 L 302 108 L 299 104 L 298 74 L 300 68 L 327 69 L 327 50 L 315 53 L 300 53 L 299 52 L 299 27 L 302 25 L 304 26 L 323 27 L 333 37 L 337 37 L 338 36 L 338 21 L 339 20 L 338 12 L 272 12 L 271 11 Z M 629 10 L 614 15 L 600 29 L 594 42 L 591 54 L 590 85 L 591 86 L 593 102 L 602 121 L 610 129 L 619 134 L 628 136 L 636 136 L 646 134 L 652 131 L 663 121 L 666 116 L 672 102 L 675 87 L 675 58 L 672 43 L 664 26 L 656 18 L 646 12 L 636 10 Z M 629 26 L 637 26 L 641 28 L 646 34 L 650 44 L 651 54 L 652 55 L 652 67 L 653 68 L 652 70 L 651 92 L 646 106 L 640 112 L 635 114 L 630 114 L 624 111 L 621 108 L 615 95 L 614 82 L 613 81 L 613 63 L 614 62 L 614 54 L 615 53 L 616 43 L 622 31 Z" fill="#cc5a29" fill-rule="evenodd"/></svg>
-  </a>
-  <ul class="nav-links">
-    <li><a href="/why-us">Why Us</a></li>
+<!-- SITE NAV: identical on every page; edit all pages together -->
+<nav class="sn" aria-label="Main">
+  <a class="sn-logo" href="/"><img src="https://res.cloudinary.com/dueqxh9bo/image/upload/e_trim/f_auto,q_auto,w_400/v1796851041/AFTER_HOURS_LOGO_djrqze.png" alt="After Hours Pool Co. home" width="400" height="59"></a>
+  <ul class="sn-links">
     <li><a href="/pools">Our Pools</a></li>
     <li><a href="/gallery">Gallery</a></li>
-    <li><a href="/our-process">Our Process</a></li>
     <li><a href="/materials">Materials</a></li>
-    <li><a href="/faq">FAQ</a></li>
-    <li><a href="/guides/cost-of-building-a-pool-in-phoenix">Guides</a></li>
-    <li><a href="/financing">Financing</a></li>
-    <li><a href="/contact">Contact Us</a></li>
+    <li><a href="/our-process">Our Process</a></li>
+    <li class="sn-dd">
+      <button class="sn-dd-btn" type="button" aria-expanded="false" aria-controls="snResources">Resources<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true" focusable="false"><path d="M1.5 3.5 5 7l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <ul class="sn-dd-menu" id="snResources">
+        <li><a href="/why-us">Why Us</a></li>
+        <li><a href="/financing">Financing</a></li>
+        <li><a href="/guides/cost-of-building-a-pool-in-phoenix">Guides</a></li>
+        <li><a href="/faq">FAQ</a></li>
+      </ul>
+    </li>
+    <li><a class="sn-phone" href="tel:+16028033095">(602) 803-3095</a></li>
+    <li><a class="sn-cta" href="/contact">Contact Us</a></li>
   </ul>
-  <button class="hamburger" onclick="toggleNav()"><span></span><span></span><span></span></button>
+  <button class="sn-burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="snMenu"><span></span><span></span><span></span></button>
 </nav>
+<div class="sn-menu" id="snMenu" hidden>
+  <ul>
+    <li><a href="/pools">Our Pools</a></li>
+    <li><a href="/gallery">Gallery</a></li>
+    <li><a href="/materials">Materials</a></li>
+    <li><a href="/our-process">Our Process</a></li>
+  </ul>
+  <p class="sn-menu-label">Resources</p>
+  <ul>
+    <li><a href="/why-us">Why Us</a></li>
+    <li><a href="/financing">Financing</a></li>
+    <li><a href="/guides/cost-of-building-a-pool-in-phoenix">Guides</a></li>
+    <li><a href="/faq">FAQ</a></li>
+  </ul>
+  <div class="sn-menu-contact">
+    <a class="sn-phone" href="tel:+16028033095">(602) 803-3095</a>
+    <a class="sn-cta" href="/contact">Contact Us</a>
+  </div>
+</div>
+<script>
+(function () {
+  /* Resources dropdown: hover (mouse), click/tap, keyboard focus; Esc or click outside closes */
+  var dd = document.querySelector(".sn-dd"), btn = dd.querySelector(".sn-dd-btn"), hideT, quiet = false;
+  function setDD(open) { clearTimeout(hideT); dd.classList.toggle("is-open", open); btn.setAttribute("aria-expanded", open ? "true" : "false"); }
+  dd.addEventListener("pointerenter", function (e) { if (e.pointerType === "mouse") setDD(true); });
+  dd.addEventListener("pointerleave", function (e) { if (e.pointerType === "mouse") hideT = setTimeout(function () { setDD(false); }, 150); });
+  btn.addEventListener("click", function () { setDD(btn.getAttribute("aria-expanded") !== "true"); });
+  btn.addEventListener("focus", function () { if (!quiet && btn.matches(":focus-visible")) setDD(true); });
+  dd.addEventListener("focusout", function (e) { if (!dd.contains(e.relatedTarget)) setDD(false); });
+  /* Mobile menu */
+  var menu = document.getElementById("snMenu"), burger = document.querySelector(".sn-burger");
+  function setMenu(open) { menu.hidden = !open; burger.setAttribute("aria-expanded", open ? "true" : "false"); }
+  burger.addEventListener("click", function () { setMenu(menu.hidden); });
+  menu.addEventListener("click", function (e) { if (e.target.closest("a")) setMenu(false); });
+  document.addEventListener("keydown", function (e) {
+    if (e.key !== "Escape") return;
+    if (dd.classList.contains("is-open")) { var back = dd.contains(document.activeElement); setDD(false); if (back) { quiet = true; btn.focus(); quiet = false; } }
+    if (!menu.hidden) { setMenu(false); burger.focus(); }
+  });
+  document.addEventListener("click", function (e) { if (!dd.contains(e.target)) setDD(false); });
+  window.matchMedia("(min-width: 1091px)").addEventListener("change", function (m) { if (m.matches) setMenu(false); });
+})();
+</script>
 
 <h1 style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;">Pool Materials &amp; Finishes in Phoenix, AZ</h1>
 
@@ -605,24 +663,7 @@ src="https://www.facebook.com/tr?id=1472955013947840&ev=PageView&noscript=1"
   </div>
 </footer>
 
-<div id="mobileMenu" style="display:none;position:fixed;top:96px;left:0;width:100%;background:#F3EBE1;z-index:9999;padding:24px 24px 32px;flex-direction:column;gap:20px;border-bottom:1px solid rgba(28,15,6,0.1);box-shadow:0 4px 12px rgba(28,15,6,0.08);">
-  <a href="/" onclick="toggleNav()" style="font-family:'DM Sans',sans-serif;font-size:18px;letter-spacing:0.14em;text-transform:uppercase;color:#1C0F06;text-decoration:none;">Home</a>
-  <a href="/why-us" onclick="toggleNav()" style="font-family:'DM Sans',sans-serif;font-size:18px;letter-spacing:0.14em;text-transform:uppercase;color:#1C0F06;text-decoration:none;">Why Us</a>
-  <a href="/pools" onclick="toggleNav()" style="font-family:'DM Sans',sans-serif;font-size:18px;letter-spacing:0.14em;text-transform:uppercase;color:#1C0F06;text-decoration:none;">Our Pools</a>
-  <a href="/gallery" onclick="toggleNav()" style="font-family:'DM Sans',sans-serif;font-size:18px;letter-spacing:0.14em;text-transform:uppercase;color:#1C0F06;text-decoration:none;">Gallery</a>
-  <a href="/our-process" onclick="toggleNav()" style="font-family:'DM Sans',sans-serif;font-size:18px;letter-spacing:0.14em;text-transform:uppercase;color:#1C0F06;text-decoration:none;">Our Process</a>
-  <a href="/materials" onclick="toggleNav()" style="font-family:'DM Sans',sans-serif;font-size:18px;letter-spacing:0.14em;text-transform:uppercase;color:#1C0F06;text-decoration:none;">Materials</a>
-  <a href="/faq" onclick="toggleNav()" style="font-family:'DM Sans',sans-serif;font-size:18px;letter-spacing:0.14em;text-transform:uppercase;color:#1C0F06;text-decoration:none;">FAQ</a>
-  <a href="/guides/cost-of-building-a-pool-in-phoenix" onclick="toggleNav()" style="font-family:'DM Sans',sans-serif;font-size:18px;letter-spacing:0.14em;text-transform:uppercase;color:#1C0F06;text-decoration:none;">Guides</a>
-  <a href="/financing" onclick="toggleNav()" style="font-family:'DM Sans',sans-serif;font-size:18px;letter-spacing:0.14em;text-transform:uppercase;color:#1C0F06;text-decoration:none;">Financing</a>
-  <a href="/contact" onclick="toggleNav()" style="font-family:'DM Sans',sans-serif;font-size:18px;letter-spacing:0.14em;text-transform:uppercase;color:#1C0F06;text-decoration:none;">Contact Us</a>
-</div>
-
 <script>
-function toggleNav() {
-  var menu = document.getElementById("mobileMenu");
-  menu.style.display = (menu.style.display === "none" || menu.style.display === "") ? "flex" : "none";
-}
 document.getElementById('year').textContent = new Date().getFullYear();
 </script>
 
