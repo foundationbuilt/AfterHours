@@ -270,7 +270,7 @@
 
     /* ── TIME CARD POOLS ── */
     #pools .inner{max-width:700px;}
-    .timecard-wrap{position:relative;margin-top:44px;}
+    .timecard-wrap{position:relative;margin-top:40px;}   /* headline to cards: same 40px as Reviews */
 
     /* Stack of cards behind */
     .timecard-stack{position:relative;}
@@ -351,7 +351,7 @@
     }
 
     /* Size tabs above the slider (same treatment as the gallery size tabs); hidden at 3-across */
-    .tc-tabs{display:flex;justify-content:center;align-items:center;gap:14px;margin-top:24px;}
+    .tc-tabs{display:flex;justify-content:center;align-items:center;gap:14px;margin-top:26px;}   /* tab text sits 40px under the headline (44px tap box) */
     .tc-tab{position:relative;min-height:44px;margin-right:-0.1em;padding:0;border:0;background:none;cursor:pointer;font-family:"Courier Prime",monospace;font-weight:700;font-size:15px;letter-spacing:0.1em;text-transform:uppercase;white-space:nowrap;color:#1C0F06;transition:color 0.2s;}
     .tc-tab::after{content:"";position:absolute;left:0;right:0.1em;bottom:8px;height:1.5px;background:#C4521E;transform:scaleX(0);transform-origin:left;transition:transform 0.25s ease;}
     .tc-tab[aria-selected="true"]{color:#C4521E;}
@@ -711,7 +711,6 @@ src="https://www.facebook.com/tr?id=1472955013947840&ev=PageView&noscript=1"
 <section id="pools" class="section center bg-sand">
   <div class="inner">
     <h2>Our Pools</h2>
-    <p class="sub">Three sizes. All-in pricing.</p>
     <div class="tc-tabs" role="tablist" aria-label="Pool size">
       <button class="tc-tab" type="button" role="tab" id="tc-tab-0" aria-controls="tc-0" aria-selected="true">Private</button>
       <span class="tc-tab-div" aria-hidden="true"></span>
