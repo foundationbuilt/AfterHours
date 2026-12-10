@@ -347,15 +347,18 @@
       #pools .tc-col{padding:22px 8px;}
       #pools .tc-desc{padding:22px 36px;}
       #pools .tc-footer{padding:22px 36px!important;}
-      #pools .card-nav{display:none;}
+      #pools .tc-tabs{display:none;}
     }
 
-    /* Card nav */
-    /* 44px tap area; the visible 36px circle is drawn by ::before, so spacing below/between is unchanged */
-    .card-nav{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:24px;}
-    .card-arrow{position:relative;width:44px;height:44px;padding:0;border:0;background:none;cursor:pointer;font-size:14px;color:#1C0F06;}
-    .card-arrow::before{content:"";position:absolute;inset:4px;border:1px solid rgba(28,15,6,0.18);border-radius:50%;transition:border-color 0.2s;}
-    .card-arrow:hover::before{border-color:#1C0F06;}
+    /* Size tabs above the slider (same treatment as the gallery size tabs); hidden at 3-across */
+    .tc-tabs{display:flex;justify-content:center;align-items:center;gap:14px;margin-top:24px;}
+    .tc-tab{position:relative;min-height:44px;margin-right:-0.1em;padding:0;border:0;background:none;cursor:pointer;font-family:"Courier Prime",monospace;font-weight:700;font-size:15px;letter-spacing:0.1em;text-transform:uppercase;white-space:nowrap;color:#1C0F06;transition:color 0.2s;}
+    .tc-tab::after{content:"";position:absolute;left:0;right:0.1em;bottom:8px;height:1.5px;background:#C4521E;transform:scaleX(0);transform-origin:left;transition:transform 0.25s ease;}
+    .tc-tab[aria-selected="true"]{color:#C4521E;}
+    @media(hover:hover){.tc-tab:hover{color:#C4521E;}}   /* no sticky hover colour after a tap on touch screens */
+    .tc-tab[aria-selected="true"]::after{transform:scaleX(1);}
+    .tc-tab:focus-visible{outline:2px solid #C4521E;outline-offset:4px;}
+    .tc-tab-div{flex:none;width:1px;height:14px;background:rgba(28,15,6,0.25);}
     /* Slider (below 1360px): all three cards share one grid cell, so the slider is always as tall as the
        tallest card and the arrows never move; only the active card is visible. */
     @media(max-width:1359px){
@@ -363,8 +366,8 @@
       #pools .tc-panel{grid-area:1/1;display:flex;flex-direction:column;visibility:hidden;}
       #pools .tc-panel.is-active{visibility:visible;}
       #pools .tc-footer{margin-top:auto;}
+      #pools .timecard-wrap{margin-top:20px;}
     }
-    .card-counter{font-family:"Courier Prime",monospace;font-size:14px;letter-spacing:0.1em;color:#1C0F06;}
 
     /* MISSION */
     .mission-rule{width:28px;height:1px;background:#1C0F06;margin:0 auto 28px;}
@@ -709,6 +712,13 @@ src="https://www.facebook.com/tr?id=1472955013947840&ev=PageView&noscript=1"
   <div class="inner">
     <h2>Our Pools</h2>
     <p class="sub">Three sizes. All-in pricing.</p>
+    <div class="tc-tabs" role="tablist" aria-label="Pool size">
+      <button class="tc-tab" type="button" role="tab" id="tc-tab-0" aria-controls="tc-0" aria-selected="true">Private</button>
+      <span class="tc-tab-div" aria-hidden="true"></span>
+      <button class="tc-tab" type="button" role="tab" id="tc-tab-1" aria-controls="tc-1" aria-selected="false" tabindex="-1">Social</button>
+      <span class="tc-tab-div" aria-hidden="true"></span>
+      <button class="tc-tab" type="button" role="tab" id="tc-tab-2" aria-controls="tc-2" aria-selected="false" tabindex="-1">Gathering</button>
+    </div>
 
     <div class="timecard-wrap">
       <div class="timecard-stack">
@@ -803,12 +813,6 @@ src="https://www.facebook.com/tr?id=1472955013947840&ev=PageView&noscript=1"
 
         </div><!-- .timecard -->
       </div><!-- .timecard-stack -->
-
-      <div class="card-nav">
-        <button class="card-arrow" onclick="prevCard()">&#8592;</button>
-        <span class="card-counter" id="cardCounter">1 / 3</span>
-        <button class="card-arrow" onclick="nextCard()">&#8594;</button>
-      </div>
     </div>
   </div>
 </section>
@@ -1093,14 +1097,22 @@ src="https://www.facebook.com/tr?id=1472955013947840&ev=PageView&noscript=1"
   let cc = 0;
   function showCard(n) {
     document.querySelectorAll('#pools .tc-panel').forEach((p,i) => p.classList.toggle('is-active', i===n));
-    document.getElementById('cardCounter').textContent = (n+1) + ' / 3';
+    document.querySelectorAll('#pools .tc-tab').forEach((t,i) => { t.setAttribute('aria-selected', i===n ? 'true' : 'false'); t.tabIndex = i===n ? 0 : -1; });
     cc = n;
   }
+  // Size tabs: tap/click, or arrow keys within the tab row
+  document.querySelectorAll('#pools .tc-tab').forEach((t,i,all) => {
+    t.addEventListener('click', () => showCard(i));
+    t.addEventListener('keydown', e => {
+      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+      e.preventDefault(); var n = (i + (e.key === 'ArrowRight' ? 1 : 2)) % 3; showCard(n); all[n].focus();
+    });
+  });
   function nextCard() { showCard((cc+1)%3); }
   function prevCard() { showCard((cc+2)%3); }
   // Swipe left/right on the card changes cards (slider mode only; vertical scrolling is untouched)
   (function () {
-    var card = document.getElementById('timecard'), nav = document.querySelector('#pools .card-nav'), x0 = null, y0 = 0;
+    var card = document.getElementById('timecard'), nav = document.querySelector('#pools .tc-tabs'), x0 = null, y0 = 0;
     if (!card) return;
     card.addEventListener('touchstart', function (e) { if (e.touches.length !== 1) { x0 = null; return; } x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
     card.addEventListener('touchend', function (e) {
