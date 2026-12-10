@@ -28,211 +28,220 @@
   <link rel="preconnect" href="https://res.cloudinary.com"/>
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-  <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=DM+Sans:wght@300;400;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'"/>
-  <noscript><link href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=DM+Sans:wght@300;400;700&display=swap" rel="stylesheet"/></noscript>
+  <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'"/>
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet"/></noscript>
   <style>
-    /* ===== Build & Price: one design system for the whole page ===== */
+    /* ===== Build & Price configurator (this page only) ===== */
     :root{
       color-scheme:light only;
-      --cream:#F3EBE1; --ink:#1C0F06; --muted:rgba(28,15,6,0.62); --accent:#C4521E;
-      --line:rgba(28,15,6,0.12);                 /* hairlines and card borders */
-      --card:#FFFDFA; --card-sel:#FBEDE3;        /* card background / selected tint */
-      --radius:6px; --pad:16px;
-      --gap:16px;                                /* between cards */
-      --step:56px;                               /* vertical rhythm between sections */
+      --cream:#F3EBE1; --panel:#F9F5EF; --card:#FFFFFF; --sel:#F1E7DA;
+      --ink:#1C0F06; --muted:rgba(28,15,6,0.6); --line:rgba(28,15,6,0.12); --accent:#C4521E;
+      --r:12px; --gap:12px; --sec:32px; --pad:32px;
     }
     *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
     html{background:var(--cream)!important;scroll-behavior:smooth;}
-    body{background:var(--cream)!important;color:var(--ink)!important;font-family:"DM Sans",sans-serif;font-weight:400;line-height:1.55;overflow-x:hidden;padding-bottom:0;}
+    body{background:var(--cream)!important;color:var(--ink)!important;font-family:"DM Sans",sans-serif;font-size:15px;font-weight:400;line-height:1.5;overflow-x:hidden;}
     img{display:block;max-width:100%;}
-    button{font:inherit;color:inherit;}
-    :focus-visible{outline:2px solid var(--accent);outline-offset:3px;}
+    button,select{font:inherit;color:inherit;}
+    :focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
     .topbar{position:fixed;top:0;left:0;right:0;z-index:101;height:32px;background:#C4521E!important;display:flex;align-items:center;justify-content:center;}
     .topbar span{font-family:"DM Sans",sans-serif!important;font-size:11px;letter-spacing:0.22em;text-transform:uppercase;color:#F3EBE1;font-weight:400;}
+    .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;}
 
-    /* Type */
-    .kicker{font-family:"Courier Prime",monospace;font-weight:700;font-size:12px;letter-spacing:0.18em;text-transform:uppercase;color:var(--accent);}
-    .h-step{margin-top:8px;font-family:"Courier Prime",monospace;font-weight:700;font-size:32px;line-height:1.15;color:var(--ink);}
-    .lede{margin-top:6px;font-size:16px;line-height:1.5;color:var(--muted);}
-    .sub-label{margin:28px 0 12px;}
-    .money{font-family:"Courier Prime",monospace;white-space:nowrap;}
+    /* Intro */
+    .intro{max-width:1200px;margin:0 auto;padding:136px 40px 32px;text-align:center;}
+    .intro h1{font-family:"Courier Prime",monospace;font-weight:700;font-size:44px;line-height:1.1;}
+    .intro p{margin-top:8px;font-size:16px;color:var(--muted);}
 
-    /* Layout */
-    .page{max-width:1240px;margin:0 auto;padding:144px 40px 0;}
-    .page-head h1{font-family:"Courier Prime",monospace;font-weight:700;font-size:clamp(38px,4.5vw,56px);line-height:1.05;}
-    .builder{display:grid;grid-template-columns:minmax(0,65fr) minmax(0,35fr);column-gap:56px;align-items:start;margin-top:8px;}
-    .block{padding:var(--step) 0;border-top:1px solid var(--line);}
-    .builder .block:first-child{border-top:0;padding-top:32px;}
-    .block-head{margin-bottom:24px;}
+    /* Layout: options panel (65) + sticky summary (35) */
+    .cfg{display:grid;grid-template-columns:minmax(0,65fr) minmax(0,35fr);gap:32px;align-items:start;max-width:1200px;margin:0 auto;padding:0 40px 48px;}
+    .panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:var(--pad);}
+    .sec + .sec{margin-top:var(--sec);padding-top:var(--sec);border-top:1px solid var(--line);}
+    .eyebrow{font-size:11px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--accent);}
+    .h2{margin-top:6px;font-family:"Courier Prime",monospace;font-weight:700;font-size:32px;line-height:1.15;}
+    .lede{margin-top:4px;font-size:14px;color:var(--muted);}
+    .sec-body{margin-top:20px;}
+    .group{margin:24px 0 10px;font-size:11px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--muted);}
+    .group:first-child{margin-top:0;}
 
-    /* Pills */
-    .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 28px;border-radius:100px;border:1.5px solid transparent;font-family:"DM Sans",sans-serif;font-size:14px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;text-decoration:none;cursor:pointer;transition:opacity 0.2s,background-color 0.2s,color 0.2s;}
-    .btn--fill{background:var(--accent);color:#F3EBE1;}
-    .btn--line{background:transparent;color:var(--ink);border-color:var(--ink);}
-    @media(hover:hover){.btn--fill:hover{opacity:0.88;}.btn--line:hover{background:var(--ink);color:#F3EBE1;}}
+    /* Selection card: one component everywhere */
+    .opt{position:relative;display:flex;align-items:center;gap:16px;min-height:44px;padding:14px 16px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);cursor:pointer;transition:background-color 0.15s,border-color 0.15s;}
+    .opt.is-on{background:var(--sel);border-color:rgba(28,15,6,0.2);}
+    @media(hover:hover){.opt:not(.is-off):hover{border-color:rgba(28,15,6,0.3);}}
+    .opt input{position:absolute;opacity:0;width:1px;height:1px;}
+    .opt:has(input:focus-visible){outline:2px solid var(--accent);outline-offset:2px;}
+    .ind{flex:none;width:20px;height:20px;border:1.5px solid rgba(28,15,6,0.35);background:#fff;}
+    .ind--radio{border-radius:50%;}
+    .ind--check{border-radius:5px;}
+    .is-on .ind--radio{border-color:var(--accent);box-shadow:inset 0 0 0 4px #fff;background:var(--accent);}
+    .is-on .ind--check{border-color:var(--accent);background:var(--accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center/13px no-repeat;}
+    .t-name{display:block;font-size:16px;font-weight:600;line-height:1.3;}
+    .t-desc{display:block;font-size:14px;line-height:1.4;color:var(--muted);}
+    .t-price{font-size:15px;font-weight:500;white-space:nowrap;}
+    .grow{flex:1;min-width:0;}
+    .stack{display:flex;flex-direction:column;gap:var(--gap);}
+    .why{display:block;margin-top:4px;font-size:13px;line-height:1.4;color:var(--accent);}
+    .why:empty{display:none;}
+    .opt.is-off{cursor:not-allowed;}
+    .opt.is-off .t-name,.opt.is-off .t-desc,.opt.is-off .t-price,.opt.is-off .ind{opacity:0.45;}
 
-    /* ===== Card system: every selectable item ===== */
-    .card{position:relative;display:block;width:100%;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);text-align:left;}
-    .pick{cursor:pointer;padding:var(--pad);transition:border-color 0.15s,background-color 0.15s;}
-    button.card{display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch;}   /* buttons centre content by default; cards are top-aligned */
-    .pick[aria-checked="true"],.pick[aria-pressed="true"]{background:var(--card-sel);border-color:var(--accent);}
-    @media(hover:hover){.pick:hover{border-color:rgba(196,82,30,0.55);}}
-    .tick{position:absolute;top:12px;right:12px;width:20px;height:20px;border-radius:50%;border:1.5px solid rgba(28,15,6,0.3);background:var(--card);}
-    [aria-checked="true"] > .tick,[aria-pressed="true"] > .tick,.row.is-on .tick{border-color:var(--accent);background:var(--accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23FFFDFA' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center/12px no-repeat;}
-    .c-name{font-family:"Courier Prime",monospace;font-weight:700;font-size:19px;line-height:1.2;}
-    .c-meta{display:block;margin-top:2px;font-size:14px;color:var(--muted);}
-    .c-price{display:block;margin-top:6px;font-family:"Courier Prime",monospace;font-size:16px;color:var(--ink);}
-    .grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap);}
-    .grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gap);}
-
-    /* Step 01: floor plans at true relative scale (same px per foot) */
-    .plan{display:flex;align-items:flex-end;justify-content:center;height:140px;margin:4px 0 14px;}
+    /* Step 01: pool cards with floor plans at one scale (2.8px per foot) */
+    .plan{flex:none;display:flex;align-items:center;justify-content:center;width:56px;height:80px;}
     .plan img{width:auto;}
+    .row1{display:flex;align-items:baseline;justify-content:space-between;gap:12px;}
+    .pool .t-desc{margin-top:2px;}
 
-    /* Step 02: compact material cards */
-    button.mat{display:grid;grid-template-columns:56px minmax(0,1fr);gap:12px;align-items:center;align-content:center;padding-right:36px;}
-    .mat img{width:56px;height:56px;border-radius:4px;object-fit:cover;background:#fff;}
-    .mat .c-name{font-size:17px;}
+    /* Step 02: colorways */
+    .colors{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap);}
+    .cw{position:relative;}
+    .cw .opt{flex-direction:column;align-items:stretch;gap:12px;padding:12px;}
+    .cw .swatch{aspect-ratio:4/3;border-radius:8px;overflow:hidden;background:#fff;}
+    .cw .swatch img{width:100%;height:100%;object-fit:cover;}
+    .cw .meta{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 4px 2px;}
+    .cw .t-desc{margin-top:1px;}
+    .zoom-btn{position:absolute;top:20px;left:20px;display:flex;align-items:center;justify-content:center;width:36px;height:36px;border:0;border-radius:50%;background:rgba(255,255,255,0.92);cursor:pointer;}
+    .zoom-btn::after{content:"";position:absolute;inset:-4px;}   /* 44px tap area */
+    .zoom-btn svg{width:18px;height:18px;fill:none;stroke:var(--ink);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
 
-    /* Step 03: photo cards, one crop for all */
-    .photo{padding:0;overflow:hidden;}
-    .photo .ph{position:relative;display:block;aspect-ratio:3/2;background:#fff;border-bottom:1px solid var(--line);}
-    .photo .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;}
-    .photo .c-name,.mat .c-name,.fit .c-name{display:block;}
-    .photo .body{display:block;padding:14px var(--pad) var(--pad);}
-    .photo .tick{top:10px;right:10px;}
-    .note{display:block;margin-top:8px;font-size:13px;line-height:1.45;color:var(--ink);}
-    .subchoice{margin-top:var(--gap);padding:var(--pad);}
-    .subchoice[hidden]{display:none;}
-    .subchoice > p{font-size:15px;font-weight:700;margin-bottom:12px;}
-    .subchoice > p span{font-weight:400;color:var(--muted);}
+    /* Step 03: visual cards */
+    .visuals{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gap);}
+    .vis{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;transition:background-color 0.15s,border-color 0.15s;}
+    .vis.is-on{background:var(--sel);border-color:rgba(28,15,6,0.2);}
+    .vis .opt{flex-direction:column;align-items:stretch;gap:0;padding:0;border:0;border-radius:0;background:transparent;}
+    .vis .opt.is-on{background:transparent;}
+    .vis .img{aspect-ratio:16/9;background:#fff;border-bottom:1px solid var(--line);}
+    .vis .img img{width:100%;height:100%;object-fit:cover;}
+    .vis .body{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;}
+    .vis details{margin:-8px 16px 12px 48px;font-size:13px;color:var(--muted);}
+    .vis summary{display:inline-flex;align-items:center;min-height:44px;margin:-6px 0;cursor:pointer;color:var(--ink);font-weight:500;text-decoration:underline;text-underline-offset:3px;}
+    .vis details p{margin-top:2px;line-height:1.45;}
+    .wf-pick{margin-top:var(--gap);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gap);}
+    .wf-pick[hidden]{display:none;}
+    .wf-pick .opt{gap:12px;padding:10px 14px 10px 10px;}
+    .wf-pick img{flex:none;width:72px;height:48px;border-radius:6px;object-fit:cover;}
 
-    /* Rows inside one card (equipment & comfort, FAQ) */
-    .rows{padding:0;overflow:hidden;}
-    .row{position:relative;display:grid;grid-template-columns:20px minmax(0,1fr) auto;column-gap:14px;align-items:start;min-height:44px;padding:14px var(--pad);cursor:pointer;transition:background-color 0.15s;}
-    .row + .row{border-top:1px solid var(--line);}
-    .row.is-on{background:var(--card-sel);}
-    .row input{position:absolute;opacity:0;width:1px;height:1px;}
-    .row .tick{position:static;margin-top:1px;border-radius:4px;}
-    .row input:focus-visible ~ .tick{outline:2px solid var(--accent);outline-offset:2px;}
-    .row .c-name{font-size:17px;}
-    .row .c-meta{margin-top:0;}
-    .row .why{display:block;margin-top:4px;font-size:13px;color:var(--accent);}
-    .row .why:empty{display:none;}
-    .row .money{font-size:16px;}
-    .row.is-off{cursor:not-allowed;}
-    .row.is-off .c-name,.row.is-off .c-meta,.row.is-off .money,.row.is-off .tick{opacity:0.45;}
-
-    /* Sticky summary (right) */
-    .side{position:sticky;top:120px;margin-top:32px;padding:20px;}
-    .side-visual{display:flex;align-items:center;justify-content:center;height:220px;background:#fff;border:1px solid var(--line);border-radius:4px;}
-    .side-visual img{max-height:188px;width:auto;}
-    .side-name{margin-top:18px;font-family:"Courier Prime",monospace;font-weight:700;font-size:28px;line-height:1.1;}
-    .side-line{margin-top:4px;font-size:15px;color:var(--muted);}
-    .side-price{margin-top:18px;padding-top:18px;border-top:1px solid var(--line);}
-    .total{margin-top:4px;font-family:"Courier Prime",monospace;font-weight:700;font-size:40px;line-height:1.1;}
-    .mo{margin-top:2px;font-size:13px;color:var(--muted);}
-    .mo a{color:inherit;}
-    .side .btn{width:100%;margin-top:18px;}
+    /* What's included */
+    .inc{background:var(--card);border:1px solid var(--line);border-radius:var(--r);}
+    .inc summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:52px;padding:14px 16px;cursor:pointer;}
+    .inc summary::-webkit-details-marker{display:none;}
+    .inc summary .t-name{font-size:16px;}
+    .chev{flex:none;width:9px;height:9px;margin-top:-4px;border-right:1.5px solid var(--ink);border-bottom:1.5px solid var(--ink);transform:rotate(45deg);transition:transform 0.2s;}
+    details[open] > summary .chev{transform:rotate(-135deg);margin-top:4px;}
+    .checks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 24px;padding:4px 16px 18px;list-style:none;font-size:14px;}
+    .checks li{position:relative;padding-left:24px;line-height:1.45;}
+    .checks li::before{content:"";position:absolute;left:0;top:2px;width:16px;height:16px;border-radius:50%;background:var(--sel) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23C4521E' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center/10px no-repeat;}
+    .inc-note{padding:0 16px 16px;font-size:13px;color:var(--muted);}
 
     /* Final summary */
-    .sum{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);padding:0;}
-    .sum-lines{padding:24px 28px;}
-    .line{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:12px 0;border-top:1px solid var(--line);}
-    .line:first-of-type{border-top:0;}
-    .line .money{font-size:16px;}
-    .sum-side{padding:24px 28px;border-left:1px solid var(--line);}
-    .inc{margin-top:8px;font-size:14px;}
-    .fine{margin-top:8px;font-size:13px;line-height:1.5;color:var(--muted);}
-    .actions{display:flex;flex-direction:column;gap:10px;margin-top:20px;}
-    .actions .btn{width:100%;}
-    .link{display:inline-flex;align-items:center;justify-content:center;min-height:44px;color:var(--accent);font-size:14px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;text-underline-offset:4px;}
-    .save-status{font-size:13px;line-height:1.5;}
+    .lines{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:4px 16px;}
+    .line{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:12px 0;}
+    .line + .line{border-top:1px solid var(--line);}
+    .line .t-name{font-size:15px;}
+    .edit{display:inline-flex;align-items:center;min-height:44px;margin:-14px -4px -14px 4px;padding:0 4px;font-size:13px;color:var(--accent);text-decoration:underline;text-underline-offset:3px;vertical-align:middle;}   /* 44px hit area, row height unchanged */
+    .city{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:var(--gap);padding:10px 16px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);}
+    .city label{font-size:15px;font-weight:600;}
+    .city select{min-height:44px;max-width:60%;padding:0 36px 0 12px;border:1px solid var(--line);border-radius:8px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231C0F06' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") right 10px center/16px no-repeat;appearance:none;font-size:15px;cursor:pointer;}
+    .total-row{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-top:20px;}
+    .total-label{font-size:11px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--muted);}
+    .total{font-size:36px;font-weight:600;line-height:1.1;letter-spacing:-0.01em;}
+    .mo{margin-top:2px;font-size:13px;color:var(--muted);}
+    .mo a,.fine a{color:inherit;text-decoration:underline;text-underline-offset:2px;}
+    .fine{margin-top:6px;font-size:13px;line-height:1.45;color:var(--muted);}
+    .included-line{margin-top:10px;font-size:14px;font-weight:500;}
+    .ctas{display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px;margin-top:20px;}
+    .btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 26px;border-radius:100px;border:1.5px solid transparent;font-family:"DM Sans",sans-serif;font-size:13px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;text-decoration:none;cursor:pointer;transition:opacity 0.2s,background-color 0.2s,color 0.2s;}
+    .btn--fill{background:var(--accent);color:#F3EBE1;}
+    .btn--line{background:transparent;color:var(--ink);border-color:rgba(28,15,6,0.5);}
+    @media(hover:hover){.btn--fill:hover{opacity:0.88;}.btn--line:hover{border-color:var(--ink);}}
+    .text-link{display:inline-flex;align-items:center;min-height:44px;padding:0 4px;font-size:14px;font-weight:500;color:var(--ink);text-decoration:underline;text-underline-offset:3px;}
+    .save-status{flex-basis:100%;font-size:13px;line-height:1.45;}
     .save-status:empty{display:none;}
-    .save-status input{width:100%;margin-top:6px;padding:8px 10px;font:inherit;font-size:13px;border:1px solid var(--line);border-radius:4px;background:#fff;}
+    .save-status input{width:100%;margin-top:6px;padding:8px 10px;font:inherit;font-size:13px;border:1px solid var(--line);border-radius:8px;background:#fff;}
 
-    /* Premium comes standard */
-    .std{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:0;}
-    .std > div{padding:20px var(--pad);}
-    .std > div + div{border-left:1px solid var(--line);}
-    .std h3{font-family:"Courier Prime",monospace;font-weight:700;font-size:15px;letter-spacing:0.04em;text-transform:uppercase;}
-    .std ul{margin-top:8px;list-style:none;font-size:14px;line-height:1.75;color:var(--muted);}
+    /* Sticky summary (desktop) */
+    .side{position:sticky;top:116px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;}
+    .media{position:relative;aspect-ratio:4/3;border-radius:10px;overflow:hidden;background:var(--panel);}
+    .media img{width:100%;height:100%;object-fit:cover;}
+    .media img.is-plan{object-fit:contain;padding:14px;background:#fff;}
+    .media-tag{position:absolute;left:10px;bottom:10px;padding:3px 8px;border-radius:100px;background:rgba(28,15,6,0.7);color:#fff;font-size:11px;font-weight:500;}
+    .media-tag:empty{display:none;}
+    .view{display:flex;gap:4px;margin-top:10px;padding:3px;border-radius:100px;background:var(--panel);}
+    .view button{flex:1;min-height:32px;border:0;border-radius:100px;background:none;font-size:13px;font-weight:500;color:var(--muted);cursor:pointer;}
+    .view button[aria-pressed="true"]{background:#fff;color:var(--ink);box-shadow:0 0 0 1px var(--line);}
+    .view button:disabled{opacity:0.45;cursor:default;}
+    .side-name{margin-top:14px;font-size:20px;font-weight:600;line-height:1.2;}
+    .side-line{margin-top:2px;font-size:14px;color:var(--muted);}
+    .side-price{margin-top:14px;padding-top:14px;border-top:1px solid var(--line);}
+    .side .total{font-size:32px;margin-top:2px;}
+    .side .btn{width:100%;margin-top:14px;}
 
-    /* Real life */
-    .real{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--gap);}
-    .real img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:var(--radius);}
-    .real figcaption{margin-top:8px;font-family:"Courier Prime",monospace;font-size:12px;letter-spacing:0.14em;text-transform:uppercase;color:var(--muted);}
-    .more{margin-top:24px;}
+    /* Disclosures */
+    .disc{max-width:1200px;margin:0 auto;padding:0 40px 56px;}
+    .disc details{border-top:1px solid var(--line);border-bottom:1px solid var(--line);}
+    .disc summary{list-style:none;display:flex;align-items:center;justify-content:space-between;min-height:52px;cursor:pointer;font-size:15px;font-weight:600;}
+    .disc summary::-webkit-details-marker{display:none;}
+    .disc .d-body{padding:0 0 18px;font-size:13px;line-height:1.6;color:var(--muted);}
+    .disc .d-body p + p{margin-top:8px;}
 
-    /* FAQ: rows in one card */
-    .faq details + details{border-top:1px solid var(--line);}
-    .faq summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:44px;padding:16px var(--pad);cursor:pointer;}
-    .faq summary::-webkit-details-marker{display:none;}
-    .faq h3{font-family:"Courier Prime",monospace;font-weight:700;font-size:17px;line-height:1.35;}
-    .chev{flex-shrink:0;width:9px;height:9px;margin-top:-4px;border-right:2px solid var(--accent);border-bottom:2px solid var(--accent);transform:rotate(45deg);transition:transform 0.2s;}
-    .faq details[open] .chev{transform:rotate(-135deg);margin-top:4px;}
-    .faq details p{padding:0 var(--pad) 18px;font-size:15px;line-height:1.65;}
-    .faq details a{color:var(--accent);}
-    .disclaimer{font-size:12px;line-height:1.6;color:var(--muted);padding:0 0 var(--step);}
+    /* Mobile price bar */
+    .pbar{display:none;}
 
-    /* Slim price bar */
-    .pbar{position:fixed;left:0;right:0;bottom:0;z-index:90;padding:10px 20px calc(10px + env(safe-area-inset-bottom));background:var(--ink);color:#F3EBE1;transform:translateY(110%);transition:transform 0.25s ease;}
-    .pbar.is-on{transform:none;}
-    .pbar-in{display:flex;align-items:center;justify-content:space-between;gap:12px;max-width:1240px;margin:0 auto;}
-    .pbar-total{font-family:"Courier Prime",monospace;font-weight:700;font-size:21px;line-height:1.1;}
-    .pbar-total small{margin-left:8px;font-family:"DM Sans",sans-serif;font-weight:400;font-size:13px;opacity:0.8;}
-    .pbar .btn{min-height:44px;padding:0 20px;font-size:13px;}
-
-    /* Consultation pop-up */
-    .bd{width:min(720px,100%);max-width:100%;max-height:100dvh;margin:auto;padding:0;border:0;border-radius:var(--radius);background:var(--cream);color:var(--ink);}
-    .bd::backdrop{background:rgba(28,15,6,0.6);}
-    .bd-close{position:absolute;top:8px;right:8px;width:44px;height:44px;border:0;background:none;font-size:28px;line-height:1;cursor:pointer;}
-    .bd-sum{padding:36px 36px 20px;}
-    .bd-sum h2{margin-top:6px;font-family:"Courier Prime",monospace;font-weight:700;font-size:28px;line-height:1.15;}
-    .bd-rows{margin-top:14px;font-size:15px;}
-    .bd-rows div{display:flex;gap:8px;padding:8px 0;border-top:1px solid var(--line);}
-    .bd-rows dt{min-width:92px;font-weight:700;}
+    /* Lightbox + consultation dialogs */
+    dialog{border:0;padding:0;color:var(--ink);}
+    dialog::backdrop{background:rgba(28,15,6,0.6);}
+    .x{position:absolute;top:6px;right:6px;width:44px;height:44px;border:0;background:none;font-size:28px;line-height:1;cursor:pointer;}
+    .lb{width:min(640px,calc(100% - 32px));margin:auto;border-radius:16px;background:var(--card);padding:20px 20px 16px;}
+    .lb img{width:100%;height:auto;aspect-ratio:1;object-fit:contain;border-radius:8px;}
+    .lb p{margin-top:10px;font-size:15px;font-weight:600;}
+    .lb p span{display:block;font-size:13px;font-weight:400;color:var(--muted);}
+    .bd{width:min(720px,100%);max-width:100%;max-height:100dvh;margin:auto;border-radius:16px;background:var(--cream);}
+    .bd-sum{padding:32px 32px 16px;}
+    .bd-sum h2{margin-top:4px;font-family:"Courier Prime",monospace;font-weight:700;font-size:28px;line-height:1.15;}
+    .bd-rows{margin-top:12px;font-size:14px;}
+    .bd-rows div{display:flex;gap:8px;padding:7px 0;border-top:1px solid var(--line);}
+    .bd-rows dt{min-width:84px;font-weight:600;}
     .bd-rows dd{margin:0;}
     .bd-form{padding:0 20px 20px;}
-    .bd-form iframe{display:block;width:100%;height:760px;border:0;border-radius:4px;background:#fff;}
-    html.bd-lock{overflow:hidden;}
+    .bd-form iframe{display:block;width:100%;height:760px;border:0;border-radius:8px;background:#fff;}
+    html.lock{overflow:hidden;}
 
-    @media(max-height:700px) and (min-width:1025px){.side{position:static;}}
+    @media(max-height:720px) and (min-width:1025px){.side{position:static;}}
     @media(max-width:1024px){
-      .builder{grid-template-columns:minmax(0,1fr);}
-      .builder > aside{display:none;}            /* phones/tablets: the slim bar carries the price */
-      body{padding-bottom:72px;}
-      .std{grid-template-columns:repeat(2,minmax(0,1fr));}
-      .std > div:nth-child(3){border-left:0;}
-      .std > div:nth-child(n+3){border-top:1px solid var(--line);}
-      .real{grid-template-columns:repeat(2,minmax(0,1fr));}
+      .cfg{grid-template-columns:minmax(0,1fr);padding-bottom:32px;}
+      .cfg > aside{display:none;}               /* phones and tablets: the bottom bar carries the price */
+      .pbar{position:fixed;left:0;right:0;bottom:0;z-index:90;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:var(--ink);color:#F3EBE1;transform:translateY(110%);transition:transform 0.25s ease;}
+      .pbar.is-on{transform:none;}
+      .pbar-total{font-size:20px;font-weight:600;line-height:1.1;}
+      .pbar-total small{display:block;font-size:12px;font-weight:400;opacity:0.8;}
+      .pbar .btn{min-height:44px;padding:0 18px;font-size:12px;}
+      body{padding-bottom:72px;}                /* the bar never covers the end of the page */
     }
     @media(max-width:700px){
-      :root{--step:44px;--gap:12px;}
-      .page{padding:124px 20px 0;}
-      .h-step{font-size:27px;}
-      .grid3,.grid2{grid-template-columns:minmax(0,1fr);}
-      .fit button.pick{display:grid;grid-template-columns:72px minmax(0,1fr);column-gap:16px;align-items:center;}
-      .fit .plan{height:auto;min-height:96px;margin:0;}
-      .mats{grid-template-columns:repeat(2,minmax(0,1fr));}
-      button.mat{grid-template-columns:minmax(0,1fr);gap:8px;padding:12px;}
-      .mat img{width:100%;height:auto;aspect-ratio:2/1;}
-      .mat .tick{top:16px;right:16px;}
-      button.photo{display:grid;grid-template-columns:120px minmax(0,1fr);}
-      .photo .ph{aspect-ratio:auto;height:100%;min-height:120px;border-bottom:0;border-right:1px solid var(--line);}
-      .photo .body{padding-right:44px;}
-      .wf .photo .ph{min-height:88px;}
-      .wf .photo .body{align-self:center;}
-      .sum{grid-template-columns:minmax(0,1fr);}
-      .sum-lines,.sum-side{padding:20px var(--pad);}
-      .sum-side{border-left:0;border-top:1px solid var(--line);}
-      .std{grid-template-columns:minmax(0,1fr);}
-      .std > div + div{border-left:0;border-top:1px solid var(--line);}
-      .real{grid-template-columns:minmax(0,1fr);}
-      .pbar{padding:10px 16px calc(10px + env(safe-area-inset-bottom));}
-      .pbar-total{font-size:19px;}
-      .bd-sum{padding:48px 20px 16px;}
-      .bd-form{padding:0 12px 16px;}
+      :root{--pad:20px;--sec:28px;}
+      .intro{padding:120px 20px 24px;}
+      .intro h1{font-size:34px;}
+      .intro p{font-size:15px;}
+      .cfg{padding:0 12px 28px;}
+      .panel{border-radius:14px;}
+      .h2{font-size:26px;}
+      .colors{grid-template-columns:repeat(2,minmax(0,1fr));}
+      .visuals,.wf-pick{grid-template-columns:minmax(0,1fr);}
+      .vis .opt{flex-direction:row;align-items:stretch;}
+      .vis .img{flex:none;width:96px;aspect-ratio:auto;border-bottom:0;border-right:1px solid var(--line);}
+      .vis .body{flex:1;display:grid;grid-template-columns:20px minmax(0,1fr);gap:0 10px;align-content:start;padding:12px 14px;}
+      .vis .body .t-price{grid-column:2;margin-top:4px;}
+      .vis details{margin:-8px 14px 10px 140px;}
+      .pool{padding:12px 14px;gap:12px;}
+      .pool .t-desc{font-size:13px;}
+      .plan{width:44px;}
+      .checks{grid-template-columns:minmax(0,1fr);}
+      .city{flex-direction:column;align-items:stretch;gap:8px;}
+      .city select{max-width:none;}
+      .total{font-size:32px;}
+      .ctas .btn{flex:1 1 100%;}
+      .disc{padding:0 20px 40px;}
+      .bd-sum{padding:44px 20px 12px;}
+      .bd-form{padding:0 10px 14px;}
     }
   </style>
   <script type="application/ld+json">
@@ -1406,194 +1415,172 @@ src="https://www.facebook.com/tr?id=1472955013947840&ev=PageView&noscript=1"
 })();
 </script>
 
-<main class="page">
-  <header class="page-head">
-    <h1>Build &amp; Price Your Pool</h1>
+<main>
+  <header class="intro">
+    <h1>Build &amp; Price Your Pool.</h1>
+    <p>Choose your size, find your style and see your price.</p>
   </header>
 
-  <div class="builder">
-    <!-- LEFT: configuration -->
-    <div class="steps">
+  <div class="cfg" id="build">
+    <!-- Configuration -->
+    <div class="panel">
 
-      <section class="block" id="step-1" aria-labelledby="h-step-1">
-        <div class="block-head">
-          <p class="kicker">Step 01</p>
-          <h2 class="h-step" id="h-step-1">Find Your Fit.</h2>
-          <p class="lede">Three thoughtfully designed pools. Choose the one that fits your life.</p>
-        </div>
-        <div class="grid3 fit" role="radiogroup" aria-labelledby="h-step-1">
-          <button type="button" class="card pick" role="radio" aria-checked="true" data-tier="private">
-            <span class="tick" aria-hidden="true"></span>
-            <span class="plan"><img src="https://res.cloudinary.com/dueqxh9bo/image/upload/e_trim/f_auto,q_auto,h_280/v1781287641/Private_Standard_actbd6.png" alt="" style="height:83px" height="83" width="50"></span>
-            <span class="c-text"><span class="c-name">Private</span><span class="c-meta">10' &times; 18' &middot; 5' depth</span><span class="c-price">$45,000</span></span>
-          </button>
-          <button type="button" class="card pick" role="radio" aria-checked="false" data-tier="social">
-            <span class="tick" aria-hidden="true"></span>
-            <span class="plan"><img src="https://res.cloudinary.com/dueqxh9bo/image/upload/e_trim/f_auto,q_auto,h_280/v1781287626/Social_Standard_mfdcwp.png" alt="" style="height:110px" height="110" width="59"></span>
-            <span class="c-text"><span class="c-name">Social</span><span class="c-meta">12' &times; 24' &middot; 5'6" depth</span><span class="c-price">$52,500</span></span>
-          </button>
-          <button type="button" class="card pick" role="radio" aria-checked="false" data-tier="gathering">
-            <span class="tick" aria-hidden="true"></span>
-            <span class="plan"><img src="https://res.cloudinary.com/dueqxh9bo/image/upload/e_trim/f_auto,q_auto,h_280/v1781287617/Gathering_Standard_br7wr2.png" alt="" style="height:129px" height="129" width="69"></span>
-            <span class="c-text"><span class="c-name">Gathering</span><span class="c-meta">14' &times; 28' &middot; 6' depth</span><span class="c-price">$60,000</span></span>
-          </button>
-        </div>
+      <section class="sec" id="step-1" aria-labelledby="h1s">
+        <p class="eyebrow">Step 01</p>
+        <h2 class="h2" id="h1s">Choose Your Pool.</h2>
+        <p class="lede">Find the footprint that fits your backyard and lifestyle.</p>
+        <fieldset class="sec-body stack" style="border:0">
+          <legend class="sr">Pool size</legend>
+          <label class="opt pool"><input type="radio" name="size" value="private">
+            <span class="plan"><img src="https://res.cloudinary.com/dueqxh9bo/image/upload/e_trim/f_auto,q_auto,h_200/v1781287641/Private_Standard_actbd6.png" alt="" style="height:50px" width="30" height="50"></span>
+            <span class="grow"><span class="row1"><span class="t-name">Private</span><span class="t-price">$45,000</span></span><span class="t-desc">10' &times; 18' &middot; 5' depth &middot; 4' Baja shelf</span></span>
+            <span class="ind ind--radio" aria-hidden="true"></span>
+          </label>
+          <label class="opt pool"><input type="radio" name="size" value="social">
+            <span class="plan"><img src="https://res.cloudinary.com/dueqxh9bo/image/upload/e_trim/f_auto,q_auto,h_200/v1781287626/Social_Standard_mfdcwp.png" alt="" style="height:67px" width="36" height="67"></span>
+            <span class="grow"><span class="row1"><span class="t-name">Social</span><span class="t-price">$52,500</span></span><span class="t-desc">12' &times; 24' &middot; 5'6" depth &middot; 5' Baja shelf</span></span>
+            <span class="ind ind--radio" aria-hidden="true"></span>
+          </label>
+          <label class="opt pool"><input type="radio" name="size" value="gathering">
+            <span class="plan"><img src="https://res.cloudinary.com/dueqxh9bo/image/upload/e_trim/f_auto,q_auto,h_200/v1781287617/Gathering_Standard_br7wr2.png" alt="" style="height:78px" width="42" height="78"></span>
+            <span class="grow"><span class="row1"><span class="t-name">Gathering</span><span class="t-price">$60,000</span></span><span class="t-desc">14' &times; 28' &middot; 6' depth &middot; 6' Baja shelf</span></span>
+            <span class="ind ind--radio" aria-hidden="true"></span>
+          </label>
+        </fieldset>
       </section>
 
-      <section class="block" id="step-2" aria-labelledby="h-step-2">
-        <div class="block-head">
-          <p class="kicker">Step 02</p>
-          <h2 class="h-step" id="h-step-2">Find Your Palette.</h2>
-          <p class="lede">Curated combinations of coping, tile and interior finishes.</p>
-        </div>
-        <div class="grid3 mats" role="radiogroup" aria-labelledby="h-step-2" id="palChips"></div>
+      <section class="sec" id="step-2" aria-labelledby="h2s">
+        <p class="eyebrow">Step 02</p>
+        <h2 class="h2" id="h2s">Choose Your Colorway.</h2>
+        <p class="lede">Six curated combinations of coping, tile and interior finishes.</p>
+        <fieldset class="sec-body colors" id="colors" style="border:0"><legend class="sr">Colorway</legend></fieldset>
       </section>
 
-      <section class="block" id="step-3" aria-labelledby="h-step-3">
-        <div class="block-head">
-          <p class="kicker">Step 03</p>
-          <h2 class="h-step" id="h-step-3">Make It Yours.</h2>
-          <p class="lede">Optional enhancements for life after hours.</p>
-        </div>
+      <section class="sec" id="step-3" aria-labelledby="h3s">
+        <p class="eyebrow">Step 03</p>
+        <h2 class="h2" id="h3s">Add-Ons &amp; Upgrades.</h2>
+        <p class="lede">Optional enhancements for the way you want to enjoy your pool.</p>
+        <div class="sec-body">
+          <p class="group">Design &amp; Lifestyle</p>
+          <div class="stack">
+            <label class="opt"><input type="checkbox" data-add="baja">
+              <span class="ind ind--check" aria-hidden="true"></span>
+              <span class="grow"><span class="t-name">Baja Shelf</span><span class="t-desc" id="bajaDesc">A 4' shallow lounge ledge for chairs and sunning.</span></span>
+              <span class="t-price">Included</span>
+            </label>
+            <div class="visuals">
+              <div class="vis">
+                <label class="opt"><input type="checkbox" data-add="water-feature" aria-controls="wfPick">
+                  <span class="img"><img src="https://res.cloudinary.com/dueqxh9bo/image/upload/c_fill,ar_16:9,g_center,f_auto,q_auto,w_640/v1781305555/image0_9_bomf4r.png" alt="" width="640" height="360" loading="lazy"></span>
+                  <span class="body"><span class="ind ind--check" aria-hidden="true"></span><span class="grow"><span class="t-name">Water Feature</span><span class="t-desc">The sound of moving water, day and night.</span></span><span class="t-price">+$7,500</span></span>
+                </label>
+              </div>
+              <div class="vis">
+                <label class="opt"><input type="checkbox" data-add="spa">
+                  <span class="img"><img id="spaImg" src="https://res.cloudinary.com/dueqxh9bo/image/upload/e_trim/c_pad,ar_16:9,b_white,f_auto,q_auto,w_640/v1781287641/Private_Standard_Spa_sjivlj.png" alt="" width="640" height="360" loading="lazy"></span>
+                  <span class="body"><span class="ind ind--check" aria-hidden="true"></span><span class="grow"><span class="t-name">Spa</span><span class="t-desc">A heated spa built into your pool.</span></span><span class="t-price">+$25,000</span></span>
+                </label>
+                <details><summary>Details</summary><p>Spa builds upgrade to iAquaLink automation and the Jandy 2.7 VSPLUSHP pump.</p></details>
+              </div>
+            </div>
+            <fieldset class="wf-pick" id="wfPick" hidden style="border:0">
+              <legend class="sr">Water feature style (same price)</legend>
+              <label class="opt"><input type="radio" name="wf" value="water-feature"><img src="https://res.cloudinary.com/dueqxh9bo/image/upload/c_fill,ar_3:2,g_center,f_auto,q_auto,w_160/v1781305555/image0_9_bomf4r.png" alt="" width="72" height="48"><span class="grow"><span class="t-name">Water Feature</span><span class="t-desc">Sheer spillways</span></span><span class="ind ind--radio" aria-hidden="true"></span></label>
+              <label class="opt"><input type="radio" name="wf" value="rain-curtain"><img src="https://res.cloudinary.com/dueqxh9bo/image/upload/c_fill,ar_3:2,g_center,f_auto,q_auto,w_160/v1781305555/image1_5_gzxlwk.png" alt="" width="72" height="48"><span class="grow"><span class="t-name">Rain Curtain</span><span class="t-desc">Same price</span></span><span class="ind ind--radio" aria-hidden="true"></span></label>
+            </fieldset>
+          </div>
 
-        <p class="kicker sub-label">Design &amp; Lifestyle</p>
-        <div class="grid3">
-          <button type="button" class="card pick photo" aria-pressed="false" data-add="baja">
-            <span class="ph"><img src="https://res.cloudinary.com/dueqxh9bo/image/upload/c_fill,ar_3:2,g_auto,f_auto,q_auto,w_600/v1794599325/Private_Sand_Zoomed_Out_1_mxcsej.jpg" alt="" width="600" height="400" loading="lazy"></span>
-            <span class="body"><span class="c-name">Baja Shelf</span><span class="c-meta" id="bajaMeta">A 4' lounge ledge for chairs and sunning.</span><span class="c-price">Included</span></span>
-            <span class="tick" aria-hidden="true"></span>
-          </button>
-          <button type="button" class="card pick photo" aria-pressed="false" data-add="water-feature" aria-controls="wfChoose">
-            <span class="ph"><img src="https://res.cloudinary.com/dueqxh9bo/image/upload/c_fill,ar_3:2,g_center,f_auto,q_auto,w_600/v1781305555/image0_9_bomf4r.png" alt="" width="600" height="400" loading="lazy"></span>
-            <span class="body"><span class="c-name">Water Feature</span><span class="c-meta">The sound of moving water, day and night.</span><span class="c-price">+$7,500</span></span>
-            <span class="tick" aria-hidden="true"></span>
-          </button>
-          <button type="button" class="card pick photo" aria-pressed="false" data-add="spa">
-            <span class="ph"><img id="spaImg" src="https://res.cloudinary.com/dueqxh9bo/image/upload/e_trim/c_pad,ar_3:2,b_white,f_auto,q_auto,w_600/v1781287641/Private_Standard_Spa_sjivlj.png" alt="" width="600" height="400" loading="lazy"></span>
-            <span class="body"><span class="c-name">Spa</span><span class="c-meta">A heated spa built into your pool.</span><span class="c-price">+$25,000</span><span class="note">Spa builds upgrade to iAquaLink automation and the Jandy 2.7 VSPLUSHP pump.</span></span>
-            <span class="tick" aria-hidden="true"></span>
-          </button>
-        </div>
-        <div class="card subchoice" id="wfChoose" hidden>
-          <p>Choose your water feature <span>(same price)</span></p>
-          <div class="grid3 wf" role="radiogroup" aria-label="Water feature style">
-            <button type="button" class="card pick photo" role="radio" aria-checked="true" data-wf="water-feature">
-              <span class="ph"><img src="https://res.cloudinary.com/dueqxh9bo/image/upload/c_fill,ar_3:2,g_center,f_auto,q_auto,w_600/v1781305555/image0_9_bomf4r.png" alt="" width="600" height="400" loading="lazy"></span>
-              <span class="body"><span class="c-name">Water Feature</span></span>
-              <span class="tick" aria-hidden="true"></span>
-            </button>
-            <button type="button" class="card pick photo" role="radio" aria-checked="false" data-wf="rain-curtain">
-              <span class="ph"><img src="https://res.cloudinary.com/dueqxh9bo/image/upload/c_fill,ar_3:2,g_center,f_auto,q_auto,w_600/v1781305555/image1_5_gzxlwk.png" alt="" width="600" height="400" loading="lazy"></span>
-              <span class="body"><span class="c-name">Rain Curtain</span></span>
-              <span class="tick" aria-hidden="true"></span>
-            </button>
+          <p class="group" style="margin-top:28px">Equipment &amp; Comfort</p>
+          <div class="stack">
+            <label class="opt"><input type="checkbox" data-add="salt"><span class="ind ind--check" aria-hidden="true"></span><span class="grow"><span class="t-name">Salt System</span><span class="t-desc">Salt-based chlorine generation.</span><span class="why" aria-live="polite"></span></span><span class="t-price">+$4,000</span></label>
+            <label class="opt"><input type="checkbox" data-add="heater"><span class="ind ind--check" aria-hidden="true"></span><span class="grow"><span class="t-name">Heater</span><span class="t-desc">Enjoy your pool in cooler months.</span><span class="why" aria-live="polite"></span></span><span class="t-price">+$9,500</span></label>
+            <label class="opt"><input type="checkbox" data-add="heat-cool"><span class="ind ind--check" aria-hidden="true"></span><span class="grow"><span class="t-name">Heat &amp; Cool Pump</span><span class="t-desc">Comfort in every season.</span><span class="why" aria-live="polite"></span></span><span class="t-price">+$8,500</span></label>
+            <label class="opt"><input type="checkbox" data-add="chiller"><span class="ind ind--check" aria-hidden="true"></span><span class="grow"><span class="t-name">Chiller</span><span class="t-desc">Cooler water during Arizona summers.</span><span class="why" aria-live="polite"></span></span><span class="t-price">+$6,500</span></label>
+            <label class="opt"><input type="checkbox" data-add="in-floor"><span class="ind ind--check" aria-hidden="true"></span><span class="grow"><span class="t-name">In-Floor Cleaning</span><span class="t-desc">Integrated cleaning system.</span><span class="why"></span></span><span class="t-price">+$12,500</span></label>
           </div>
         </div>
+      </section>
 
-        <p class="kicker sub-label">Equipment &amp; Comfort</p>
-        <div class="card rows">
-          <label class="row"><input type="checkbox" data-add="salt"><span class="tick" aria-hidden="true"></span><span><span class="c-name">Salt System</span><span class="c-meta">Salt-based chlorine generation.</span><span class="why" aria-live="polite"></span></span><span class="money">+$4,000</span></label>
-          <label class="row"><input type="checkbox" data-add="heater"><span class="tick" aria-hidden="true"></span><span><span class="c-name">Heater</span><span class="c-meta">Enjoy your pool in cooler months.</span><span class="why" aria-live="polite"></span></span><span class="money">+$9,500</span></label>
-          <label class="row"><input type="checkbox" data-add="heat-cool"><span class="tick" aria-hidden="true"></span><span><span class="c-name">Heat &amp; Cool Pump</span><span class="c-meta">Comfort in every season.</span><span class="why" aria-live="polite"></span></span><span class="money">+$8,500</span></label>
-          <label class="row"><input type="checkbox" data-add="chiller"><span class="tick" aria-hidden="true"></span><span><span class="c-name">Chiller</span><span class="c-meta">Cooler water during Arizona summers.</span><span class="why" aria-live="polite"></span></span><span class="money">+$6,500</span></label>
-          <label class="row"><input type="checkbox" data-add="in-floor"><span class="tick" aria-hidden="true"></span><span><span class="c-name">In-Floor Cleaning</span><span class="c-meta">Integrated cleaning system.</span><span class="why"></span></span><span class="money">+$12,500</span></label>
+      <section class="sec" aria-label="What's included">
+        <details class="inc">
+          <summary><span class="t-name">What&rsquo;s Included in Every Pool</span><span class="chev" aria-hidden="true"></span></summary>
+          <ul class="checks">
+            <li>Engineered structural plans</li>
+            <li>City permit fees and all required inspections</li>
+            <li>Excavation, plumbing, rebar and electric</li>
+            <li>Shotcrete shell with 3 entry steps</li>
+            <li>Limestone, travertine or porcelain coping</li>
+            <li>Imported porcelain waterline tile</li>
+            <li>PebbleTec PebbleSheen interior finish</li>
+            <li>TCX automation</li>
+            <li>Jandy 1.85 VS pump</li>
+            <li>460 cartridge filter</li>
+            <li>Color-changing LED lights</li>
+            <li>Chemistry startup, owner walkthrough and pool orientation</li>
+          </ul>
+          <p class="inc-note">Scope is pool to coping. Spa builds upgrade to iAquaLink automation and the Jandy 2.7 VSPLUSHP pump.</p>
+        </details>
+      </section>
+
+      <section class="sec" id="summary" aria-labelledby="hsum">
+        <p class="eyebrow">Summary</p>
+        <h2 class="h2" id="hsum">Your Pool Summary.</h2>
+        <div class="sec-body">
+          <div class="lines" id="sumLines"></div>
+          <div class="city">
+            <label for="city">Build location</label>
+            <select id="city">
+              <option value="">Choose your city</option>
+            </select>
+          </div>
+          <div class="total-row">
+            <div>
+              <p class="total-label">Total</p>
+              <p class="total" id="sumTotal">$45,000</p>
+              <p class="mo">Est. <span id="sumMonthly">$299</span>/mo for <span class="termText">30 years at 6.99% APR</span>. <a href="#disclosures" data-open-disc>Financing details</a></p>
+            </div>
+          </div>
+          <p class="included-line">Plans, permits &amp; construction included.</p>
+          <p class="fine" id="cityNote">Some cities add required costs. Choose your city to include them.</p>
+          <div class="ctas">
+            <button type="button" class="btn btn--fill" id="openConsult">Schedule a Consultation</button>
+            <button type="button" class="btn btn--line" id="saveBuild">Save My Pool</button>
+            <a class="text-link" href="/financing">Explore Financing</a>
+            <p class="save-status" id="saveStatus" aria-live="polite"></p>
+          </div>
         </div>
       </section>
     </div>
 
-    <!-- RIGHT: sticky summary -->
-    <aside class="card side" aria-label="Your pool">
-      <div class="side-visual"><img id="vRender" src="https://res.cloudinary.com/dueqxh9bo/image/upload/e_trim/f_auto,q_auto,h_400/v1781287641/Private_Standard_actbd6.png" alt="Plan view of the Private pool, Standard layout" height="188" width="113"></div>
-      <p class="side-name" id="vName">The Private.</p>
-      <p class="side-line" id="vLine">10' &times; 18' / Ivory</p>
+    <!-- Sticky summary (desktop) -->
+    <aside class="side" aria-label="Your pool">
+      <div class="media"><img id="vImg" src="https://res.cloudinary.com/dueqxh9bo/image/upload/c_fill,ar_4:3,g_auto,f_auto,q_auto,w_700/v1794599327/Private_Sand_Drone_1_t5fmgs.jpg" alt="" width="700" height="525"><span class="media-tag" id="vTag">Representative photo</span></div>
+      <div class="view" role="group" aria-label="Image">
+        <button type="button" data-view="photo" aria-pressed="true">Photo</button>
+        <button type="button" data-view="plan" aria-pressed="false">Floor plan</button>
+      </div>
+      <p class="side-name" id="vName">The Private</p>
+      <p class="side-line" id="vLine">10' &times; 18' &middot; Ivory</p>
       <div class="side-price">
-        <p class="kicker">Your Pool Price</p>
+        <p class="total-label">Your Pool Price</p>
         <p class="total" id="vTotal" aria-live="polite">$45,000</p>
-        <p class="mo">Est. <span id="vMonthly">$299</span>/mo <a href="#finance-note">estimate*</a></p>
+        <p class="mo">Est. <span id="vMonthly">$299</span>/mo. <a href="#disclosures" data-open-disc>Estimate details</a></p>
       </div>
       <a class="btn btn--fill" href="#summary">Review My Pool</a>
     </aside>
   </div>
 
-  <!-- FINAL SUMMARY -->
-  <section class="block" id="summary" aria-labelledby="h-sum">
-    <div class="block-head">
-      <p class="kicker">Your Pool</p>
-      <h2 class="h-step" id="h-sum">Your Pool Summary.</h2>
-      <p class="lede">Everything you selected, priced line by line.</p>
-    </div>
-    <div class="card sum">
-      <div class="sum-lines" id="sumLines"></div>
-      <div class="sum-side">
-        <p class="kicker">Total</p>
-        <p class="total" id="sumTotal">$45,000</p>
-        <p class="mo">Est. <span id="sumMonthly">$299</span>/mo <a href="#finance-note">estimate*</a></p>
-        <p class="inc">Plans, permits &amp; construction included.</p>
-        <p class="fine">Phoenix and Chandler builds include a required $1,750 bonding grid per city code.</p>
-        <div class="actions">
-          <button type="button" class="btn btn--fill" id="openConsult">Schedule a Consultation</button>
-          <button type="button" class="btn btn--line" id="saveBuild">Save My Pool</button>
-          <p class="save-status" id="saveStatus" aria-live="polite"></p>
-          <a class="link" href="/financing">Explore Financing</a>
-        </div>
+  <!-- Disclosures -->
+  <section class="disc" aria-label="Pricing and financing disclosures">
+    <details id="disclosures">
+      <summary>Pricing &amp; Financing Details<span class="chev" aria-hidden="true"></span></summary>
+      <div class="d-body">
+        <p>Prices are for the pool as configured and include plans, permits and construction. Scope is pool to coping. Site conditions such as demolition, longer electrical runs, tight excavation access or specialty equipment are additional and are identified on the site visit, before you sign.</p>
+        <p>Phoenix and Chandler require a bonding grid by city code. It is added at $1,750 when you choose either city.</p>
+        <p>After Hours Pool Co. is not a lender. Estimated monthly payments are based on <span class="termText">30 years at 6.99% APR</span> and are for illustrative purposes only. Actual rates and terms are subject to credit approval through our lending partner.</p>
       </div>
-    </div>
+    </details>
   </section>
-
-  <!-- PREMIUM COMES STANDARD -->
-  <section class="block" id="standard" aria-labelledby="h-std">
-    <div class="block-head">
-      <p class="kicker">Included</p>
-      <h2 class="h-step" id="h-std">Premium Comes Standard.</h2>
-      <p class="lede">In every pool, at every size. Scope is pool to coping.</p>
-    </div>
-    <div class="card std">
-      <div><h3>Engineering &amp; Permits</h3><ul><li>Engineered structural plans</li><li>City permit fees</li><li>All required inspections</li></ul></div>
-      <div><h3>Construction</h3><ul><li>Excavation, plumbing, rebar, electric</li><li>Shotcrete shell, 3 entry steps</li><li>Limestone, travertine or porcelain coping</li><li>Imported porcelain waterline tile</li></ul></div>
-      <div><h3>Equipment</h3><ul><li>TCX automation</li><li>Jandy 1.85 VS pump</li><li>460 cartridge filter</li><li>Color-changing LED lights</li></ul></div>
-      <div><h3>Finish &amp; Startup</h3><ul><li>PebbleTec PebbleSheen interior</li><li>Chemistry startup</li><li>Owner walkthrough and orientation</li></ul></div>
-    </div>
-    <p class="fine">Spa builds upgrade to iAquaLink automation and the Jandy 2.7 VSPLUSHP pump.</p>
-  </section>
-
-  <!-- SEE IT IN REAL LIFE -->
-  <section class="block" id="real-life" aria-labelledby="h-real">
-    <div class="block-head">
-      <p class="kicker">Gallery</p>
-      <h2 class="h-step" id="h-real">See It in Real Life.</h2>
-      <p class="lede">Finished pools from across the Valley.</p>
-    </div>
-    <div class="real">
-      <figure><img src="https://res.cloudinary.com/dueqxh9bo/image/upload/f_auto,q_auto,w_640/v1794599331/Sky_Blue_Gathering_Drone_2_mc82gi.jpg" alt="Drone view of a Gathering pool in the Sky Blue palette, framed by pavers set in turf" width="640" height="426" loading="lazy"><figcaption>Gathering &middot; Sky Blue</figcaption></figure>
-      <figure><img src="https://res.cloudinary.com/dueqxh9bo/image/upload/f_auto,q_auto,w_640/v1794599325/Private_Sand_Zoomed_Out_2_zxe8st.jpg" alt="Private pool in the Sand palette at dusk with a lounger on the Baja shelf" width="640" height="427" loading="lazy"><figcaption>Private &middot; Sand</figcaption></figure>
-      <figure><img src="https://res.cloudinary.com/dueqxh9bo/image/upload/f_auto,q_auto,w_640/v1794599309/Agave_Gathering_Zoomed_Out_p2wefn.jpg" alt="Gathering pool in the Agave palette at sunset" width="640" height="427" loading="lazy"><figcaption>Gathering &middot; Agave</figcaption></figure>
-      <figure><img src="https://res.cloudinary.com/dueqxh9bo/image/upload/f_auto,q_auto,w_640/v1794599332/Sky_Blue_Closeup_Tile_ckizyw.jpg" alt="Close-up of Sky Blue waterline tile at golden hour" width="640" height="427" loading="lazy"><figcaption>Gathering &middot; Sky Blue</figcaption></figure>
-    </div>
-    <p class="more"><a class="btn btn--line" href="/gallery">View the Gallery</a></p>
-  </section>
-
-  <!-- FAQ -->
-  <section class="block" id="faq" aria-labelledby="h-faq">
-    <div class="block-head">
-      <p class="kicker">Questions</p>
-      <h2 class="h-step" id="h-faq">A Few Things Worth Knowing.</h2>
-      <p class="lede">Pricing, construction and configuration.</p>
-    </div>
-    <div class="card faq">
-      <details><summary><h3>Is the price fixed?</h3><span class="chev" aria-hidden="true"></span></summary><p>Yes, for the build itself. Your price covers the pool exactly as configured here, and every upgrade is priced up front. You see your total before we ever meet.</p></details>
-      <details><summary><h3>Can anything change my total?</h3><span class="chev" aria-hidden="true"></span></summary><p>Site conditions can. Demolition, longer electrical runs, tight excavation access, or specialty equipment to reach the build area are additional. We identify these on the qualifying call and the site visit, not after you sign. Phoenix and Chandler also require a $1,750 bonding grid per city code.</p></details>
-      <details><summary><h3>What does the price include?</h3><span class="chev" aria-hidden="true"></span></summary><p>Plans, permits, engineering, construction, equipment and finishes, from excavation through startup. Scope is pool to coping, so decking and landscaping are not included.</p></details>
-      <details><summary><h3>Can we change the pool size?</h3><span class="chev" aria-hidden="true"></span></summary><p>To a degree. If 10' &times; 18' won't fit your yard and you need something like 8' &times; 20', we can work within your footprint. We don't go beyond each model's square footage or build one-off shapes. Set designs are what let us hold our pricing and timeline.</p></details>
-      <details><summary><h3>What does my yard need?</h3><span class="chev" aria-hidden="true"></span></summary><p>A relatively flat yard with no demolition required. Grass or pavers need to be removed before we build, and we can't build on slopes or hillsides. We need at least 3 feet of gate access for equipment, pool equipment within 40 feet of the pool, and a main power run of 100 feet or less.</p></details>
-      <details><summary><h3>Heater, Chiller or Heat &amp; Cool Pump?</h3><span class="chev" aria-hidden="true"></span></summary><p>A gas heater warms the water fast. A chiller cools it in peak summer. The Heat &amp; Cool Pump does both with one electric unit, which is why it isn't combined with the other two. A heater and a chiller together is fine.</p></details>
-      <details><summary><h3>What equipment comes standard?</h3><span class="chev" aria-hidden="true"></span></summary><p>Every pool includes TCX automation, a Jandy 1.85 variable-speed pump, a 460 cartridge filter and color-changing LED lights. Adding a spa upgrades you to iAquaLink automation and the Jandy 2.7 VSPLUSHP pump.</p></details>
-      <details><summary><h3>How long does a build take?</h3><span class="chev" aria-hidden="true"></span></summary><p>Eight weeks from construction start to first swim.</p></details>
-      <details><summary><h3>What's the warranty?</h3><span class="chev" aria-hidden="true"></span></summary><p>A 2-year workmanship warranty on everything we build, a 5-year PebbleTec manufacturer warranty on the interior finish, and a 3-year Jandy manufacturer warranty on equipment.</p></details>
-      <details><summary><h3>Do you offer financing?</h3><span class="chev" aria-hidden="true"></span></summary><p>Yes, through a lending partner that specializes in pool financing. The monthly figure in the builder is an estimate. Rates and how to apply are on our <a href="/financing">Financing page</a>.</p></details>
-    </div>
-  </section>
-
-  <p class="disclaimer" id="finance-note">*After Hours Pool Co. is not a lender. Estimated monthly payments are based on <span id="aprText">6.99% APR over 30 years</span> and are for illustrative purposes only. Actual rates and terms are subject to credit approval through our lending partner.</p>
 </main>
 
 <!-- SITE FOOTER: identical on every page; edit all pages together -->
@@ -1641,17 +1628,22 @@ src="https://www.facebook.com/tr?id=1472955013947840&ev=PageView&noscript=1"
   </div>
 </footer>
 
-<!-- SLIM PRICE BAR (always on phones and tablets; on desktop when the side summary has scrolled away) -->
-<div class="pbar" id="pbar">
-  <div class="pbar-in">
-    <p class="pbar-total"><span id="bTotal">$45,000</span><small>est. <span id="bMonthly">$299</span>/mo</small></p>
-    <a class="btn btn--fill" href="#summary">Review My Pool</a>
-  </div>
+<!-- MOBILE PRICE BAR: hidden while the final summary or the footer is on screen -->
+<div class="pbar" id="pbar" aria-hidden="true">
+  <p class="pbar-total"><span id="bTotal">$45,000</span><small>Est. <span id="bMonthly">$299</span>/mo</small></p>
+  <a class="btn btn--fill" href="#summary" tabindex="-1">Review My Pool</a>
 </div>
+
+<!-- COLORWAY LIGHTBOX -->
+<dialog class="lb" id="lightbox" aria-labelledby="lbName">
+  <button type="button" class="x" id="lbClose" aria-label="Close">&times;</button>
+  <img id="lbImg" src="" alt="" width="1000" height="1000">
+  <p id="lbName"></p>
+</dialog>
 
 <!-- CONSULTATION POP-UP: build summary + contact form (configuration pre-filled into Notes) -->
 <dialog class="bd" id="consult" aria-labelledby="bdTitle">
-  <button type="button" class="bd-close" id="bdClose" aria-label="Close">&times;</button>
+  <button type="button" class="x" id="bdClose" aria-label="Close">&times;</button>
   <div class="bd-sum">
     <p class="label">Your Pool Build</p>
     <h2 id="bdTitle" tabindex="-1">Almost There</h2>
@@ -1659,6 +1651,7 @@ src="https://www.facebook.com/tr?id=1472955013947840&ev=PageView&noscript=1"
       <div><dt>Pool</dt><dd id="bdPool"></dd></div>
       <div><dt>Palette</dt><dd id="bdColor"></dd></div>
       <div><dt>Upgrades</dt><dd id="bdAdds"></dd></div>
+      <div><dt>City</dt><dd id="bdCity"></dd></div>
       <div><dt>Total</dt><dd id="bdTotal"></dd></div>
     </dl>
   </div>
@@ -1684,38 +1677,43 @@ src="https://www.facebook.com/tr?id=1472955013947840&ev=PageView&noscript=1"
 <script>
 /* =====================================================================
    BUILD & PRICE
-   Change prices, options or finance terms here. Everything on the page
-   (panel, summary, price bar, consultation notes, share links) reads from
-   these values.
+   Prices, options, cities and finance terms live here. Everything on the
+   page (sticky summary, final summary, mobile bar, consultation notes and
+   saved links) reads from these values.
    ===================================================================== */
 var FINANCE = { APR_PERCENT: 6.99, TERM_YEARS: 30 };
 
 var CLD = "https://res.cloudinary.com/dueqxh9bo/image/upload/";
 
 var TIERS = {
-  private:   { name: "Private",   price: 45000, dims: "10' × 18'", depth: "5' depth",   baja: "4' Baja shelf",
+  private:   { name: "Private",   price: 45000, dims: "10' × 18'", depth: "5' depth",    baja: "4'",
                renders: { "Standard": "v1781287641/Private_Standard_actbd6.png", "Standard + Spa": "v1781287641/Private_Standard_Spa_sjivlj.png",
                           "Baja": "v1781287641/Private_Baja_fqtnor.png", "Baja + Spa": "v1781287640/Private_Baja_Spa_o5nefa.png" } },
-  social:    { name: "Social",    price: 52500, dims: "12' × 24'", depth: "5'6\" depth", baja: "5' Baja shelf",
+  social:    { name: "Social",    price: 52500, dims: "12' × 24'", depth: "5'6\" depth", baja: "5'",
                renders: { "Standard": "v1781287626/Social_Standard_mfdcwp.png", "Standard + Spa": "v1781287626/Social_Standard_Spa_kgbozs.png",
                           "Baja": "v1781287626/Social_Baja_gr6w2o.png", "Baja + Spa": "v1781287626/Social_Baja_Spa_zecjbx.png" } },
-  gathering: { name: "Gathering", price: 60000, dims: "14' × 28'", depth: "6' depth",   baja: "6' Baja shelf",
+  gathering: { name: "Gathering", price: 60000, dims: "14' × 28'", depth: "6' depth",    baja: "6'",
                renders: { "Standard": "v1781287617/Gathering_Standard_br7wr2.png", "Standard + Spa": "v1781287617/Gathering_Standard_Spa_xpkt7j.png",
                           "Baja": "v1781287617/Gathering_Baja_t7m9uq.png", "Baja + Spa": "v1781287617/Gathering_Baja_Spa_h0dqo6.png" } }
 };
 
-/* Palettes: key, name, price and swatch board (coping, waterline tile, interior finish) */
+/* Representative completed-pool photos from the gallery, by size (and colorway where we have one) */
+var PHOTOS = {
+  private:   { "sand": "v1794599327/Private_Sand_Drone_1_t5fmgs.jpg", _: "v1794599327/Private_Sand_Drone_1_t5fmgs.jpg" },
+  gathering: { "agave": "v1794599308/Agave_Gathering_Drone_1_umg7j3.jpg", "sky-blue": "v1794599331/Sky_Blue_Gathering_Drone_2_mc82gi.jpg", _: "v1794599331/Sky_Blue_Gathering_Drone_2_mc82gi.jpg" }
+  // no completed Social pool in the gallery yet: the summary shows its floor plan
+};
+
 var PALETTES = [
-  { key: "ivory",      name: "Ivory",      price: 0,    board: "v1780158887/ivory_gx74ih.png",      chip: [150, 600, 300] },
-  { key: "sand",       name: "Sand",       price: 0,    board: "v1780158887/sand_fbd6s2.png",       chip: [170, 650, 300] },
-  { key: "agave",      name: "Agave",      price: 0,    board: "v1780158887/agave_ot0nky.png",      chip: [100, 700, 300] },
-  { key: "clementine", name: "Clementine", price: 0,    board: "v1780158887/clementine_fq4z7k.png", chip: [200, 400, 330] },
-  { key: "sky-blue",   name: "Sky Blue",   price: 0,    board: "v1780158887/sky_blue_iwpq3e.png",   chip: [170, 640, 300] },
-  { key: "slate",      name: "Slate",      price: 5000, board: "v1780158887/slate_vdqcjo.png",      chip: [240, 620, 240] }
+  { key: "ivory",      name: "Ivory",      price: 0,    board: "v1780158887/ivory_gx74ih.png" },
+  { key: "sand",       name: "Sand",       price: 0,    board: "v1780158887/sand_fbd6s2.png" },
+  { key: "agave",      name: "Agave",      price: 0,    board: "v1780158887/agave_ot0nky.png" },
+  { key: "clementine", name: "Clementine", price: 0,    board: "v1780158887/clementine_fq4z7k.png" },
+  { key: "sky-blue",   name: "Sky Blue",   price: 0,    board: "v1780158887/sky_blue_iwpq3e.png" },
+  { key: "slate",      name: "Slate",      price: 5000, board: "v1780158887/slate_vdqcjo.png" }
 ];
 
-/* Upgrades, in the order they appear in the summary */
-var ADDONS = {
+var ADDONS = {   // in summary order
   "baja":          { name: "Baja Shelf",        price: 0 },
   "water-feature": { name: "Water Feature",     price: 7500 },
   "spa":           { name: "Spa",               price: 25000 },
@@ -1735,7 +1733,12 @@ var CONFLICT_NOTE = {
   "heat-cool": "Not available with a Heater or Chiller. The Heat & Cool Pump replaces both."
 };
 
-var state = { tier: "private", palette: "ivory", adds: {}, wf: "water-feature" };
+/* Service cities (same 19 as the homepage). Cities listed in BONDING_GRID add a required line item. */
+var CITIES = ["Phoenix", "Scottsdale", "Paradise Valley", "Cave Creek", "Carefree", "Anthem", "Peoria", "Glendale", "Surprise", "Goodyear",
+              "Buckeye", "Litchfield Park", "Avondale", "Mesa", "Gilbert", "Chandler", "Tempe", "Ahwatukee", "Queen Creek"];
+var BONDING_GRID = { cities: ["Phoenix", "Chandler"], price: 1750, label: "Bonding grid (required by city code)" };
+
+var state = { tier: "private", palette: "ivory", adds: {}, wf: "water-feature", city: "", view: "photo" };
 
 /* ---------- helpers ---------- */
 function money(n) { return "$" + Math.round(n).toLocaleString("en-US"); }
@@ -1743,101 +1746,137 @@ function monthly(total) {
   var r = FINANCE.APR_PERCENT / 100 / 12, n = FINANCE.TERM_YEARS * 12;
   return total * r * Math.pow(1 + r, n) / (Math.pow(1 + r, n) - 1);
 }
+function slug(s) { return s.toLowerCase().replace(/\s+/g, "-"); }
 function palette() { for (var i = 0; i < PALETTES.length; i++) if (PALETTES[i].key === state.palette) return PALETTES[i]; return PALETTES[0]; }
 function layoutName() { return (state.adds.baja ? "Baja" : "Standard") + (state.adds.spa ? " + Spa" : ""); }
 function blocked(key) { return (CONFLICTS[key] || []).some(function (k) { return state.adds[k]; }); }
+function bonding() { return BONDING_GRID.cities.indexOf(state.city) >= 0; }
 function addonLabel(key) {
-  var a = ADDONS[key], t = TIERS[state.tier];
-  if (key === "water-feature") return state.wf === "water-feature" ? a.name : a.name + ": " + WATER_FEATURES[state.wf];
-  if (key === "baja") return a.name + " (" + t.baja.replace(" Baja shelf", "") + ")";
-  return a.name;
+  if (key === "water-feature") return state.wf === "water-feature" ? "Water Feature" : "Water Feature: " + WATER_FEATURES[state.wf];
+  if (key === "baja") return "Baja Shelf (" + TIERS[state.tier].baja + ")";
+  return ADDONS[key].name;
 }
 function chosenAddons() { return Object.keys(ADDONS).filter(function (k) { return state.adds[k]; }); }
 function total() {
   var sum = TIERS[state.tier].price + palette().price;
   chosenAddons().forEach(function (k) { sum += ADDONS[k].price; });
+  if (bonding()) sum += BONDING_GRID.price;
   return sum;
 }
 function setText(id, v) { var el = document.getElementById(id); if (el) el.textContent = v; }
+function priceText(n) { return n ? "+" + money(n) : "Included"; }
 
-/* ---------- material cards (Step 02) ---------- */
-(function buildMaterials() {
-  var box = document.getElementById("palChips");
+/* ---------- build colorway cards and city list ---------- */
+(function () {
+  var box = document.getElementById("colors");
   PALETTES.forEach(function (p) {
-    var b = document.createElement("button");
-    b.type = "button"; b.className = "card pick mat"; b.setAttribute("role", "radio"); b.dataset.palette = p.key;
-    b.innerHTML = '<img src="' + CLD + "e_trim/c_fill,ar_1,g_center,f_auto,q_auto,w_200/" + p.board + '" alt="" width="64" height="64" loading="lazy">' +
-                  '<span><span class="c-name">' + p.name + '</span><span class="c-price">' + (p.price ? "+" + money(p.price) : "Included") + '</span></span>' +
-                  '<span class="tick" aria-hidden="true"></span>';
-    box.appendChild(b);
+    var wrap = document.createElement("div"); wrap.className = "cw";
+    wrap.innerHTML =
+      '<label class="opt"><input type="radio" name="palette" value="' + p.key + '">' +
+        '<span class="swatch"><img src="' + CLD + "e_trim/c_fill,ar_4:3,g_center,f_auto,q_auto,w_480/" + p.board + '" alt="' + p.name + ' coping, waterline tile and interior finish" width="480" height="360" loading="lazy"></span>' +
+        '<span class="meta"><span><span class="t-name">' + p.name + '</span><span class="t-desc">' + priceText(p.price) + '</span></span><span class="ind ind--radio" aria-hidden="true"></span></span>' +
+      '</label>' +
+      '<button type="button" class="zoom-btn" data-zoom="' + p.key + '" aria-label="Enlarge ' + p.name + ' materials"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4M11 8v6M8 11h6"/></svg></button>';
+    box.appendChild(wrap);
   });
+  var sel = document.getElementById("city");
+  CITIES.forEach(function (c) { var o = document.createElement("option"); o.value = c; o.textContent = c; sel.appendChild(o); });
 })();
 
 /* ---------- render ---------- */
+function mark(input, on) { var card = input.closest(".vis") || input.closest(".opt"); card.classList.toggle("is-on", on); if (card.classList.contains("vis")) input.closest(".opt").classList.toggle("is-on", on); }
 function render() {
   var t = TIERS[state.tier], p = palette(), tot = total(), mo = monthly(tot), lay = layoutName();
 
-  // selections
-  document.querySelectorAll("[data-tier]").forEach(function (b) { b.setAttribute("aria-checked", b.dataset.tier === state.tier ? "true" : "false"); });
-  document.querySelectorAll("[data-palette]").forEach(function (b) { b.setAttribute("aria-checked", b.dataset.palette === state.palette ? "true" : "false"); b.tabIndex = b.dataset.palette === state.palette ? 0 : -1; });
-  document.querySelectorAll("button[data-add]").forEach(function (b) { b.setAttribute("aria-pressed", state.adds[b.dataset.add] ? "true" : "false"); });
-  document.querySelectorAll("[data-wf]").forEach(function (b) { b.setAttribute("aria-checked", b.dataset.wf === state.wf ? "true" : "false"); });
-  document.getElementById("wfChoose").hidden = !state.adds["water-feature"];
-  document.querySelectorAll("input[data-add]").forEach(function (cb) {
-    var k = cb.dataset.add, off = blocked(k);
-    cb.checked = !!state.adds[k]; cb.disabled = off;
-    var row = cb.closest(".row"); row.classList.toggle("is-off", off); row.classList.toggle("is-on", !!state.adds[k]);
-    row.querySelector(".why").textContent = off ? CONFLICT_NOTE[k] : "";
+  // inputs reflect state (also used when a saved link restores a build)
+  document.querySelectorAll('input[name="size"]').forEach(function (i) { i.checked = i.value === state.tier; mark(i, i.checked); });
+  document.querySelectorAll('input[name="palette"]').forEach(function (i) { i.checked = i.value === state.palette; mark(i, i.checked); });
+  document.querySelectorAll('input[name="wf"]').forEach(function (i) { i.checked = i.value === state.wf; mark(i, i.checked); });
+  document.querySelectorAll("input[data-add]").forEach(function (i) {
+    var k = i.dataset.add, off = blocked(k);
+    i.checked = !!state.adds[k]; i.disabled = off; mark(i, i.checked);
+    (i.closest(".vis") || i.closest(".opt")).classList.toggle("is-off", off);
+    var why = i.closest(".opt").querySelector(".why"); if (why) why.textContent = off ? CONFLICT_NOTE[k] : "";
   });
+  document.getElementById("wfPick").hidden = !state.adds["water-feature"];
+  document.getElementById("city").value = state.city;
+  setText("bajaDesc", "A " + t.baja + " shallow lounge ledge for chairs and sunning.");
+  document.getElementById("spaImg").src = CLD + "e_trim/c_pad,ar_16:9,b_white,f_auto,q_auto,w_640/" + t.renders[(state.adds.baja ? "Baja" : "Standard") + " + Spa"];
 
-  // sticky summary
-  var rImg = document.getElementById("vRender");
-  rImg.src = CLD + "e_trim/f_auto,q_auto,h_400/" + t.renders[lay];
-  rImg.alt = "Plan view of the " + t.name + " pool, " + lay + " layout";
-  setText("vName", "The " + t.name + ".");
-  setText("vLine", t.dims + " / " + p.name);
-  setText("bajaMeta", "A " + t.baja.replace(" Baja shelf", "") + " lounge ledge for chairs and sunning.");
-  document.getElementById("spaImg").src = CLD + "e_trim/c_pad,ar_3:2,b_white,f_auto,q_auto,w_600/" + t.renders[(state.adds.baja ? "Baja" : "Standard") + " + Spa"];
+  // sticky summary: representative photo (or floor plan)
+  var photos = PHOTOS[state.tier], photo = photos ? (photos[state.palette] || photos._) : null;
+  var view = photo ? state.view : "plan", img = document.getElementById("vImg");
+  if (view === "photo") {
+    img.src = CLD + "c_fill,ar_4:3,g_auto,f_auto,q_auto,w_700/" + photo; img.className = "";
+    img.alt = "Representative completed " + t.name + " pool";
+    setText("vTag", "Representative photo");
+  } else {
+    img.src = CLD + "e_trim/f_auto,q_auto,h_500/" + t.renders[lay]; img.className = "is-plan";
+    img.alt = "Floor plan of the " + t.name + " pool, " + lay + " layout";
+    setText("vTag", lay + " floor plan");
+  }
+  document.querySelectorAll("[data-view]").forEach(function (b) {
+    b.setAttribute("aria-pressed", b.dataset.view === view ? "true" : "false");
+    if (b.dataset.view === "photo") { b.disabled = !photo; b.title = photo ? "" : "No completed " + t.name + " photo yet"; }
+  });
+  setText("vName", "The " + t.name);
+  setText("vLine", t.dims + " · " + p.name);
 
   // prices
   ["vTotal", "sumTotal", "bTotal"].forEach(function (id) { setText(id, money(tot)); });
   ["vMonthly", "sumMonthly", "bMonthly"].forEach(function (id) { setText(id, money(mo)); });
-  setText("aprText", FINANCE.APR_PERCENT + "% APR over " + FINANCE.TERM_YEARS + " years");
+  document.querySelectorAll(".termText").forEach(function (el) { el.textContent = FINANCE.TERM_YEARS + " years at " + FINANCE.APR_PERCENT + "% APR"; });
 
-  // summary lines
-  var lines = [[t.name + " pool", t.dims + ", " + t.depth, money(t.price)],
-               [p.name + " palette", "Coping, waterline tile and interior finish", p.price ? "+" + money(p.price) : "Included"]];
-  chosenAddons().forEach(function (k) { lines.push([addonLabel(k), "", ADDONS[k].price ? "+" + money(ADDONS[k].price) : "Included"]); });
-  if (!chosenAddons().length) lines.push(["No upgrades selected", "", ""]);
+  // final summary lines, each with a way back to edit
+  var lines = [["The " + t.name, t.dims + ", " + t.depth, money(t.price), "#step-1"],
+               [p.name + " colorway", "", priceText(p.price), "#step-2"]];
+  chosenAddons().forEach(function (k) { lines.push([addonLabel(k), "", priceText(ADDONS[k].price), "#step-3"]); });
+  if (!chosenAddons().length) lines.push(["No upgrades selected", "", "", "#step-3"]);
+  if (bonding()) lines.push([BONDING_GRID.label, state.city, money(BONDING_GRID.price), ""]);
   var box = document.getElementById("sumLines"); box.innerHTML = "";
   lines.forEach(function (l) {
     var d = document.createElement("div"); d.className = "line";
-    var a = document.createElement("span"); a.textContent = l[0];
-    if (l[1]) { var s = document.createElement("span"); s.className = "c-meta"; s.textContent = l[1]; a.appendChild(s); }
-    var b = document.createElement("span"); b.className = "money"; b.textContent = l[2];
+    var a = document.createElement("span"); a.className = "grow";
+    var n = document.createElement("span"); n.className = "t-name"; n.textContent = l[0]; a.appendChild(n);
+    if (l[1]) { var s = document.createElement("span"); s.className = "t-desc"; s.textContent = l[1]; a.appendChild(s); }
+    var b = document.createElement("span"); b.className = "t-price"; b.textContent = l[2];
+    if (l[3]) { var e = document.createElement("a"); e.className = "edit"; e.href = l[3]; e.textContent = "Edit"; e.setAttribute("aria-label", "Edit " + l[0]); b.appendChild(e); }
     d.appendChild(a); d.appendChild(b); box.appendChild(d);
   });
+  setText("cityNote", state.city ? (bonding() ? "Includes the bonding grid " + state.city + " requires by city code." : "No additional city requirements for " + state.city + ".")
+                                 : "Some cities add required costs. Choose your city to include them.");
 }
 
 /* ---------- interactions ---------- */
-document.querySelectorAll("[data-tier]").forEach(function (b) { b.addEventListener("click", function () { state.tier = b.dataset.tier; render(); }); });
-document.getElementById("palChips").addEventListener("click", function (e) {
-  var b = e.target.closest("[data-palette]"); if (!b) return; state.palette = b.dataset.palette; render();
+document.addEventListener("change", function (e) {
+  var i = e.target;
+  if (i.name === "size") state.tier = i.value;
+  else if (i.name === "palette") state.palette = i.value;
+  else if (i.name === "wf") state.wf = i.value;
+  else if (i.dataset && i.dataset.add) { if (blocked(i.dataset.add)) { i.checked = false; return; } state.adds[i.dataset.add] = i.checked; }
+  else if (i.id === "city") state.city = i.value;
+  else return;
+  render();
 });
-document.getElementById("palChips").addEventListener("keydown", function (e) {   // arrow keys move through the radio group
-  if (["ArrowRight", "ArrowLeft", "ArrowDown", "ArrowUp"].indexOf(e.key) < 0) return;
-  e.preventDefault();
-  var i = PALETTES.indexOf(palette()), d = (e.key === "ArrowRight" || e.key === "ArrowDown") ? 1 : -1;
-  state.palette = PALETTES[(i + d + PALETTES.length) % PALETTES.length].key; render();
-  document.querySelector('[data-palette="' + state.palette + '"]').focus();
-});
-document.querySelectorAll("button[data-add]").forEach(function (b) {
-  b.addEventListener("click", function () { var k = b.dataset.add; state.adds[k] = !state.adds[k]; render(); });
-});
-document.querySelectorAll("[data-wf]").forEach(function (b) { b.addEventListener("click", function () { state.wf = b.dataset.wf; render(); }); });
-document.querySelectorAll("input[data-add]").forEach(function (cb) {
-  cb.addEventListener("change", function () { var k = cb.dataset.add; if (blocked(k)) { cb.checked = false; return; } state.adds[k] = cb.checked; render(); });
-});
+document.querySelectorAll("[data-view]").forEach(function (b) { b.addEventListener("click", function () { state.view = b.dataset.view; render(); }); });
+document.querySelectorAll("[data-open-disc]").forEach(function (a) { a.addEventListener("click", function () { document.getElementById("disclosures").open = true; }); });
+
+/* ---------- colorway lightbox ---------- */
+(function () {
+  var lb = document.getElementById("lightbox"), from = null;
+  document.getElementById("colors").addEventListener("click", function (e) {
+    var b = e.target.closest("[data-zoom]"); if (!b) return;
+    var p = PALETTES.filter(function (x) { return x.key === b.dataset.zoom; })[0];
+    var img = document.getElementById("lbImg");
+    img.src = CLD + "f_auto,q_auto,w_1000/" + p.board; img.alt = p.name + " coping, waterline tile and interior finish";
+    document.getElementById("lbName").innerHTML = "";
+    document.getElementById("lbName").append(p.name, Object.assign(document.createElement("span"), { textContent: "Coping, waterline tile and interior finish. " + priceText(p.price) + "." }));
+    from = b; document.documentElement.classList.add("lock"); lb.showModal();
+  });
+  document.getElementById("lbClose").addEventListener("click", function () { lb.close(); });
+  lb.addEventListener("click", function (e) { if (e.target === lb) lb.close(); });
+  lb.addEventListener("close", function () { document.documentElement.classList.remove("lock"); if (from) from.focus(); });
+})();
 
 /* ---------- Save My Pool: shareable link that restores this build ---------- */
 function shareURL() {
@@ -1845,6 +1884,7 @@ function shareURL() {
   q.set("size", state.tier); q.set("palette", state.palette);
   var adds = chosenAddons(); if (adds.length) q.set("add", adds.join(","));
   if (state.adds["water-feature"]) q.set("wf", state.wf);
+  if (state.city) q.set("city", slug(state.city));
   return location.origin + "/pools?" + q.toString() + "#build";
 }
 (function restoreFromURL() {
@@ -1853,22 +1893,21 @@ function shareURL() {
   if (PALETTES.some(function (p) { return p.key === q.get("palette"); })) state.palette = q.get("palette");
   if (WATER_FEATURES[q.get("wf")]) state.wf = q.get("wf");
   (q.get("add") || "").split(",").forEach(function (k) { if (ADDONS[k] && !blocked(k)) state.adds[k] = true; });
+  var c = CITIES.filter(function (x) { return slug(x) === q.get("city"); })[0]; if (c) state.city = c;
 })();
 document.getElementById("saveBuild").addEventListener("click", function () {
   var url = shareURL(), status = document.getElementById("saveStatus");
   function fallback() {
-    status.innerHTML = "Copy this link to come back to your pool anytime:";
+    status.textContent = "Copy this link to come back to your pool anytime:";
     var inp = document.createElement("input"); inp.readOnly = true; inp.value = url; inp.setAttribute("aria-label", "Link to your pool");
     status.appendChild(inp); inp.focus(); inp.select();
   }
   if (navigator.clipboard && window.isSecureContext) {
-    navigator.clipboard.writeText(url).then(function () {
-      status.textContent = "Link copied. Open it anytime to pick up right where you left off.";
-    }, fallback);
+    navigator.clipboard.writeText(url).then(function () { status.textContent = "Link copied. Open it anytime to pick up right where you left off."; }, fallback);
   } else fallback();
 });
 
-/* ---------- consultation pop-up ---------- */
+/* ---------- consultation pop-up (build summary + contact form, pre-filled Notes) ---------- */
 (function () {
   var dlg = document.getElementById("consult"), frame = document.getElementById("inline-DFi2hvVk1yUjuOS5tIRl");
   var FORM = "https://api.leadconnectorhq.com/widget/form/DFi2hvVk1yUjuOS5tIRl";
@@ -1877,41 +1916,42 @@ document.getElementById("saveBuild").addEventListener("click", function () {
     setText("bdPool", t.name + " (" + t.dims + ")");
     setText("bdColor", p.name);
     setText("bdAdds", adds.length ? adds.join(", ") : "None");
+    setText("bdCity", state.city || "Not chosen yet");
     setText("bdTotal", money(tot));
     var notes = "Pool Build Configuration:\n" +
       "• Pool: " + t.name + " (" + t.dims + ", " + t.depth + ")\n" +
-      "• Palette: " + p.name + "\n" +
+      "• Colorway: " + p.name + "\n" +
       "• Upgrades: " + (adds.length ? adds.join(", ") : "None") + "\n" +
+      "• Build city: " + (state.city || "Not chosen") + (bonding() ? " (includes " + money(BONDING_GRID.price) + " bonding grid)" : "") + "\n" +
       "• Estimated Price: " + money(tot) + "\n" +
       "• Saved build: " + shareURL();
     frame.src = FORM + "?notes=" + encodeURIComponent(notes);   // GHL Notes field query key is "notes"
-    document.documentElement.classList.add("bd-lock");
+    document.documentElement.classList.add("lock");
     dlg.showModal();
     document.getElementById("bdTitle").focus();
   }
   dlg.addEventListener("close", function () {
-    document.documentElement.classList.remove("bd-lock");
+    document.documentElement.classList.remove("lock");
     frame.src = "about:blank";
     document.getElementById("openConsult").focus();
   });
   document.getElementById("bdClose").addEventListener("click", function () { dlg.close(); });
-  dlg.addEventListener("click", function (e) { if (e.target === dlg) dlg.close(); });   // click on the backdrop
+  dlg.addEventListener("click", function (e) { if (e.target === dlg) dlg.close(); });
   document.getElementById("openConsult").addEventListener("click", open);
 })();
 
-/* ---------- slim price bar: always on phones and tablets; on desktop only when the side total and the summary total are both off screen ---------- */
+/* ---------- mobile bar: shown below 1025px, hidden while the final summary or the footer is on screen ---------- */
 (function () {
-  var bar = document.getElementById("pbar"), seen = { side: true, summary: false }, wide = window.matchMedia("(min-width: 1025px)");
+  var bar = document.getElementById("pbar"), seen = { summary: false, footer: false }, narrow = window.matchMedia("(max-width: 1024px)");
   function update() {
-    var on = !wide.matches || (!seen.side && !seen.summary);
+    var on = narrow.matches && !seen.summary && !seen.footer;
     bar.classList.toggle("is-on", on); bar.setAttribute("aria-hidden", on ? "false" : "true"); bar.querySelector("a").tabIndex = on ? 0 : -1;
   }
   if ("IntersectionObserver" in window) {
-    var area = { rootMargin: "-96px 0px -80px 0px" };   // clear of the fixed nav and of the bar's own strip
-    new IntersectionObserver(function (es) { es.forEach(function (e) { seen.side = e.isIntersecting; }); update(); }, area).observe(document.getElementById("vTotal"));
-    new IntersectionObserver(function (es) { es.forEach(function (e) { seen.summary = e.isIntersecting; }); update(); }, area).observe(document.getElementById("sumTotal"));
-  } else { seen.side = false; }
-  wide.addEventListener("change", update); update();
+    new IntersectionObserver(function (es) { es.forEach(function (e) { seen.summary = e.isIntersecting; }); update(); }, { rootMargin: "-96px 0px -72px 0px" }).observe(document.getElementById("sumTotal"));
+    new IntersectionObserver(function (es) { es.forEach(function (e) { seen.footer = e.isIntersecting; }); update(); }).observe(document.querySelector("footer.sf"));
+  }
+  narrow.addEventListener("change", update); update();
 })();
 
 render();
