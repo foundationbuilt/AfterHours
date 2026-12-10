@@ -825,7 +825,7 @@ src="https://www.facebook.com/tr?id=1472955013947840&ev=PageView&noscript=1"
     }
   </style>
   <style>
-    /* SITE NAV: identical on every page; edit all pages together. full bar above 1090px, menu button at 1090px and below */
+    /* SITE NAV: identical on every page; edit all pages together. full bar above 1120px, menu button at 1120px and below */
     .sn{position:fixed;top:32px;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;gap:24px;height:64px;padding:0 40px;background:#F3EBE1!important;border-bottom:1px solid rgba(196,82,30,0.12);font-family:"DM Sans",sans-serif;}
     .sn ul{list-style:none;margin:0;padding:0;}
     .sn-logo{display:flex;align-items:center;min-height:44px;flex-shrink:0;}
@@ -861,8 +861,8 @@ src="https://www.facebook.com/tr?id=1472955013947840&ev=PageView&noscript=1"
     .sn-menu .sn-phone{font-weight:500;}
     .sn-menu .sn-cta{justify-content:center;min-height:48px;margin-top:12px;border-radius:100px;background:#C4521E;color:#F3EBE1;}
     .sn-menu .sn-cta:hover{color:#F3EBE1;opacity:0.88;}
-    @media(max-width:1090px){.sn-links{display:none;}.sn-call,.sn-burger{display:flex;}}
-    @media(min-width:1091px){.sn-menu{display:none!important;}}
+    @media(max-width:1120px){.sn-links{display:none;}.sn-call,.sn-burger{display:flex;}}
+    @media(min-width:1121px){.sn-menu{display:none!important;}}
     @media(max-width:768px){.sn{padding:0 20px;}}
   </style>
 </head>
@@ -873,7 +873,7 @@ src="https://www.facebook.com/tr?id=1472955013947840&ev=PageView&noscript=1"
 <nav class="sn" aria-label="Main">
   <a class="sn-logo" href="/"><img src="https://res.cloudinary.com/dueqxh9bo/image/upload/e_trim/f_auto,q_auto,w_400/v1796851041/AFTER_HOURS_LOGO_djrqze.png" alt="After Hours Pool Co. home" width="400" height="59"></a>
   <ul class="sn-links">
-    <li><a href="/pools">Our Pools</a></li>
+    <li><a href="/pools">Price My Pool</a></li>
     <li><a href="/gallery">Gallery</a></li>
     <li><a href="/materials">Materials</a></li>
     <li><a href="/our-process">Our Process</a></li>
@@ -894,7 +894,7 @@ src="https://www.facebook.com/tr?id=1472955013947840&ev=PageView&noscript=1"
 </nav>
 <div class="sn-menu" id="snMenu" hidden>
   <ul>
-    <li><a href="/pools">Our Pools</a></li>
+    <li><a href="/pools">Price My Pool</a></li>
     <li><a href="/gallery">Gallery</a></li>
     <li><a href="/materials">Materials</a></li>
     <li><a href="/our-process">Our Process</a></li>
@@ -929,7 +929,7 @@ src="https://www.facebook.com/tr?id=1472955013947840&ev=PageView&noscript=1"
     if (!menu.hidden) { setMenu(false); burger.focus(); }
   });
   document.addEventListener("click", function (e) { if (!dd.contains(e.target)) setDD(false); });
-  window.matchMedia("(min-width: 1091px)").addEventListener("change", function (m) { if (m.matches) setMenu(false); });
+  window.matchMedia("(min-width: 1121px)").addEventListener("change", function (m) { if (m.matches) setMenu(false); });
 })();
 </script>
 
