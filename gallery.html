@@ -269,13 +269,11 @@
     .lk-tier:disabled,.lk-swatch:disabled{opacity:0.35;cursor:default;}
     .lk-tier:focus-visible,.lk-swatch:focus-visible,.lk-photo:focus-visible{outline:2px solid #C4521E;outline-offset:4px;}
 
-    /* Editorial grid: rows pair a large landscape with a smaller portrait, alternating sides */
+    /* Justified grid: photos shown whole at their own aspect ratio; widths set by flex-grow = aspect ratio */
     .lk-grid{display:flex;flex-direction:column;gap:24px;margin-top:56px;}
-    .lk-row{display:grid;grid-template-columns:7fr 5fr;gap:24px;align-items:start;}   /* large left */
-    .lk-row--flip{grid-template-columns:5fr 7fr;}                                     /* large right */
-    .lk-row--full{grid-template-columns:1fr;}                                         /* odd photo out */
-    .lk-item{margin:0;min-width:0;}
-    .lk-photo{display:block;width:100%;padding:0;border:0;background:#EADFCF;cursor:zoom-in;overflow:hidden;}
+    .lk-row{display:flex;gap:24px;align-items:flex-start;}
+    .lk-item{flex:1 1 0;margin:0;min-width:0;}
+    .lk-photo{display:block;width:100%;padding:0;border:0;background:#EADFCF;cursor:zoom-in;}
     .lk-photo img{display:block;width:100%;height:auto;transition:opacity 0.3s;}
     .lk-photo:hover img{opacity:0.92;}
     .lk-cap{margin-top:12px;font-family:"Courier Prime",monospace;font-size:12px;line-height:1.4;letter-spacing:0.14em;text-transform:uppercase;color:rgba(28,15,6,0.6);}
@@ -327,7 +325,7 @@
       .gal-lb-cap{padding:0 76px 24px;min-height:80px;}
     }
     @media(max-width:700px){
-      .lk-row,.lk-row--flip{grid-template-columns:1fr;}
+      .lk-row{gap:12px;}
       .lk-cap{margin-top:10px;}
     }
   </style>
@@ -476,18 +474,33 @@ src="https://www.facebook.com/tr?id=1472955013947840&ev=PageView&noscript=1"
 <script>
 /* =====================================================================
    GALLERY PHOTOS: add a photo by adding one line to this array.
-   url:         the Cloudinary URL of the original image
-   tier:        "Private" | "Social" | "Gathering" | null (untagged)
-   colorway:    "Ivory" | "Sand" | "Agave" | "Clementine" | "Sky Blue" | "Slate" | null
-   orientation: "landscape" | "portrait": in each pair the landscape takes the large slot
-   alt:         describe the tier, colorway and what's shown
-   Photos fill rows in pairs (large 7/12 + small 5/12, alternating sides); an odd last photo spans the full width.
+   url:      the Cloudinary URL of the original image (never cropped: only resized with f_auto,q_auto,w_)
+   tier:     "Private" | "Social" | "Gathering" | null (untagged)
+   colorway: "Ivory" | "Sand" | "Agave" | "Clementine" | "Sky Blue" | "Slate" | null
+   w, h:     the original's pixel dimensions; the layout uses them so every photo shows whole
+   alt:      describe the tier, colorway and what's shown
+   Order: the groups are interleaved so no colorway runs as one long block.
+   Photos fill justified rows: every photo in a row shares one height, widths follow each photo's
+   real aspect ratio, and the row spans the full width. Rows mix one, two or three photos.
    ===================================================================== */
 var GALLERY_PHOTOS = [
-  { url: "https://res.cloudinary.com/dueqxh9bo/image/upload/v1794599331/Sky_Blue_Gathering_Drone_2_mc82gi.jpg", tier: "Gathering", colorway: "Sky Blue", orientation: "landscape", alt: "Aerial view of a Gathering pool in the Sky Blue colorway, framed by white coping and square pavers set in artificial turf, built by After Hours Pool Co. in the Phoenix area" },
-  { url: "https://res.cloudinary.com/dueqxh9bo/image/upload/v1794599327/Private_Sand_Drone_2_yvhzdw.jpg",      tier: "Private",   colorway: "Sand",     orientation: "portrait",  alt: "Aerial view of a Private pool in the Sand colorway with a lounge chair on the tanning ledge, a paver surround and an outdoor seating area, built by After Hours Pool Co." },
-  { url: "https://res.cloudinary.com/dueqxh9bo/image/upload/v1794599329/Sky_Blue_Closeup_Tile_3_iwzlbc.jpg",   tier: null,        colorway: "Sky Blue", orientation: "portrait",  alt: "Close-up of Sky Blue colorway waterline tile at dusk, with the backyard fence and patio reflected in the water, on a pool built by After Hours Pool Co." },
-  { url: "https://res.cloudinary.com/dueqxh9bo/image/upload/v1794599308/Agave_Gathering_Drone_1_umg7j3.jpg",    tier: "Gathering", colorway: "Agave",    orientation: "landscape", alt: "Aerial view of a Gathering pool in the Agave colorway with white coping and a wide entry step, set in artificial turf inside a fenced Phoenix-area backyard" }
+  { url: "https://res.cloudinary.com/dueqxh9bo/image/upload/v1794599331/Sky_Blue_Gathering_Drone_2_mc82gi.jpg", tier: "Gathering", colorway: "Sky Blue", w: 3000, h: 1999, alt: "Drone view of a Gathering pool in the Sky Blue colorway, framed by white coping and square pavers set in artificial turf, built by After Hours Pool Co. in the Phoenix area" },
+  { url: "https://res.cloudinary.com/dueqxh9bo/image/upload/v1794599321/Private_Sand_PebbleSheen_g8ihap.jpg", tier: "Private", colorway: "Sand", w: 2000, h: 3000, alt: "Close-up of the Sand colorway pebble finish on the entry steps of a Private pool, seen through clear water" },
+  { url: "https://res.cloudinary.com/dueqxh9bo/image/upload/v1794599308/Agave_Gathering_Drone_1_umg7j3.jpg", tier: "Gathering", colorway: "Agave", w: 3000, h: 1999, alt: "Drone view of a Gathering pool in the Agave colorway with white coping and a wide entry step, set in artificial turf inside a fenced Phoenix-area backyard" },
+  { url: "https://res.cloudinary.com/dueqxh9bo/image/upload/v1794599331/Sky_Blue_Gathering_Drone_1_ayiwvm.jpg", tier: "Gathering", colorway: "Sky Blue", w: 3000, h: 1999, alt: "Angled drone view of a Gathering pool in the Sky Blue colorway with a paver surround, lounge chairs and a wooden pergola over an outdoor dining area" },
+  { url: "https://res.cloudinary.com/dueqxh9bo/image/upload/v1794599322/Private_Sand_Closeup_Tile_4_cc2ibh.jpg", tier: "Private", colorway: "Sand", w: 3000, h: 2000, alt: "Close-up of Sand colorway waterline tile beneath white coping on a Private pool, with gravel landscaping and stepping pavers behind" },
+  { url: "https://res.cloudinary.com/dueqxh9bo/image/upload/v1794599309/Coping_esof1v.jpg", tier: "Gathering", colorway: "Agave", w: 2000, h: 3000, alt: "Close-up of white coping along the edge of a Gathering pool in the Agave colorway, with the entry steps below the water and artificial turf alongside" },
+  { url: "https://res.cloudinary.com/dueqxh9bo/image/upload/v1794599332/Sky_Blue_Closeup_Tile_ckizyw.jpg", tier: "Gathering", colorway: "Sky Blue", w: 3000, h: 2000, alt: "Close-up of Sky Blue colorway arched waterline tile on a Gathering pool at golden hour, with the backyard fence reflected in the water" },
+  { url: "https://res.cloudinary.com/dueqxh9bo/image/upload/v1794599325/Private_Sand_Zoomed_Out_2_zxe8st.jpg", tier: "Private", colorway: "Sand", w: 3000, h: 2000, alt: "Wide view of a Private pool in the Sand colorway at dusk, with a lounger on the tanning ledge, a paver surround and a covered patio in a Phoenix-area backyard" },
+  { url: "https://res.cloudinary.com/dueqxh9bo/image/upload/v1794599309/Agave_Closeup_PebbleSheen_zormgo.jpg", tier: "Gathering", colorway: "Agave", w: 2000, h: 3000, alt: "Close-up of the Agave colorway pebble finish on the entry steps of a Gathering pool" },
+  { url: "https://res.cloudinary.com/dueqxh9bo/image/upload/v1794599333/Paver_wbpvcv.jpg", tier: "Gathering", colorway: "Sky Blue", w: 2000, h: 3000, alt: "Close-up of square pavers set in artificial turf beside white coping and Sky Blue colorway waterline tile on a Gathering pool" },
+  { url: "https://res.cloudinary.com/dueqxh9bo/image/upload/v1794599325/Private_Sand_Zoomed_Out_1_mxcsej.jpg", tier: "Private", colorway: "Sand", w: 3000, h: 1995, alt: "Wide view of a Private pool in the Sand colorway at dusk, looking toward the covered patio, with a lounger on the tanning ledge and pavers set in gravel" },
+  { url: "https://res.cloudinary.com/dueqxh9bo/image/upload/v1794599309/Agave_Closeup_Tile_h9tbps.jpg", tier: "Gathering", colorway: "Agave", w: 3000, h: 2000, alt: "Close-up of Agave colorway waterline tile on a Gathering pool, with the home's windows reflected in the still water" },
+  { url: "https://res.cloudinary.com/dueqxh9bo/image/upload/v1794599333/Sky_Blue_Closeup_Tile_2_ehm3bx.jpg", tier: "Gathering", colorway: "Sky Blue", w: 3000, h: 2000, alt: "Close-up of Sky Blue colorway arched waterline tile and a pool light beneath white coping on a Gathering pool, with pavers in artificial turf beyond" },
+  { url: "https://res.cloudinary.com/dueqxh9bo/image/upload/v1794599327/Private_Sand_Drone_2_yvhzdw.jpg", tier: "Private", colorway: "Sand", w: 3000, h: 1999, alt: "Drone view of a Private pool in the Sand colorway with a lounger on the tanning ledge, a paver surround and an outdoor seating area" },
+  { url: "https://res.cloudinary.com/dueqxh9bo/image/upload/v1794599309/Agave_Gathering_Zoomed_Out_p2wefn.jpg", tier: "Gathering", colorway: "Agave", w: 3000, h: 2000, alt: "Wide view of a Gathering pool in the Agave colorway at sunset, with white coping, artificial turf and a covered patio in a fenced Phoenix-area backyard" },
+  { url: "https://res.cloudinary.com/dueqxh9bo/image/upload/v1794599334/Sky_Blue_Pebble_Closeup_skasao.jpg", tier: "Gathering", colorway: "Sky Blue", w: 2000, h: 3000, alt: "Close-up of the Sky Blue colorway pebble finish on the entry steps of a Gathering pool" },
+  { url: "https://res.cloudinary.com/dueqxh9bo/image/upload/v1794599327/Private_Sand_Drone_1_t5fmgs.jpg", tier: "Private", colorway: "Sand", w: 3000, h: 1999, alt: "Close drone view of a Private pool in the Sand colorway, showing the tanning ledge lounger, entry steps, white coping and pavers set in gravel" }
 ];
 
 (function () {
@@ -501,16 +514,7 @@ var GALLERY_PHOTOS = [
     ["Sky Blue",   "v1780158887/sky_blue_iwpq3e.png",   170, 640, 300],
     ["Slate",      "v1780158887/slate_vdqcjo.png",      240, 620, 240]
   ];
-  /* Slot crops: a 7:5 column split makes a 3:2 large and a 15:14 small photo exactly the same height */
-  var SLOT = {
-    large: { ar: "3:2",   r: 1.5,     sizes: "(min-width: 701px) min(calc((100vw - 104px) * 0.5834), 710px), calc(100vw - 40px)" },
-    small: { ar: "15:14", r: 15 / 14, sizes: "(min-width: 701px) min(calc((100vw - 104px) * 0.4167), 507px), calc(100vw - 40px)" },
-    full:  { ar: "2:1",   r: 2,       sizes: "(min-width: 701px) min(calc(100vw - 80px), 1240px), calc(100vw - 40px)" }
-  };
-  var photos = GALLERY_PHOTOS.map(function (p) {
-    p.orientation = p.orientation === "portrait" ? "portrait" : "landscape";
-    return p;
-  });
+  var photos = GALLERY_PHOTOS.map(function (p) { p.r = p.w / p.h; return p; });
   var state = { tier: "All", colorway: "All" };
   var visible = [];
 
@@ -555,24 +559,57 @@ var GALLERY_PHOTOS = [
   });
   press(tierBox, "All"); press(swBox, "All");
 
-  /* Grid */
-  var grid = document.getElementById("lkGrid"), drawn = 0;
-  function figure(p, slot) {
-    var s = SLOT[slot];
+  /* Grid: justified rows, no cropping. Each figure's flex-grow is its aspect ratio, so the photos
+     in a row share one height and together fill the width exactly. The split into rows is chosen
+     to follow a rhythm of row heights (one large photo, then rows of two or three). */
+  var grid = document.getElementById("lkGrid"), drawn = 0, lastPlan = "";
+  var mobileMQ = window.matchMedia("(max-width: 700px)");
+  function mode() {
+    return mobileMQ.matches
+      ? { gap: 12, max: 2, rhythm: [0.667, 0.45, 0.72], min: 0.38, cap: 0.75 }
+      : { gap: 24, max: 3, rhythm: [0.62, 0.30, 0.45, 0.25], min: 0.2, cap: 0.5 };
+  }
+  function plan(list) {     // row sizes, e.g. [1, 3, 2]: the best fit to the rhythm of target heights
+    var m = mode(), W = grid.clientWidth || 1000, n = list.length, C = m.rhythm.length, memo = {};
+    function best(i, k) {
+      if (i === n) return { cost: 0, rows: [] };
+      var key = i + ":" + k;
+      if (memo[key]) return memo[key];
+      var out = { cost: Infinity, rows: [] }, sum = 0;
+      for (var j = i; j < n && j - i < m.max; j++) {
+        sum += list[j].r;
+        var cnt = j - i + 1, h = (W - m.gap * (cnt - 1)) / sum;
+        if (n > 1) {
+          if (cnt === 1 && list[i].r < 1.2) continue;                  // a portrait never fills a row alone
+          if (cnt > 1 && (h < m.min * W || h > m.cap * W)) continue;   // keep rows within a sensible height
+        }
+        var rest = best(j + 1, (k + 1) % C);
+        var cost = Math.pow(h / (m.rhythm[k] * W) - 1, 2) + rest.cost;
+        if (cost < out.cost) out = { cost: cost, rows: [cnt].concat(rest.rows) };
+      }
+      if (out.cost === Infinity && i < n) {                            // nothing fit the limits: one photo per full-width row
+        var r2 = best(i + 1, (k + 1) % C); out = { cost: 1e6 + r2.cost, rows: [1].concat(r2.rows) };
+      }
+      return (memo[key] = out);
+    }
+    return best(0, 0).rows;
+  }
+  function figure(p, share) {
     var fig = document.createElement("figure");
-    fig.className = "lk-item is-" + slot;
+    fig.className = "lk-item";
+    fig.style.flexGrow = p.r;
     fig.dataset.tier = p.tier || ""; fig.dataset.colorway = p.colorway || "";
     var b = document.createElement("button");
     b.type = "button"; b.className = "lk-photo";
     b.setAttribute("aria-label", "Open photo: " + p.alt);
     var img = document.createElement("img");
-    var crop = "c_fill,g_auto,ar_" + s.ar + ",f_auto,q_auto";
-    img.sizes = s.sizes;
-    img.srcset = [400, 600, 800, 1200, 1600].map(function (w) { return cld(p.url, crop + ",w_" + w) + " " + w + "w"; }).join(", ");
-    img.src = cld(p.url, crop + ",w_800");
+    var f = share.toFixed(4);
+    img.sizes = "(min-width: 901px) calc(min(100vw - 80px, 1240px) * " + f + "), calc((100vw - 40px) * " + f + ")";
+    img.srcset = [400, 600, 800, 1200, 1600, 2000].map(function (w) { return cld(p.url, "f_auto,q_auto,w_" + w) + " " + w + "w"; }).join(", ");
+    img.src = cld(p.url, "f_auto,q_auto,w_800");
     img.alt = p.alt;
-    img.width = 1000; img.height = Math.round(1000 / s.r);
-    img.loading = drawn < 2 ? "eager" : "lazy";
+    img.width = p.w; img.height = p.h;
+    img.loading = drawn < 3 ? "eager" : "lazy";
     img.decoding = "async";
     drawn++;
     b.appendChild(img);
@@ -582,36 +619,35 @@ var GALLERY_PHOTOS = [
     if (cap) { var fc = document.createElement("figcaption"); fc.className = "lk-cap"; fc.textContent = cap; fig.appendChild(fc); }
     return fig;
   }
-  function rows(list) {   // pairs in order; the landscape (or the first) takes the large slot
-    var out = [];
-    for (var i = 0; i < list.length; i += 2) {
-      var a = list[i], b = list[i + 1];
-      if (!b) { out.push({ full: a }); break; }
-      var large = (b.orientation === "landscape" && a.orientation !== "landscape") ? b : a;
-      out.push({ large: large, small: large === a ? b : a });
-    }
-    return out;
-  }
-  function render() {
-    var list = photos.filter(function (p) {
+  function filtered() {
+    return photos.filter(function (p) {
       return (state.tier === "All" || p.tier === state.tier) && (state.colorway === "All" || p.colorway === state.colorway);
     });
-    grid.innerHTML = ""; drawn = 0; visible = [];
-    var pairs = 0;
-    rows(list).forEach(function (r) {
-      var row = document.createElement("div"), order;
-      if (r.full) { row.className = "lk-row lk-row--full"; order = [[r.full, "full"]]; }
-      else {
-        var flip = pairs++ % 2 === 1;           // alternate which side the large photo is on
-        row.className = "lk-row" + (flip ? " lk-row--flip" : "");
-        order = flip ? [[r.small, "small"], [r.large, "large"]] : [[r.large, "large"], [r.small, "small"]];
-      }
-      order.forEach(function (o) { row.appendChild(figure(o[0], o[1])); visible.push(o[0]); });
-      grid.appendChild(row);
-    });
+  }
+  function render() {
+    var list = filtered();
     document.getElementById("lkEmpty").hidden = list.length > 0;
     grid.hidden = list.length === 0;
+    grid.innerHTML = ""; drawn = 0; visible = list.slice();
+    var sizes = list.length ? plan(list) : [], i = 0;
+    lastPlan = state.tier + "|" + state.colorway + "|" + sizes.join(",");
+    sizes.forEach(function (cnt) {
+      var row = document.createElement("div"), items = list.slice(i, i + cnt), sum = 0;
+      row.className = "lk-row";
+      items.forEach(function (p) { sum += p.r; });
+      items.forEach(function (p) { row.appendChild(figure(p, p.r / sum)); });
+      grid.appendChild(row);
+      i += cnt;
+    });
   }
+  var resizeT;
+  window.addEventListener("resize", function () {   // re-split only if the new width calls for different rows
+    clearTimeout(resizeT);
+    resizeT = setTimeout(function () {
+      var list = filtered();
+      if (list.length && state.tier + "|" + state.colorway + "|" + plan(list).join(",") !== lastPlan) render();
+    }, 150);
+  });
   document.getElementById("lkReset").addEventListener("click", function () {
     state.tier = "All"; state.colorway = "All"; press(tierBox, "All"); press(swBox, "All"); render();
   });
