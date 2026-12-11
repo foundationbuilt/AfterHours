@@ -60,7 +60,6 @@
       --t-price:600 17px/1.3 var(--sans);                                    /* product prices */
       --t-body:400 16px/1.5 var(--sans);                                     /* descriptions, specs */
       --t-finance:400 15px/1.45 var(--sans);                                 /* monthly estimates */
-      --t-benefit:500 15px/1.4 var(--sans);                                  /* summary value points */
       --t-fine:400 14px/1.55 var(--sans);                                    /* notes, secondary disclosures */
       --t-ui:500 16px/1.3 var(--sans);                                       /* dropdowns, text links, row labels */
       --t-ui-sm:500 14px/1.3 var(--sans);                                    /* edit links, toggles */
@@ -188,19 +187,13 @@
     .sum-plan{display:flex;justify-content:center;padding:4px 0;}
     .sum-plan img{width:auto;height:auto;max-width:100%;max-height:170px;}   /* plan is rotated horizontal by Cloudinary (a_90) */
     .sum-plan + .lines{margin-top:16px;}
-    /* Pricing: centered stack (label, price, estimate, city note), then the checkmarks as a centered group */
-    .sum-price{margin-top:28px;text-align:center;}
-    .sum-total .total{margin-top:2px;font-variant-numeric:tabular-nums;}
-    .sum-meta .mo{margin-top:6px;}
-    .sum-meta{padding-bottom:20px;border-bottom:1px solid var(--line);}
-    .sum-meta .fine{margin-top:4px;}
-    .sum-price .vals{width:fit-content;margin:20px auto 0;padding-top:0;border-top:0;text-align:left;}
-    .sum-price .ctas{justify-content:center;margin-top:22px;}
-    .sum-price .ctas .btn{min-height:44px;padding:0 32px;}
-    .vals{margin-top:20px;padding-top:18px;border-top:1px solid var(--line);list-style:none;font:var(--t-benefit);color:var(--ink);}
-    .vals li{position:relative;padding-left:26px;}
-    .vals li + li{margin-top:10px;}
-    .vals li::before{content:"";position:absolute;left:0;top:1px;width:18px;height:18px;border-radius:50%;background:var(--sel) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23C4521E' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center/11px no-repeat;}
+    /* Total inside the itemized card: hairline, then a centered stack (label, price, estimate, city note) */
+    .sum-price{padding:20px 0 18px;border-top:1px solid var(--line);text-align:center;}
+    .sum-price .total{margin-top:2px;font-variant-numeric:tabular-nums;}
+    .sum-price .mo{margin-top:6px;}
+    .sum-price .fine{margin-top:4px;}
+    #summary .ctas{justify-content:center;margin-top:28px;}
+    #summary .ctas .btn{min-height:44px;padding:0 32px;}
 
     /* Disclosures */
     .disc{max-width:900px;margin:0 auto;padding:0 40px 56px;}
@@ -268,7 +261,8 @@
       .pbar .btn{min-height:44px;padding:0 18px;font-size:13px;}
       body{padding-bottom:calc(72px + env(safe-area-inset-bottom));}
       .sum-plan{padding:2px 0;}
-      .sum-price .ctas .btn{flex:1 1 100%;}
+      #summary .ctas{margin-top:22px;}
+      #summary .ctas .btn{flex:1 1 100%;}
       .cfg{padding:0 12px 28px;}
       .panel{border-radius:14px;}
       .colors{grid-template-columns:repeat(2,minmax(0,1fr));}
@@ -1575,21 +1569,17 @@ src="https://www.facebook.com/tr?id=1472955013947840&ev=PageView&noscript=1"
         <h2 class="h2" id="hsum">Your Pool Summary.</h2>
         <div class="sec-body">
           <div class="sum-plan"><img id="sumPlan" src="" alt="" width="940" height="400"></div>
-          <div class="lines" id="sumLines"></div>
-          <div class="sum-price">
-            <div class="sum-total"><p class="total-label">Total</p><p class="total" id="sumTotal">$45,000</p></div>
-            <div class="sum-meta">
+          <div class="lines">
+            <div id="sumLines"></div>
+            <div class="sum-price">
+              <p class="total-label">Total</p>
+              <p class="total" id="sumTotal">$45,000</p>
               <p class="mo">Est. <span id="sumMonthly">$299</span>/mo For <span class="termText">30 Years At 6.99% APR</span>. <a href="#disclosures" data-open-disc>Financing Details</a></p>
               <p class="fine" id="cityNote">Some Cities Add Required Costs. Choose Your City To Include Them.</p>
             </div>
-            <ul class="vals">
-              <li>Plans, Permits &amp; Construction Included</li>
-              <li>8-Week Construction Timeline</li>
-              <li>Premium Finishes Included</li>
-            </ul>
-            <div class="ctas">
-              <button type="button" class="btn btn--fill" id="openConsult" data-consult>Schedule A Consultation</button>
-            </div>
+          </div>
+          <div class="ctas">
+            <button type="button" class="btn btn--fill" id="openConsult" data-consult>Schedule A Consultation</button>
           </div>
         </div>
       </section>
