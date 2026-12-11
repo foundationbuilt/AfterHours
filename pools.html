@@ -87,7 +87,7 @@
     .sec + .sec{margin-top:var(--sec);padding-top:var(--sec);border-top:1px solid var(--line);}
     .eyebrow{font:var(--t-step);letter-spacing:var(--t-step-ls);color:var(--accent);}
     .h2{margin-top:6px;font:var(--t-h2);letter-spacing:var(--t-h2-ls);text-wrap:balance;}
-    #hsum{text-align:center;}
+    #hsum{text-align:center;font-size:44px;line-height:1.1;}   /* summary heading: between section headings (34) and the page headline (50) */
     .lede{margin-top:6px;font:var(--t-body);color:var(--ink-2);}
     .sec-body{margin-top:22px;}
     .group{margin:30px 0 12px;font:var(--t-category);letter-spacing:var(--t-category-ls);color:var(--ink);}
@@ -223,6 +223,7 @@
     html.lock{overflow:hidden;}
 
     @media(max-width:700px){
+      #hsum{font-size:32px;line-height:1.12;}
       :root{--pad:20px;--sec:28px;
         --t-display:700 36px/1.08 var(--brinell);
         --t-h2:600 27px/1.14 var(--brinell);
