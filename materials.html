@@ -44,26 +44,24 @@
 
     /* Spacing is measured on the visible ink: each --*-ink value is a style's own leading above its cap tops (top) or below
        its baseline (bottom), subtracted so the stated gaps are what the eye sees. */
-    :root{--bar:96px;--top:64px;--space:56px;--edge:64px;--gap-intro:24px;--gap-list:64px;--gap-cw:56px;--col-gap:56px;
+    :root{--bar:96px;--space:56px;--edge:64px;--gap-list:64px;--gap-cw:56px;--col-gap:56px;
       /* content column rules: heading row to description 20, description to specs 28, specs to link 24 */
-      --gap-desc:20px;--gap-specs:28px;--gap-link:24px;--name-size:48px;--value-size:16px;--rule:rgba(28,15,6,0.15);--price-ink-top:3px;--price-ink-bottom:5.5px;
-      --display-ink-top:6px;--display-ink-bottom:9px;--sub-ink-top:6px;--sub-ink-bottom:7px;--note-ink-top:5.2px;--note-ink-bottom:5px;
+      --gap-desc:16px;--hero-pad:64px;--sample-pad:56px;--gap-specs:28px;--gap-link:24px;--name-size:48px;--value-size:16px;--rule:rgba(28,15,6,0.15);--price-ink-top:3px;--price-ink-bottom:5.5px;
+      --display-ink-top:7px;--display-ink-bottom:8px;
       --name-ink-top:8px;--name-ink-bottom:8.8px;--desc-ink-top:7px;--desc-ink-bottom:8px;--link-ink-top:15.3px;--link-ink-bottom:16.8px;
       --section-ink-top:5px;--section-ink-bottom:8px;--body-ink-bottom:6px;
       --desc:400 16px/1.7 var(--sans);}
-    @media(max-width:1000px){:root{--col-gap:40px;}}
-    @media(max-width:768px){:root{--name-ink-top:5px;--name-ink-bottom:6.4px;--top:32px;--space:40px;--edge:48px;--gap-intro:20px;--gap-list:40px;--gap-cw:48px;--col-gap:28px;--name-size:34px;--value-size:15px;}}
-    @media(max-width:700px){:root{--display-ink-top:3px;--display-ink-bottom:6.7px;}}
+    @media(max-width:1000px){:root{--col-gap:40px;--sample-pad:40px;}}   /* smaller images: the samples sit 32-50px down */
+    @media(max-width:768px){:root{--hero-pad:40px;--sample-pad:0px;--name-ink-top:5px;--name-ink-bottom:6.4px;--space:40px;--edge:48px;--gap-list:40px;--gap-cw:48px;--col-gap:28px;--name-size:34px;--value-size:15px;}}
+    @media(max-width:700px){:root{--display-ink-top:4px;--display-ink-bottom:5.7px;}}
 
-    .cw-page{background:#F3EBE1;padding:calc(var(--bar) + var(--top) - var(--display-ink-top)) 40px calc(var(--gap-list) - var(--note-ink-bottom));}
+    .cw-page{background:#F3EBE1;padding:calc(var(--bar) + var(--hero-pad) - var(--display-ink-top)) 40px calc(var(--hero-pad) - var(--display-ink-bottom));}   /* the headline alone, the same visible space above and below */
     /* the collection: pure white edge to edge, so the boards' own white backgrounds meet the page with no frame */
     .cw-collection{background:#FFFFFF;padding:var(--gap-list) 40px var(--edge);}
     .cw-wrap{max-width:680px;margin:0 auto;}
 
     /* Introduction */
     .cw-title{font:var(--t-display);letter-spacing:var(--t-display-ls);color:var(--ink);text-align:center;text-wrap:balance;}
-    .cw-sub{margin-top:calc(var(--gap-intro) - var(--display-ink-bottom) - var(--sub-ink-top));font:var(--desc);color:var(--ink);text-align:center;text-wrap:pretty;}
-    .cw-note{margin-top:calc(12px - var(--sub-ink-bottom) - var(--note-ink-top));font:500 12px/1.5 var(--sans);letter-spacing:0.12em;text-transform:uppercase;color:var(--ink-2);text-align:center;text-wrap:balance;}
 
     /* Colorways: a horizontal catalog row each, image left (45%), content right (55%), centered against the image;
        a hairline between colorways. Side by side down to 561px; stacked on smaller phones. */
@@ -76,6 +74,8 @@
     /* Name: cap tops level with the image top (the line box starts --name-ink-top above them); Slate's premium beneath it */
     .cw-name{margin-top:calc(0px - var(--name-ink-top));font:600 var(--name-size)/1.1 var(--brinell);letter-spacing:-0.01em;color:var(--ink);}
     .cw-price{margin-top:calc(8px - var(--name-ink-bottom) - var(--price-ink-top));font:600 15px/1.3 var(--sans);letter-spacing:0.02em;color:var(--accent);}
+    /* --sample-pad: the name level with the top of the material samples in the photo, not the photo's white edge */
+    .cw-body{padding-top:var(--sample-pad);}
     .cw-desc{margin-top:calc(var(--gap-desc) - var(--name-ink-bottom) - var(--desc-ink-top));font:var(--desc);color:var(--ink);}
     .cw-price + .cw-desc{margin-top:calc(var(--gap-desc) - var(--price-ink-bottom) - var(--desc-ink-top));}
     /* Material specifications: fixed 100px label column, hairlines above, between and below, 14px row padding */
@@ -335,8 +335,6 @@ src="https://www.facebook.com/tr?id=1472955013947840&ev=PageView&noscript=1"
 <section class="cw-page" aria-labelledby="cw-title">
   <div class="cw-wrap">
     <h2 class="cw-title" id="cw-title">Six Signature Colorways.</h2>
-    <p class="cw-sub">Our current curated colorways to choose from for your project. Every material selected for quality, durability, and lasting beauty.</p>
-    <p class="cw-note">Colorways refresh annually&nbsp;&nbsp;·&nbsp; Designer series coming soon</p>
   </div>
 </section>
 
