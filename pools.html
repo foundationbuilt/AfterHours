@@ -25,6 +25,7 @@
   <meta name="twitter:description" content="Build your custom pool. Three sizes, all-in pricing, real specs. After Hours Pool Co. serves Phoenix, Scottsdale, and the Valley of the Sun.">
   <meta name="twitter:image" content="https://res.cloudinary.com/dueqxh9bo/image/upload/f_auto,q_auto/v1776539448/og-image_fgqjkp.png">
   <meta name="facebook-domain-verification" content="g802jqbjf23phbabhwm5ieop6rq2wl" />
+  <link rel="preload" href="/fonts/Brinell-ExtraBold.woff2" as="font" type="font/woff2" crossorigin/>
   <link rel="preconnect" href="https://res.cloudinary.com"/>
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
@@ -32,6 +33,13 @@
   <noscript><link href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet"/></noscript>
   <style>
     /* ===== Build & Price configurator (this page only) ===== */
+    /*
+     * Brinell. Copyright (c) 2026 by Latinotype Ltda. All rights reserved. http://www.latinotype.com/
+     * Licensed web font, vendor-supplied WOFF2/WOFF, unmodified. This page loads 600, 700 and 800 only.
+     */
+    @font-face{font-family:"Brinell";src:url("/fonts/Brinell-SemiBold.woff2") format("woff2"),url("/fonts/Brinell-SemiBold.woff") format("woff");font-weight:600;font-style:normal;font-display:swap;}
+    @font-face{font-family:"Brinell";src:url("/fonts/Brinell-Bold.woff2") format("woff2"),url("/fonts/Brinell-Bold.woff") format("woff");font-weight:700;font-style:normal;font-display:swap;}
+    @font-face{font-family:"Brinell";src:url("/fonts/Brinell-ExtraBold.woff2") format("woff2"),url("/fonts/Brinell-ExtraBold.woff") format("woff");font-weight:800;font-style:normal;font-display:swap;}
     :root{
       color-scheme:light only;
       --cream:#F3EBE1; --panel:#F9F5EF; --card:#FFFFFF; --sel:#F1E7DA;
@@ -50,7 +58,7 @@
 
     /* Intro */
     .intro{max-width:1200px;margin:0 auto;padding:136px 40px 32px;text-align:center;}
-    .intro h1{font-family:"Courier Prime",monospace;font-weight:700;font-size:44px;line-height:1.1;}
+    .intro h1{font-family:"Brinell",Georgia,serif;font-weight:800;font-size:54px;line-height:1.04;letter-spacing:-0.01em;font-synthesis:none;text-wrap:balance;}
     .intro p{margin-top:8px;font-size:16px;color:var(--muted);}
 
     /* Layout: options panel (65) + sticky summary (35) */
@@ -58,7 +66,7 @@
     .panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:var(--pad);}
     .sec + .sec{margin-top:var(--sec);padding-top:var(--sec);border-top:1px solid var(--line);}
     .eyebrow{font-size:11px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--accent);}
-    .h2{margin-top:6px;font-family:"Courier Prime",monospace;font-weight:700;font-size:32px;line-height:1.15;}
+    .h2{margin-top:6px;font-family:"Brinell",Georgia,serif;font-weight:700;font-size:34px;line-height:1.08;letter-spacing:-0.01em;font-synthesis:none;text-wrap:balance;}
     .lede{margin-top:4px;font-size:14px;color:var(--muted);}
     .sec-body{margin-top:20px;}
     .group{margin:24px 0 10px;font-size:11px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--muted);}
@@ -142,7 +150,7 @@
     .loc{scroll-margin-top:120px;padding-bottom:24px;border-bottom:1px solid var(--line);}
     .loc + .sec{margin-top:24px;}
     .city{display:flex;align-items:center;justify-content:space-between;gap:12px;}
-    .loc-h{font-family:"Courier Prime",monospace;font-weight:700;font-size:22px;line-height:1.2;}
+    .loc-h{font-family:"Brinell",Georgia,serif;font-weight:600;font-size:22px;line-height:1.15;letter-spacing:-0.005em;font-synthesis:none;}
     .city select{min-height:44px;max-width:60%;padding:0 36px 0 12px;border:1px solid var(--line);border-radius:8px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231C0F06' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") right 10px center/16px no-repeat;appearance:none;font-size:15px;cursor:pointer;}
     .total-row{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-top:20px;}
     .total-label{font-size:11px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--muted);}
@@ -204,7 +212,7 @@
     .lb p span{display:block;font-size:13px;font-weight:400;color:var(--muted);}
     .bd{width:min(720px,100%);max-width:100%;max-height:100dvh;margin:auto;border-radius:16px;background:var(--cream);}
     .bd-sum{padding:32px 32px 16px;}
-    .bd-sum h2{margin-top:4px;font-family:"Courier Prime",monospace;font-weight:700;font-size:28px;line-height:1.15;}
+    .bd-sum h2{margin-top:4px;font-family:"Brinell",Georgia,serif;font-weight:600;font-size:28px;line-height:1.1;letter-spacing:-0.01em;font-synthesis:none;}
     .bd-rows{margin-top:12px;font-size:14px;}
     .bd-rows div{display:flex;gap:8px;padding:7px 0;border-top:1px solid var(--line);}
     .bd-rows dt{min-width:84px;font-weight:600;}
@@ -227,11 +235,11 @@
     @media(max-width:700px){
       :root{--pad:20px;--sec:28px;}
       .intro{padding:120px 20px 24px;}
-      .intro h1{font-size:34px;}
+      .intro h1{font-size:36px;line-height:1.06;}
       .intro p{font-size:15px;}
       .cfg{padding:0 12px 28px;}
       .panel{border-radius:14px;}
-      .h2{font-size:26px;}
+      .h2{font-size:28px;}
       .colors{grid-template-columns:repeat(2,minmax(0,1fr));}
       .visuals,.wf-pick{grid-template-columns:minmax(0,1fr);}
       .vis .opt{flex-direction:row;align-items:stretch;}
