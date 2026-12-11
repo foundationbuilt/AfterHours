@@ -63,6 +63,15 @@
 .btn--line{background:transparent;color:var(--ink);border-color:rgba(28,15,6,0.5);}
 @media(hover:hover){.btn--fill:hover{opacity:0.88;}.btn--line:hover{border-color:var(--ink);}}
 
+/* Closing CTA band (/gallery, /materials, /our-process): one component, sand, centered heading + pill.
+   Spacing is measured on the visible ink: --cta-pad from the band's top edge to the heading's cap tops and from the
+   button to the band's bottom edge; --cta-gap from the heading's baseline to the button. */
+.cta-band{--cta-pad:64px;--cta-gap:32px;--cta-ink-top:6px;--cta-ink-bottom:8px;background:#EADFCF;padding:calc(var(--cta-pad) - var(--cta-ink-top)) 40px var(--cta-pad);text-align:center;}
+.cta-band-title{margin:0;font:var(--t-section);letter-spacing:var(--t-section-ls);color:var(--ink);text-wrap:balance;}
+.cta-band .btn{display:flex;width:fit-content;margin:calc(var(--cta-gap) - var(--cta-ink-bottom)) auto 0;}
+@media(max-width:768px){.cta-band{--cta-pad:48px;--cta-gap:24px;--cta-ink-top:5px;padding-left:20px;padding-right:20px;}}
+@media(max-width:700px){.cta-band{--cta-ink-bottom:7px;}}
+
 /* Accordion chevron */
 .chev{flex:none;width:9px;height:9px;margin-top:-4px;border-right:1.5px solid var(--ink);border-bottom:1.5px solid var(--ink);transform:rotate(45deg);transition:transform 0.2s;}
 details[open] > summary .chev{transform:rotate(-135deg);margin-top:4px;}

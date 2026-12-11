@@ -33,7 +33,7 @@
   <link rel="stylesheet" href="/css/design-system.css"/>
   <style>
     /* Colorways. Brinell faces, typography tokens, colors and .btn come from /css/design-system.css. The headline matches
-       /gallery (--t-display, centered, the same distance below the bar); the closing CTA matches the /gallery CTA. */
+       /gallery (--t-display, centered, the same distance below the bar); the closing CTA is the shared .cta-band. */
     *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
     :root{color-scheme:light only;}
     html{background:#F3EBE1!important;scroll-behavior:smooth;}
@@ -90,20 +90,15 @@
     .cw-link:hover,.cw-link:focus-visible{text-decoration:underline;text-underline-offset:4px;}
     .cw-link:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
 
-    /* Closing CTA: the /gallery CTA */
-    .cw-cta{background:#EADFCF;padding:calc(var(--space) - var(--section-ink-top)) 40px var(--edge);text-align:center;}
-    .cw-cta-title{font:var(--t-section);letter-spacing:var(--t-section-ls);color:var(--ink);text-wrap:balance;}
-    .cw-cta-sub{font:var(--t-body);color:var(--ink-2);margin:12px 0 0;text-wrap:balance;}
-    .cw-cta-btn{margin:calc(var(--space) - var(--body-ink-bottom)) 0 0;}
 
     @media(max-width:768px){
       .cw-page,.cw-collection{padding-left:20px;padding-right:20px;}
-      .cw-cta{padding-left:20px;padding-right:20px;}
     }
     @media(max-width:560px){
       :root{--gap-above:30px;--gap-below:12px;}   /* stacked: text above the divider, the next photo's own white below it */
       .cw{grid-template-columns:minmax(0,1fr);}
       .cw-img{width:min(100%,300px)!important;}   /* scaled so the white board frame never dominates a phone screen */
+      .cw-img{margin-inline:auto;transform:translateX(calc((0.5 - var(--sx)) * 100%));}   /* centered on screen by its material samples (--sx: their horizontal center in the photo) */
       .cw-body{margin-top:24px;min-height:0;justify-content:flex-start;}
     }
     @media(max-width:700px){
@@ -274,9 +269,9 @@ src="https://www.facebook.com/tr?id=1472955013947840&ev=PageView&noscript=1"
   <a class="sn-logo" href="/"><img src="https://res.cloudinary.com/dueqxh9bo/image/upload/e_trim/f_auto,q_auto,w_400/v1796851041/AFTER_HOURS_LOGO_djrqze.png" alt="After Hours Pool Co. home" width="400" height="59"></a>
   <ul class="sn-links">
     <li><a href="/pools">Price My Pool</a></li>
-    <li><a href="/gallery">Gallery</a></li>
-    <li><a href="/materials">Colorways</a></li>
     <li><a href="/our-process">Our Process</a></li>
+    <li><a href="/materials">Colorways</a></li>
+    <li><a href="/gallery">Gallery</a></li>
     <li class="sn-dd">
       <button class="sn-dd-btn" type="button" aria-expanded="false" aria-controls="snResources">Resources<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true" focusable="false"><path d="M1.5 3.5 5 7l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       <ul class="sn-dd-menu" id="snResources">
@@ -295,9 +290,9 @@ src="https://www.facebook.com/tr?id=1472955013947840&ev=PageView&noscript=1"
 <div class="sn-menu" id="snMenu" hidden>
   <ul>
     <li><a href="/pools">Price My Pool</a></li>
-    <li><a href="/gallery">Gallery</a></li>
-    <li><a href="/materials">Colorways</a></li>
     <li><a href="/our-process">Our Process</a></li>
+    <li><a href="/materials">Colorways</a></li>
+    <li><a href="/gallery">Gallery</a></li>
     <li><a href="/why-us">Why Us</a></li>
     <li><a href="/financing">Financing</a></li>
     <li><a href="/guides/cost-of-building-a-pool-in-phoenix">Guides</a></li>
@@ -345,7 +340,7 @@ src="https://www.facebook.com/tr?id=1472955013947840&ev=PageView&noscript=1"
 <section class="cw-collection" aria-label="The six colorways">
   <div class="cw-wrap cw-wrap--list">
     <div class="cw-list">
-    <article class="cw" style="--sc:.4853;--drop:.19" aria-labelledby="cw-ivory">
+    <article class="cw" style="--sc:.4853;--drop:.19;--sx:.5008" aria-labelledby="cw-ivory">
       <div class="cw-img" style="width:100%;aspect-ratio:4/3;background:#fff;overflow:hidden;"><img src="https://res.cloudinary.com/dueqxh9bo/image/upload/f_auto,q_auto/v1780158887/ivory_gx74ih.png" alt="Ivory pool finish — PebbleTec PebbleSheen colorway option from After Hours Pool Co." width="1254" height="1254" loading="lazy" style="width:100%;height:100%;object-fit:contain;display:block;background:#fff;"/></div>
       <div class="cw-body">
         <div class="cw-head"><h3 class="cw-name" id="cw-ivory">Ivory</h3></div>
@@ -357,7 +352,7 @@ src="https://www.facebook.com/tr?id=1472955013947840&ev=PageView&noscript=1"
         </dl>
       </div>
     </article>
-    <article class="cw" style="--sc:.4919;--drop:0" aria-labelledby="cw-sand">
+    <article class="cw" style="--sc:.4919;--drop:0;--sx:.5058" aria-labelledby="cw-sand">
       <div class="cw-img" style="width:100%;aspect-ratio:4/3;background:#fff;overflow:hidden;"><img src="https://res.cloudinary.com/dueqxh9bo/image/upload/f_auto,q_auto/v1780158887/sand_fbd6s2.png" alt="Sand pool finish — PebbleTec PebbleSheen colorway option from After Hours Pool Co." width="1254" height="1254" loading="lazy" style="width:100%;height:100%;object-fit:contain;display:block;"></div>
       <div class="cw-body">
         <div class="cw-head"><h3 class="cw-name" id="cw-sand">Sand</h3></div>
@@ -370,7 +365,7 @@ src="https://www.facebook.com/tr?id=1472955013947840&ev=PageView&noscript=1"
         <a class="cw-link" href="/gallery?colorway=sand">Explore Sand Pools &rarr;</a>
       </div>
     </article>
-    <article class="cw" style="--sc:.4761;--drop:.19" aria-labelledby="cw-agave">
+    <article class="cw" style="--sc:.4761;--drop:.19;--sx:.5001" aria-labelledby="cw-agave">
       <div class="cw-img" style="width:100%;aspect-ratio:4/3;overflow:hidden;"><img src="https://res.cloudinary.com/dueqxh9bo/image/upload/f_auto,q_auto/v1780158887/agave_ot0nky.png" alt="Agave pool finish — PebbleTec PebbleSheen colorway option from After Hours Pool Co." width="1254" height="1254" loading="lazy" style="width:100%;height:100%;object-fit:contain;display:block;"/></div>
       <div class="cw-body">
         <div class="cw-head"><h3 class="cw-name" id="cw-agave">Agave</h3></div>
@@ -383,7 +378,7 @@ src="https://www.facebook.com/tr?id=1472955013947840&ev=PageView&noscript=1"
         <a class="cw-link" href="/gallery?colorway=agave">Explore Agave Pools &rarr;</a>
       </div>
     </article>
-    <article class="cw" style="--sc:.5079;--drop:0" aria-labelledby="cw-clementine">
+    <article class="cw" style="--sc:.5079;--drop:0;--sx:.5178" aria-labelledby="cw-clementine">
       <div class="cw-img" style="width:100%;aspect-ratio:4/3;overflow:hidden;"><img src="https://res.cloudinary.com/dueqxh9bo/image/upload/f_auto,q_auto/v1780158887/clementine_fq4z7k.png" alt="Clementine pool finish — PebbleTec PebbleSheen colorway option from After Hours Pool Co." width="1254" height="1254" loading="lazy" style="width:100%;height:100%;object-fit:contain;display:block;"/></div>
       <div class="cw-body">
         <div class="cw-head"><h3 class="cw-name" id="cw-clementine">Clementine</h3></div>
@@ -395,7 +390,7 @@ src="https://www.facebook.com/tr?id=1472955013947840&ev=PageView&noscript=1"
         </dl>
       </div>
     </article>
-    <article class="cw" style="--sc:.4919;--drop:.19" aria-labelledby="cw-sky-blue">
+    <article class="cw" style="--sc:.4919;--drop:.19;--sx:.509" aria-labelledby="cw-sky-blue">
       <div class="cw-img" style="width:100%;aspect-ratio:4/3;overflow:hidden;"><img src="https://res.cloudinary.com/dueqxh9bo/image/upload/f_auto,q_auto/v1780158887/sky_blue_iwpq3e.png" alt="Sky Blue pool finish — PebbleTec PebbleSheen colorway option from After Hours Pool Co." width="1254" height="1254" loading="lazy" style="width:100%;height:100%;object-fit:contain;display:block;"/></div>
       <div class="cw-body">
         <div class="cw-head"><h3 class="cw-name" id="cw-sky-blue">Sky Blue</h3></div>
@@ -408,7 +403,7 @@ src="https://www.facebook.com/tr?id=1472955013947840&ev=PageView&noscript=1"
         <a class="cw-link" href="/gallery?colorway=sky-blue">Explore Sky Blue Pools &rarr;</a>
       </div>
     </article>
-    <article class="cw" style="--sc:.4868;--drop:0" aria-labelledby="cw-slate">
+    <article class="cw" style="--sc:.4868;--drop:0;--sx:.5042" aria-labelledby="cw-slate">
       <div class="cw-img" style="width:100%;aspect-ratio:4/3;overflow:hidden;"><img src="https://res.cloudinary.com/dueqxh9bo/image/upload/f_auto,q_auto/v1780158887/slate_vdqcjo.png" alt="Slate pool finish — PebbleTec PebbleSheen colorway option from After Hours Pool Co." width="1254" height="1254" loading="lazy" style="width:100%;height:100%;object-fit:contain;display:block;"/></div>
       <div class="cw-body">
         <div class="cw-head"><h3 class="cw-name" id="cw-slate">Slate</h3><p class="cw-price">+$5,000</p></div>
@@ -425,10 +420,9 @@ src="https://www.facebook.com/tr?id=1472955013947840&ev=PageView&noscript=1"
 </section>
 
 <!-- CLOSING CTA -->
-<section class="cw-cta" aria-labelledby="cw-cta-title">
-  <h2 class="cw-cta-title" id="cw-cta-title">Make It Yours.</h2>
-  <p class="cw-cta-sub">Choose Your Pool, Find Your Colorway And Bring It All Together.</p>
-  <p class="cw-cta-btn"><a class="btn btn--fill" href="/pools">Price My Pool</a></p>
+<section class="cta-band" aria-labelledby="cw-cta-title">
+  <h2 class="cta-band-title" id="cw-cta-title">Make It Yours.</h2>
+  <a class="btn btn--fill" href="/pools">Price My Pool</a>
 </section>
 </main>
 

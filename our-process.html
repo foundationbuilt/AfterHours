@@ -70,10 +70,6 @@
     .op-rule{border:0;height:1px;background:rgba(28,15,6,0.16);margin:40px 0 0;}
     .op-body .op-take{font:500 24px/1.3 var(--brinell);letter-spacing:-0.005em;color:var(--accent);margin-top:28px;text-wrap:balance;}
 
-    /* CTA */
-    .op-cta{padding:calc(var(--pad) - var(--h-ink-top)) 40px var(--pad);background:#1C0F06;text-align:center;}
-    .op-cta h3{font:var(--t-h2);letter-spacing:var(--t-h2-ls);color:#F3EBE1;}
-    .op-cta .btn{margin-top:32px;}
 
     @media(max-width:1100px){
       .op-grid{column-gap:48px;}
@@ -88,8 +84,6 @@
       .op-body{margin-top:24px;max-width:none;}
       .op-rule{margin-top:32px;}
       .op-body .op-take{font-size:20px;margin-top:20px;}
-      .op-cta{padding-left:20px;padding-right:20px;}
-      .op-cta .btn{margin-top:24px;}
     }
   </style>
   <script type="application/ld+json">
@@ -256,9 +250,9 @@ src="https://www.facebook.com/tr?id=1472955013947840&ev=PageView&noscript=1"
   <a class="sn-logo" href="/"><img src="https://res.cloudinary.com/dueqxh9bo/image/upload/e_trim/f_auto,q_auto,w_400/v1796851041/AFTER_HOURS_LOGO_djrqze.png" alt="After Hours Pool Co. home" width="400" height="59"></a>
   <ul class="sn-links">
     <li><a href="/pools">Price My Pool</a></li>
-    <li><a href="/gallery">Gallery</a></li>
-    <li><a href="/materials">Colorways</a></li>
     <li><a href="/our-process">Our Process</a></li>
+    <li><a href="/materials">Colorways</a></li>
+    <li><a href="/gallery">Gallery</a></li>
     <li class="sn-dd">
       <button class="sn-dd-btn" type="button" aria-expanded="false" aria-controls="snResources">Resources<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true" focusable="false"><path d="M1.5 3.5 5 7l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       <ul class="sn-dd-menu" id="snResources">
@@ -277,9 +271,9 @@ src="https://www.facebook.com/tr?id=1472955013947840&ev=PageView&noscript=1"
 <div class="sn-menu" id="snMenu" hidden>
   <ul>
     <li><a href="/pools">Price My Pool</a></li>
-    <li><a href="/gallery">Gallery</a></li>
-    <li><a href="/materials">Colorways</a></li>
     <li><a href="/our-process">Our Process</a></li>
+    <li><a href="/materials">Colorways</a></li>
+    <li><a href="/gallery">Gallery</a></li>
     <li><a href="/why-us">Why Us</a></li>
     <li><a href="/financing">Financing</a></li>
     <li><a href="/guides/cost-of-building-a-pool-in-phoenix">Guides</a></li>
@@ -324,7 +318,7 @@ src="https://www.facebook.com/tr?id=1472955013947840&ev=PageView&noscript=1"
 </section>
 
 <!-- SECTION 1 -->
-<section class="op-sec op-sec--sand" aria-labelledby="op-h1">
+<section class="op-sec" aria-labelledby="op-h1">
   <div class="op-grid">
     <div class="op-head">
       <p class="op-label"><span class="op-num">01</span><span>The Model</span></p>
@@ -341,7 +335,7 @@ src="https://www.facebook.com/tr?id=1472955013947840&ev=PageView&noscript=1"
   </div>
 </section>
 <!-- SECTION 2 -->
-<section class="op-sec" aria-labelledby="op-h2">
+<section class="op-sec op-sec--sand" aria-labelledby="op-h2">
   <div class="op-grid">
     <div class="op-head">
       <p class="op-label"><span class="op-num">02</span><span>The Materials</span></p>
@@ -358,7 +352,7 @@ src="https://www.facebook.com/tr?id=1472955013947840&ev=PageView&noscript=1"
   </div>
 </section>
 <!-- SECTION 3 -->
-<section class="op-sec op-sec--sand" aria-labelledby="op-h3">
+<section class="op-sec" aria-labelledby="op-h3">
   <div class="op-grid">
     <div class="op-head">
       <p class="op-label"><span class="op-num">03</span><span>The Scope</span></p>
@@ -376,8 +370,8 @@ src="https://www.facebook.com/tr?id=1472955013947840&ev=PageView&noscript=1"
 </section>
 
 <!-- CTA -->
-<section class="op-cta">
-  <h3>Ready to Get Started?</h3>
+<section class="cta-band">
+  <h2 class="cta-band-title">Ready to Get Started?</h2>
   <a href="/pools" class="btn btn--fill">Price My Pool</a>
 </section>
 </main>
