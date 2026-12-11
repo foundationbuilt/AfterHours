@@ -1809,15 +1809,9 @@ function shareURL() {
 (function () {
   var dlg = document.getElementById("consult"), frame = document.getElementById("inline-PKeez48ok6Ki1Kp2zDhC"), opener = null;
   var FORM = "https://api.leadconnectorhq.com/widget/form/PKeez48ok6Ki1Kp2zDhC";
-  // "Your Pool of Choice" dropdown: GHL query key (the trailing ? is part of it) and its option values. GHL can't be read
-  // from this page and doesn't match partial values: it shows and submits exactly the text sent, so these must equal the
-  // options as written in GHL (update them together; the ($/m) figures there still predate the 7% / 15-year estimates).
+  // "Your Pool of Choice" dropdown: GHL query key (the trailing ? is part of it). GHL shows and submits exactly the text
+  // sent, and its options are the bare pool names ("Private", "Social", "Gathering"), so the tier name is sent as is.
   var POOL_KEY = "what_pool_option_are_you_interested_in?";
-  var POOL_OPTION = {
-    private:   "Private (10' x 18') $45,000 ($299/m)",
-    social:    "Social (12' x 24') $52,500 ($349/m)",
-    gathering: "Gathering (14' x 28') $60,000 ($399/m)"
-  };
   function open(e) {
     opener = e && e.currentTarget;
     var t = TIERS[state.tier], p = palette(), adds = chosenAddons().map(addonLabel), tot = total();
@@ -1834,7 +1828,7 @@ function shareURL() {
       "• Estimated Price: " + money(tot) + "\n" +
       "• Saved Build: " + shareURL();
     frame.src = FORM + "?notes=" + encodeURIComponent(notes) +   // V2 form: "Anything Else We Should Know?" is the Notes field (contact.notes), query key "notes"
-      "&" + encodeURIComponent(POOL_KEY) + "=" + encodeURIComponent(POOL_OPTION[state.tier]);   // pre-selects "Your Pool of Choice"
+      "&" + encodeURIComponent(POOL_KEY) + "=" + encodeURIComponent(TIERS[state.tier].name);   // pre-selects "Your Pool of Choice"
     document.documentElement.classList.add("lock");
     dlg.showModal();
     document.getElementById("bdTitle").focus();

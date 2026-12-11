@@ -33,9 +33,9 @@
   <noscript><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"/></noscript>
   <link rel="stylesheet" href="/css/design-system.css?v=20261211b"/>
   <style>
-    /* Financing: the headline alone on cream; a white section with the heading, the four benefits, the payment calculator
-       and its qualification; then the background and disclosures. Brinell faces, tokens, colors and .btn come from
-       /css/design-system.css; tiers, the application link and the illustrative APR/term from /js/site-data.js. */
+    /* Financing: the headline alone on cream, then one sand container holding the introduction, the four benefits, the
+       payment estimator, the closing call to action and the disclosures, all on the same edges. Brinell faces, tokens and
+       .btn come from /css/design-system.css; tiers, the application link and the illustrative APR/term from /js/site-data.js. */
     *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
     :root{color-scheme:light only;}
     html{background:#F3EBE1!important;scroll-behavior:smooth;}
@@ -45,101 +45,122 @@
     .topbar span{font-family:"DM Sans",sans-serif!important;font-size:11px;letter-spacing:0.22em;text-transform:uppercase;color:#F3EBE1;font-weight:400;}
     .fn-sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;}
 
-    /* Rhythm on the visible ink: --fn-pad from a section's edge to its first cap tops and from its last line to its edge.
-       Each --*-top / --*-bottom is a style's leading above its cap tops / below its baseline. */
-    :root{--bar:96px;--fn-pad:64px;--rule:rgba(28,15,6,0.15);--body:400 17px/1.7 var(--sans);
-      --display-top:7px;--display-bottom:8px;--sect-top:6px;--sect-bottom:8.4px;--p-top:8px;--p-bottom:8.9px;--small-bottom:6.8px;--small-top:5px;}
-    @media(max-width:768px){:root{--fn-pad:40px;--body:400 16px/1.7 var(--sans);--p-top:7px;--p-bottom:8.2px;--small-bottom:6.8px;}}
+    /* Spacing is set on the visible ink: each --*-top / --*-bottom is a style's leading above its cap tops / below its baseline. */
+    :root{--bar:96px;--hero-pad:80px;--box-pad:32px;--rule:rgba(28,15,6,0.14);--line:rgba(28,15,6,0.2);
+      --display-top:7px;--display-bottom:8px;--sect-top:6px;--sect-bottom:8.4px;--lead-top:7px;--lead-bottom:9.7px;--disc-end:32px;--small-top:5px;--small-bottom:6.8px;}
+    @media(max-width:768px){:root{--hero-pad:48px;--box-pad:20px;--lead-top:6px;--lead-bottom:8.4px;--disc-end:28px;}}
     @media(max-width:700px){:root{--display-top:4px;--display-bottom:5.7px;--sect-top:5px;--sect-bottom:6.8px;}}
 
-    /* Headline alone, as the Colorways hero */
-    .fn-hero{padding:calc(var(--bar) + var(--fn-pad) - var(--display-top)) 40px calc(var(--fn-pad) - var(--display-bottom));text-align:center;}
+    .fn-hero{padding:calc(var(--bar) + var(--hero-pad) - var(--display-top)) 40px calc(var(--hero-pad) - var(--display-bottom));text-align:center;}
     .fn-title{font:var(--t-display);letter-spacing:var(--t-display-ls);color:#1C0F06;text-wrap:balance;}
     @media(max-width:700px){.fn-title{font-size:min(37px,calc((100vw - 40px) / 6.4));line-height:1.02;}}
 
-    /* Financing section */
-    .fn-main{background:#FFFFFF;padding:calc(var(--fn-pad) - var(--sect-top)) 40px calc(var(--fn-pad) - 6.8px);}
-    .fn-wrap{max-width:1120px;margin:0 auto;}
-    .fn-heading{font:var(--t-section);letter-spacing:var(--t-section-ls);color:#1C0F06;text-align:center;text-wrap:balance;}
-    .fn-ben-heads{list-style:none;display:flex;justify-content:center;flex-wrap:wrap;margin-top:calc(24px - var(--sect-bottom));}
-    .fn-ben-heads li{padding:0 20px;font:600 15px/1.4 var(--sans);color:#1C0F06;white-space:nowrap;}
-    .fn-ben-heads li + li{border-left:1px solid var(--rule);}
+    /* The financing container */
+    .fn-box{max-width:1160px;margin:0 auto 96px;padding:var(--box-pad);background:#EADFCF;border-radius:24px;}
+    .fn-wrapper{padding:0 40px;}
 
-    /* Calculator: one rectangle, sand inputs beside dark brown results, equal height, nothing moves */
-    .fn-calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);margin-top:40px;border-radius:16px;overflow:hidden;}
-    .fn-inputs{background:#EADFCF;padding:32px;}
-    .fn-field + .fn-field{margin-top:24px;}
+    /* Introduction */
+    .fn-intro{padding:calc(32px - var(--sect-top)) 0 0;text-align:center;}
+    .fn-heading{font:var(--t-section);letter-spacing:var(--t-section-ls);color:#1C0F06;text-wrap:balance;}
+    .fn-lead{max-width:640px;margin:calc(20px - var(--sect-bottom) - var(--lead-top)) auto 0;font:400 18px/1.65 var(--sans);color:var(--ink-2);text-wrap:pretty;}
+
+    /* Benefits */
+    .fn-bens{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:calc(48px - var(--lead-bottom));border-top:1px solid var(--line);border-bottom:1px solid var(--line);}
+    .fn-ben{padding:28px 24px 30px;}
+    .fn-ben + .fn-ben{border-left:1px solid var(--line);}
+    .fn-ben:first-child{padding-left:8px;} .fn-ben:last-child{padding-right:8px;}
+    .fn-ben h3{font:600 20px/1.3 var(--sans);letter-spacing:-0.005em;color:#1C0F06;}
+    .fn-ben p{margin-top:10px;font:400 15.5px/1.6 var(--sans);color:var(--ink-2);}
+
+    /* Payment estimator: cream inputs beside dark brown results, one rectangle, equal heights, nothing moves */
+    .fn-calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);margin-top:48px;border-radius:16px;overflow:hidden;}
+    .fn-inputs{background:#F3EBE1;padding:36px 40px 40px;}
+    .fn-calc-title{font:600 38px/1.1 var(--sans);letter-spacing:-0.02em;color:#1C0F06;}
+    .fn-field{margin-top:24px;}
+    .fn-calc-title + .fn-field{margin-top:28px;}
     .fn-fs{border:0;min-width:0;margin:0;padding:0;}
     .fn-fs legend{padding:0;}
     .fn-label-row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;}
     .fn-label{display:block;font:600 15px/1.3 var(--sans);color:#1C0F06;}
     .fn-label .fn-tag{font-weight:400;color:var(--ink-2);}
-    .fn-hint{margin-top:4px;font:400 14px/1.5 var(--sans);color:var(--ink-2);}
-    .fn-ticks--amt{margin-left:176px;}
     .fn-value{min-width:5.5em;text-align:right;font:600 15px/1.3 var(--sans);color:#C4521E;font-variant-numeric:tabular-nums;white-space:nowrap;}
+    .fn-hint{margin-top:4px;font:400 14px/1.5 var(--sans);color:var(--ink-2);}
     .fn-seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px;}
-    .fn-opt{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:52px;padding:8px 4px;border:1px solid rgba(28,15,6,0.18);border-radius:10px;background:#FFFFFF;cursor:pointer;text-align:center;}
+    .fn-opt{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:56px;padding:8px 4px;border:1px solid var(--line);border-radius:10px;background:transparent;cursor:pointer;text-align:center;}
     .fn-opt input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer;}
     .fn-opt-name{font:600 15px/1.3 var(--sans);color:#1C0F06;}
     .fn-opt-sub{font:400 14px/1.3 var(--sans);color:var(--ink-2);font-variant-numeric:tabular-nums;}
     .fn-opt:hover{border-color:rgba(28,15,6,0.45);}
-    .fn-opt:has(input:checked){border-color:#C4521E;box-shadow:inset 0 0 0 1px #C4521E;}
+    .fn-opt:has(input:checked){border-color:#C4521E;box-shadow:inset 0 0 0 1px #C4521E;background:rgba(196,82,30,0.06);}
     .fn-opt:has(input:checked) .fn-opt-name{color:#C4521E;}
     .fn-opt:has(input:focus-visible){outline:2px solid #C4521E;outline-offset:2px;}
-    .fn-money{display:flex;align-items:center;gap:6px;margin-top:10px;height:48px;padding:0 14px;border:1px solid rgba(28,15,6,0.18);border-radius:10px;background:#FFFFFF;}
+    .fn-money{display:flex;align-items:center;gap:6px;height:48px;padding:0 14px;border:1px solid var(--line);border-radius:10px;background:transparent;}
     .fn-money:focus-within{border-color:#C4521E;box-shadow:inset 0 0 0 1px #C4521E;}
     .fn-money span{font:600 18px/1 var(--sans);color:var(--ink-2);}
     .fn-money input{flex:1;min-width:0;height:100%;border:0;outline:0;background:none;font:600 18px/1 var(--sans);color:#1C0F06;font-variant-numeric:tabular-nums;}
     .fn-money:has(input[aria-invalid="true"]){border-color:#B42318;box-shadow:inset 0 0 0 1px #B42318;}
     .fn-row{display:flex;align-items:center;gap:16px;margin-top:10px;}
-    .fn-row .fn-money{margin-top:0;flex:none;}
-    .fn-money--amt{width:160px;} .fn-money--apr{width:104px;}
-    .fn-range{display:block;flex:1;min-width:0;width:100%;height:28px;accent-color:#C4521E;cursor:pointer;}
+    .fn-row .fn-money{flex:none;}
+    .fn-money--amt{width:168px;} .fn-money--apr{width:104px;}
+    .fn-range{display:block;flex:1;min-width:0;width:100%;height:28px;accent-color:#C4521E;cursor:pointer;background:transparent;}
     .fn-range:focus-visible{outline:2px solid #C4521E;outline-offset:3px;border-radius:4px;}
     .fn-ticks{display:flex;justify-content:space-between;margin-top:2px;padding:0 2px;font:400 13px/1.3 var(--sans);color:var(--ink-2);font-variant-numeric:tabular-nums;}
+    .fn-ticks--amt{margin-left:184px;}
 
-    .fn-results{display:flex;flex-direction:column;justify-content:center;background:#1C0F06;color:#F3EBE1;padding:32px 40px;}
-    .fn-res-label{font:500 15px/1.3 var(--sans);color:rgba(243,235,225,0.75);}
-    .fn-res-pay{margin-top:8px;font:600 60px/1 var(--sans);letter-spacing:-0.02em;color:#F3EBE1;font-variant-numeric:tabular-nums;white-space:nowrap;}
-    .fn-res-pay small{font:500 20px/1 var(--sans);letter-spacing:0;color:rgba(243,235,225,0.75);}
-    .fn-res-basis{min-height:3em;margin-top:10px;font:400 14px/1.5 var(--sans);color:rgba(243,235,225,0.75);}   /* two lines reserved: never shifts the panel */
-    .fn-res-rows{margin-top:16px;}
-    .fn-res-row{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:6px 0;}
-    .fn-res-row dt{font:400 15px/1.4 var(--sans);color:rgba(243,235,225,0.75);}
-    .fn-res-row dd{font:600 18px/1.4 var(--sans);color:#F3EBE1;font-variant-numeric:tabular-nums;}
-    .fn-res-cta{margin-top:24px;}
-    .fn-res-cta .btn{width:100%;}
-    .fn-res-note{margin-top:10px;font:400 13px/1.5 var(--sans);color:rgba(243,235,225,0.7);text-align:center;}
-    .btn:focus-visible{outline:2px solid #F3EBE1;outline-offset:3px;}
-    .fn-qual{max-width:760px;margin:calc(20px - var(--small-top)) auto 0;font:400 13px/1.6 var(--sans);color:var(--ink-2);text-align:center;}
+    .fn-results{display:flex;flex-direction:column;justify-content:center;background:#1C0F06;color:#F3EBE1;padding:40px 48px;}
+    .fn-res-label{font:500 14px/1.3 var(--sans);letter-spacing:0.01em;color:rgba(243,235,225,0.66);}
+    .fn-res-pay{margin-top:10px;font:500 72px/1 var(--sans);letter-spacing:-0.03em;color:#F3EBE1;font-variant-numeric:tabular-nums;white-space:nowrap;}
+    .fn-res-pay small{margin-left:4px;font:400 20px/1 var(--sans);letter-spacing:0;color:rgba(243,235,225,0.66);}
+    .fn-res-basis{min-height:3em;margin-top:14px;font:400 14px/1.5 var(--sans);color:rgba(243,235,225,0.72);}   /* two lines reserved: never shifts the panel */
+    .fn-res-rows{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:24px;padding-top:24px;border-top:1px solid rgba(243,235,225,0.18);}
+    .fn-res-row dt{font:500 14px/1.3 var(--sans);color:rgba(243,235,225,0.66);}
+    .fn-res-row dd{margin-top:6px;font:500 24px/1.2 var(--sans);color:#F3EBE1;font-variant-numeric:tabular-nums;}
+    .fn-qual{max-width:820px;margin:calc(20px - var(--small-top)) auto 0;font:400 13px/1.6 var(--sans);color:var(--ink-2);text-align:center;}
+    .fn-qual + .fn-qual{margin-top:8px;}
+    .fn-qual a,.fn-cta-links a.fn-link{color:#C4521E;text-decoration:underline;text-underline-offset:3px;}
 
-    /* Background and disclosures */
-    .fn-more{padding:calc(var(--fn-pad) - var(--p-top)) 40px calc(var(--fn-pad) - var(--small-bottom));}
-    .fn-col{max-width:720px;margin:0 auto;}
-    .fn-col > p{font:var(--body);color:#1C0F06;}
-    .fn-col > p + p{margin-top:16px;}
-    .fn-ben-desc{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 32px;margin-top:32px;padding-top:28px;border-top:1px solid var(--rule);}
-    .fn-ben-desc li{font:400 15px/1.6 var(--sans);color:var(--ink-2);}
-    .fn-col > .fn-guide{margin-top:28px;font:400 15px/1.6 var(--sans);color:var(--ink-2);}
-    .fn-guide a{color:#C4521E;text-decoration:underline;text-underline-offset:3px;}
-    .fn-col > .fn-disc{margin-top:28px;padding-top:24px;border-top:1px solid var(--rule);font:400 13px/1.6 var(--sans);color:var(--ink-2);}
+    /* Closing call to action */
+    .fn-cta{margin-top:calc(40px - var(--small-bottom));padding:calc(64px - var(--sect-top)) 40px calc(64px - 7px);background:#F3EBE1;border-radius:16px;text-align:center;}
+    .fn-cta .fn-lead{margin-top:calc(20px - var(--sect-bottom) - var(--lead-top));}
+    .fn-cta .btn{margin-top:calc(32px - var(--lead-bottom));}
+    .fn-cta-note{max-width:560px;margin:24px auto 0;font:400 15px/1.6 var(--sans);color:var(--ink-2);}
+    .fn-cta-links{margin-top:8px;font:600 15px/1.6 var(--sans);}
+    .btn:focus-visible,.fn-link:focus-visible,.fn-qual a:focus-visible{outline:2px solid #C4521E;outline-offset:3px;}
 
-    @media(max-width:1000px){
-      .fn-results{padding:32px;}
-      .fn-res-pay{font-size:52px;}
+    .fn-disc{max-width:860px;margin:calc(32px - var(--small-top)) auto 0;padding-bottom:calc(var(--disc-end) - var(--small-bottom));font:400 13px/1.6 var(--sans);color:var(--ink-2);text-align:center;}
+
+    @media(max-width:1100px){
+      .fn-box{margin-left:24px;margin-right:24px;}
+      .fn-results{padding:36px 40px;}
+      .fn-res-pay{font-size:64px;}
+      .fn-ben{padding-left:20px;padding-right:20px;}
+    }
+    @media(max-width:900px){
+      .fn-bens{grid-template-columns:repeat(2,minmax(0,1fr));}
+      .fn-ben:nth-child(3){border-left:0;}
+      .fn-ben:nth-child(n+3){border-top:1px solid var(--line);}
+      .fn-ben:first-child,.fn-ben:nth-child(3){padding-left:8px;}
     }
     @media(max-width:768px){
-      .fn-hero,.fn-main,.fn-more{padding-left:20px;padding-right:20px;}
-      .fn-ben-heads{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 0;}
-      .fn-ben-heads li{padding:0 12px;text-align:center;white-space:normal;font-size:14px;}
-      .fn-ben-heads li + li{border-left:0;}
-      .fn-ben-heads li:nth-child(even){border-left:1px solid var(--rule);}
+      .fn-hero{padding-left:20px;padding-right:20px;}
+      .fn-box{margin:0 12px 48px;border-radius:18px;}
+      .fn-intro{padding-top:calc(28px - var(--sect-top));}
+      .fn-lead{font-size:16px;}
+      .fn-bens{margin-top:calc(32px - var(--lead-bottom));}
+      .fn-ben{padding:20px 12px 22px;}
+      .fn-ben:first-child,.fn-ben:nth-child(3){padding-left:0;}
+      .fn-ben:nth-child(even){padding-right:0;}
+      .fn-ben h3{font-size:17px;}
+      .fn-ben p{font-size:15px;}
       .fn-calc{grid-template-columns:minmax(0,1fr);margin-top:32px;border-radius:14px;}
       .fn-inputs,.fn-results{padding:24px 20px;}
-      .fn-res-pay{font-size:48px;}
+      .fn-calc-title{font-size:30px;}
+      .fn-res-pay{font-size:56px;}
+      .fn-res-rows{gap:16px;}
+      .fn-res-row dd{font-size:20px;}
       .fn-money--amt{width:136px;} .fn-money--apr{width:92px;}
       .fn-ticks--amt{margin-left:152px;}
-      .fn-ben-desc{grid-template-columns:minmax(0,1fr);}
+      .fn-cta{margin-top:calc(32px - var(--small-bottom));padding:calc(40px - var(--sect-top)) 20px calc(40px - 7px);}
     }
   </style>
   <script type="application/ld+json">
@@ -371,84 +392,79 @@ src="https://www.facebook.com/tr?id=1472955013947840&ev=PageView&noscript=1"
   <h1 class="fn-title">We Want to Get You in the Water.</h1>
 </section>
 
-<section class="fn-main" aria-labelledby="fn-heading">
-  <div class="fn-wrap">
+<div class="fn-box">
+  <section class="fn-intro" aria-labelledby="fn-heading">
     <h2 class="fn-heading" id="fn-heading">Build Now. Pay Monthly.</h2>
-    <ul class="fn-ben-heads" aria-label="Financing benefits">
-      <li>Flexible Monthly Payments</li>
-      <li>Terms Up to 30 Years</li>
-      <li>Competitive Interest Rates</li>
-      <li>Simple Application Process</li>
-    </ul>
+    <p class="fn-lead">That's why we've partnered with Lyon Financial, a lender that specializes in pool financing, to help make your build as accessible as possible.</p>
+  </section>
 
-    <form class="fn-calc" id="fnCalc" novalidate onsubmit="return false;" aria-label="Monthly payment calculator">
-      <div class="fn-inputs">
-        <div class="fn-field"><fieldset class="fn-fs">
-          <legend class="fn-label">Pool</legend>
-          <div class="fn-seg" id="fnPools"></div>
-        </fieldset></div>
+  <ul class="fn-bens" aria-label="Financing benefits">
+    <li class="fn-ben"><h3>Flexible Monthly Payments</h3><p>Break your build into manageable monthly payments that fit your budget.</p></li>
+    <li class="fn-ben"><h3>Terms Up to 30 Years</h3><p>Flexible loan terms so you can choose what works best for your situation.</p></li>
+    <li class="fn-ben"><h3>Competitive Interest Rates</h3><p>Competitive rates through a lender that specializes specifically in pool financing.</p></li>
+    <li class="fn-ben"><h3>Simple Application Process</h3><p>A simple, straightforward process. Get pre-approved and lock in your build date.</p></li>
+  </ul>
 
-        <div class="fn-field">
-          <label class="fn-label" for="fnAmount">Financed amount</label>
-          <p class="fn-hint" id="fnAmountHint">Starts at your pool's price. Adjust it for upgrades or a down payment.</p>
-          <div class="fn-row">
-            <div class="fn-money fn-money--amt"><span aria-hidden="true">$</span><input id="fnAmount" type="text" inputmode="numeric" autocomplete="off" aria-describedby="fnAmountHint fnAmountErr"></div>
-            <input class="fn-range" id="fnAmountRange" type="range" min="10000" max="150000" step="500" aria-label="Financed amount slider">
-          </div>
-          <div class="fn-ticks fn-ticks--amt" aria-hidden="true"><span>$10,000</span><span>$150,000</span></div>
-          <p class="fn-sr" id="fnAmountErr"></p>
+  <form class="fn-calc" id="fnCalc" novalidate onsubmit="return false;" aria-labelledby="fnCalcTitle">
+    <div class="fn-inputs">
+      <h3 class="fn-calc-title" id="fnCalcTitle">Payment Estimator</h3>
+      <div class="fn-field"><fieldset class="fn-fs">
+        <legend class="fn-label">Pool</legend>
+        <div class="fn-seg" id="fnPools"></div>
+      </fieldset></div>
+
+      <div class="fn-field">
+        <label class="fn-label" for="fnAmount">Financed Amount</label>
+        <p class="fn-hint" id="fnAmountHint">Starts at your pool's price. Adjust it for upgrades or a down payment.</p>
+        <div class="fn-row">
+          <div class="fn-money fn-money--amt"><span aria-hidden="true">$</span><input id="fnAmount" type="text" inputmode="numeric" autocomplete="off" aria-describedby="fnAmountHint fnAmountErr"></div>
+          <input class="fn-range" id="fnAmountRange" type="range" min="10000" max="150000" step="500" aria-label="Financed amount slider">
         </div>
-
-        <div class="fn-field">
-          <div class="fn-label-row"><label class="fn-label" for="fnTerm">Loan term <span class="fn-tag">(illustrative)</span></label><span class="fn-value" id="fnTermOut" aria-hidden="true"></span></div>
-          <input class="fn-range" id="fnTerm" type="range" min="10" max="30" step="5" style="margin-top:6px">
-          <div class="fn-ticks" aria-hidden="true"><span>10</span><span>15</span><span>20</span><span>25</span><span>30 yrs</span></div>
-        </div>
-
-        <div class="fn-field">
-          <label class="fn-label" for="fnApr">APR <span class="fn-tag">(illustrative)</span></label>
-          <p class="fn-hint" id="fnAprHint">For illustration only, not an available or advertised rate. Your actual rate is set by the lender.</p>
-          <div class="fn-row">
-            <div class="fn-money fn-money--apr"><input id="fnApr" type="text" inputmode="decimal" autocomplete="off" aria-describedby="fnAprHint fnAprErr"><span aria-hidden="true">%</span></div>
-            <input class="fn-range" id="fnAprRange" type="range" min="0" max="20" step="0.25" aria-label="APR slider">
-          </div>
-          <p class="fn-sr" id="fnAprErr"></p>
-        </div>
+        <div class="fn-ticks fn-ticks--amt" aria-hidden="true"><span>$10,000</span><span>$150,000</span></div>
+        <p class="fn-sr" id="fnAmountErr"></p>
       </div>
 
-      <div class="fn-results">
-        <p class="fn-res-label">Estimated monthly payment</p>
-        <p class="fn-res-pay"><span id="fnPay">—</span><small>/mo</small></p>
-        <p class="fn-res-basis" id="fnBasis"></p>
-        <dl class="fn-res-rows">
-          <div class="fn-res-row"><dt>Total interest</dt><dd id="fnInterest">—</dd></div>
-          <div class="fn-res-row"><dt>Total repayment</dt><dd id="fnTotal">—</dd></div>
-        </dl>
-        <div class="fn-res-cta">
-          <a class="btn btn--fill" data-apply target="_blank" rel="noopener">Apply for Financing<span class="fn-sr"> (opens in a new tab)</span></a>
-          <p class="fn-res-note">Financing provided through Lyon Financial.</p>
-        </div>
-        <p class="fn-sr" id="fnLive" aria-live="polite" aria-atomic="true"></p>
+      <div class="fn-field">
+        <div class="fn-label-row"><label class="fn-label" for="fnTerm">Loan Term <span class="fn-tag">(Illustrative)</span></label><span class="fn-value" id="fnTermOut" aria-hidden="true"></span></div>
+        <input class="fn-range" id="fnTerm" type="range" min="10" max="30" step="5" style="margin-top:6px">
+        <div class="fn-ticks" aria-hidden="true"><span>10</span><span>15</span><span>20</span><span>25</span><span>30 yrs</span></div>
       </div>
-    </form>
-    <p class="fn-qual">Calculator results are illustrative estimates only. They assume a fixed rate with equal monthly payments, exclude fees and other loan costs, and are not an offer to lend or a loan approval. Actual rates, terms, eligibility, and approval are determined by the financing provider.</p>
-  </div>
-</section>
 
-<section class="fn-more" aria-label="About financing">
-  <div class="fn-col">
-    <p>We understand that a pool is a significant investment. Our goal has always been to get more people in the water — and we don't want cost to be the thing standing in the way of that.</p>
-    <p>That's why we've partnered with Lyon Financial, a lender that specializes in pool financing, to help make your build as accessible as possible.</p>
-    <ul class="fn-ben-desc">
-      <li>Break your build into manageable monthly payments that fit your budget.</li>
-      <li>Flexible loan terms so you can choose what works best for your situation.</li>
-      <li>Competitive rates through a lender that specializes specifically in pool financing.</li>
-      <li>A simple, straightforward process. Get pre-approved and lock in your build date.</li>
-    </ul>
-    <p class="fn-guide">For typical monthly payment ranges and credit score guidance, see the <a href="/guides/cost-of-building-a-pool-in-phoenix#section-8">financing section of our pool cost guide</a>.</p>
-    <p class="fn-disc">After Hours Pool Co. is not a lender, broker, or financial institution. Financing options are offered through an independent third-party lender. All loan terms, approvals, rates, and eligibility decisions are determined solely by the financing provider and are subject to credit approval.</p>
-  </div>
-</section>
+      <div class="fn-field">
+        <label class="fn-label" for="fnApr">APR <span class="fn-tag">(Illustrative)</span></label>
+        <p class="fn-hint" id="fnAprHint">For illustration only, not an available or advertised rate. Your actual rate is set by the lender.</p>
+        <div class="fn-row">
+          <div class="fn-money fn-money--apr"><input id="fnApr" type="text" inputmode="decimal" autocomplete="off" aria-describedby="fnAprHint fnAprErr"><span aria-hidden="true">%</span></div>
+          <input class="fn-range" id="fnAprRange" type="range" min="0" max="20" step="0.25" aria-label="APR slider">
+        </div>
+        <p class="fn-sr" id="fnAprErr"></p>
+      </div>
+    </div>
+
+    <div class="fn-results">
+      <p class="fn-res-label">Estimated Monthly Payment</p>
+      <p class="fn-res-pay"><span id="fnPay">—</span><small>/mo</small></p>
+      <p class="fn-res-basis" id="fnBasis"></p>
+      <dl class="fn-res-rows">
+        <div class="fn-res-row"><dt>Total Repayment</dt><dd id="fnTotal">—</dd></div>
+        <div class="fn-res-row"><dt>Total Interest</dt><dd id="fnInterest">—</dd></div>
+      </dl>
+      <p class="fn-sr" id="fnLive" aria-live="polite" aria-atomic="true"></p>
+    </div>
+  </form>
+  <p class="fn-qual">Calculator results are illustrative estimates only. They assume a fixed rate with equal monthly payments, exclude fees and other loan costs, and are not an offer to lend or a loan approval. Actual rates, terms, eligibility, and approval are determined by the financing provider.</p>
+  <p class="fn-qual">For typical monthly payment ranges and credit score guidance, see the <a href="/guides/cost-of-building-a-pool-in-phoenix#section-8">financing section of our pool cost guide</a>.</p>
+
+  <section class="fn-cta" aria-labelledby="fn-cta-title">
+    <h2 class="fn-heading" id="fn-cta-title">Let's Get You in the Water.</h2>
+    <p class="fn-lead">We understand that a pool is a significant investment. Our goal has always been to get more people in the water — and we don't want cost to be the thing standing in the way of that.</p>
+    <a class="btn btn--fill" data-apply target="_blank" rel="noopener">Apply for Financing<span class="fn-sr"> (opens in a new tab)</span></a>
+    <p class="fn-cta-note">Ready to get started? Reach out and we'll walk you through the financing process and answer any questions you have.</p>
+    <p class="fn-cta-links"><a class="fn-link" href="/#contact">Schedule Your Escape</a></p>
+  </section>
+
+  <p class="fn-disc">After Hours Pool Co. is not a lender, broker, or financial institution. Financing options are offered through an independent third-party lender. All loan terms, approvals, rates, and eligibility decisions are determined solely by the financing provider and are subject to credit approval.</p>
+</div>
 </main>
 
 <script src="/js/site-data.js?v=20261211b"></script>
