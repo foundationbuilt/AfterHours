@@ -50,15 +50,15 @@
 
     /* SHARED */
     /* Section backgrounds alternate cream / sand */
-    /* One section rhythm, measured on the visible ink: --space from the section's top edge to the heading's cap tops,
-       from the heading's baseline to the content, and from the last content to the section's bottom edge.
+    /* One section rhythm, measured on the visible ink: --edge from the section's top edge to the heading's cap tops
+       and from the last content to the section's bottom edge; --space from the heading's baseline to the content.
        --h2-ink-top / --h2-ink-bottom are the heading's own leading above its ink and below its baseline;
        --text-ink-bottom is body text's leading below its baseline (sections that end on text). */
-    :root{--space:48px;--h2-ink-top:5px;--h2-ink-bottom:8px;--text-ink-bottom:6px;}
-    @media(max-width:768px){:root{--space:36px;--h2-ink-top:5px;--h2-ink-bottom:7px;}}
-    .section{padding:calc(var(--space) - var(--h2-ink-top)) 40px var(--space);background:var(--section-bg,#F3EBE1)!important;}
-    #whats-included,#reviews,#contact{padding-bottom:calc(var(--space) - var(--text-ink-bottom));}
-    #where-we-build{padding-top:var(--space);}   /* the drawn panel, not the heading, meets the section edges */
+    :root{--edge:64px;--space:48px;--h2-ink-top:5px;--h2-ink-bottom:8px;--text-ink-bottom:6px;}
+    @media(max-width:768px){:root{--edge:48px;--space:36px;--h2-ink-top:5px;--h2-ink-bottom:7px;}}
+    .section{padding:calc(var(--edge) - var(--h2-ink-top)) 40px var(--edge);background:var(--section-bg,#F3EBE1)!important;}
+    #whats-included,#reviews,#contact{padding-bottom:calc(var(--edge) - var(--text-ink-bottom));}
+    #where-we-build{padding-top:var(--edge);}   /* the drawn panel, not the heading, meets the section edges */
     .bg-sand{--section-bg:#EADFCF;}
     .bg-white{--section-bg:#FFFFFF;}
     .center{text-align:center;}
