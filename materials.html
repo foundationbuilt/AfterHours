@@ -46,13 +46,13 @@
        its baseline (bottom), subtracted so the stated gaps are what the eye sees. */
     :root{--bar:96px;--space:56px;--edge:64px;--gap-list:24px;--gap-above:10px;--gap-below:10px;--coll-bottom:24px;--col-gap:32px;
       /* content column rules: heading row to description 20, description to specs 28, specs to link 24 */
-      --gap-desc:20px;--hero-pad:64px;--sample-pad:56px;--gap-specs:28px;--gap-link:24px;--name-size:48px;--value-size:16px;--rule:rgba(28,15,6,0.15);--price-ink-bottom:5.5px;
+      --gap-desc:20px;--hero-pad:64px;--gap-specs:28px;--gap-link:24px;--name-size:48px;--value-size:16px;--rule:rgba(28,15,6,0.15);
       --display-ink-top:7px;--display-ink-bottom:8px;
       --name-ink-top:8px;--name-ink-bottom:8.8px;--desc-ink-top:7px;--desc-ink-bottom:8px;--link-ink-top:15.3px;--link-ink-bottom:16.8px;
       --section-ink-top:5px;--section-ink-bottom:8px;--body-ink-bottom:6px;
       --desc:400 16px/1.7 var(--sans);}
-    @media(max-width:1000px){:root{--sample-pad:40px;--gap-above:40px;--coll-bottom:40px;}}   /* tablets: the text runs past the photo, so the divider clears the text */   /* smaller images: the samples sit 32-50px down */
-    @media(max-width:768px){:root{--hero-pad:40px;--sample-pad:0px;--name-ink-top:5px;--name-ink-bottom:6.4px;--space:40px;--edge:48px;--gap-list:20px;--gap-above:40px;--gap-below:40px;--col-gap:28px;--name-size:34px;--value-size:15px;}}
+    @media(max-width:1000px){:root{--gap-above:40px;--coll-bottom:40px;}}   /* tablets: the text runs past the photo, so the divider clears the text */   /* smaller images: the samples sit 32-50px down */
+    @media(max-width:768px){:root{--hero-pad:40px;--name-ink-top:5px;--name-ink-bottom:6.4px;--space:40px;--edge:48px;--gap-list:20px;--gap-above:40px;--gap-below:40px;--col-gap:28px;--name-size:34px;--value-size:15px;}}
     @media(max-width:700px){:root{--display-ink-top:4px;--display-ink-bottom:5.7px;}}
 
     .cw-page{background:#F3EBE1;padding:calc(var(--bar) + var(--hero-pad) - var(--display-ink-top)) 40px calc(var(--hero-pad) - var(--display-ink-bottom));}   /* the headline alone, the same visible space above and below */
@@ -66,18 +66,21 @@
     /* Colorways: a horizontal catalog row each, image left (45%), content right (55%), centered against the image;
        a hairline between colorways. Side by side down to 561px; stacked on smaller phones. */
     .cw-wrap--list{max-width:1120px;}
+    .cw-list{container-type:inline-size;}   /* 100cqw = the row width, so the image size is known in CSS */
         .cw{display:grid;grid-template-columns:minmax(0,45fr) minmax(0,55fr);column-gap:var(--col-gap);align-items:start;}   /* the name's cap tops on the image's top edge */
     .cw + .cw{margin-top:var(--gap-above);padding-top:var(--gap-below);border-top:1px solid var(--rule);}   /* the photos' own white margins sit on both sides of the divider */
     /* the boards at their own square proportions, white as shot: no 4:3 frame, no rounding, no crop */
     .cw-img{border-radius:0;background:#fff;aspect-ratio:auto!important;}
     .cw-img img{height:auto!important;aspect-ratio:1/1;}
-    /* Name: cap tops at --sample-pad below the image top (the line box starts --name-ink-top above them); Slate's premium on its row */
+    /* Name: the line box starts --name-ink-top above the cap tops; Slate's premium follows the name on its row */
     .cw-name{margin-top:calc(0px - var(--name-ink-top));font:600 var(--name-size)/1.1 var(--brinell);letter-spacing:-0.01em;color:var(--ink);}
-    .cw-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 16px;}
-    .cw-price{padding-bottom:calc(var(--name-ink-bottom) - var(--price-ink-bottom));font:600 15px/1.3 var(--sans);letter-spacing:0.02em;white-space:nowrap;color:var(--accent);}   /* if it wraps beneath the name, the row still ends where a name does */
-    /* --sample-pad: the name level with the top of the material samples in the photo, not the photo's white edge */
-    .cw-body{padding-top:var(--sample-pad);}
-    .cw-desc{margin-top:calc(var(--gap-desc) - var(--name-ink-bottom) - var(--desc-ink-top));font:var(--desc);color:var(--ink);}
+    .cw-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px;}
+    .cw-price{font:500 16px/1.3 var(--sans);white-space:nowrap;color:var(--accent);}
+        /* Content centered on the material samples: --sc is the samples' vertical center as a fraction of the photo's height
+       (measured from each photo). The column is at least twice that tall and centers its content, so the content's middle
+       lands on the samples' middle at any size; a taller block simply starts at the photo's top edge. */
+    .cw-body{display:flex;flex-direction:column;justify-content:center;padding-top:1px;min-height:calc(2 * var(--sc) * (100cqw - var(--col-gap)) * 0.45);}
+    .cw-desc{margin-top:calc(var(--gap-desc) + 1px - var(--name-ink-bottom) + var(--drop) * var(--name-size) - var(--desc-ink-top));font:var(--desc);color:var(--ink);}
     /* Material specifications: fixed 100px label column, hairlines above, between and below, 14px row padding */
     .cw-specs{margin-top:calc(var(--gap-specs) - var(--desc-ink-bottom));border-top:1px solid var(--rule);}
     .cw-spec{display:grid;grid-template-columns:100px minmax(0,1fr);align-items:baseline;column-gap:16px;padding:14px 0;border-bottom:1px solid var(--rule);}
@@ -101,7 +104,7 @@
       :root{--gap-above:30px;--gap-below:12px;}   /* stacked: text above the divider, the next photo's own white below it */
       .cw{grid-template-columns:minmax(0,1fr);}
       .cw-img{width:min(100%,300px)!important;}   /* scaled so the white board frame never dominates a phone screen */
-      .cw-body{margin-top:24px;}
+      .cw-body{margin-top:24px;min-height:0;justify-content:flex-start;}
     }
     @media(max-width:700px){
       .cw-title{font-size:min(37px,calc((100vw - 40px) / 6.4));line-height:1.02;}   /* the /gallery mobile headline */
@@ -342,7 +345,7 @@ src="https://www.facebook.com/tr?id=1472955013947840&ev=PageView&noscript=1"
 <section class="cw-collection" aria-label="The six colorways">
   <div class="cw-wrap cw-wrap--list">
     <div class="cw-list">
-    <article class="cw" aria-labelledby="cw-ivory">
+    <article class="cw" style="--sc:.4853;--drop:.19" aria-labelledby="cw-ivory">
       <div class="cw-img" style="width:100%;aspect-ratio:4/3;background:#fff;overflow:hidden;"><img src="https://res.cloudinary.com/dueqxh9bo/image/upload/f_auto,q_auto/v1780158887/ivory_gx74ih.png" alt="Ivory pool finish — PebbleTec PebbleSheen colorway option from After Hours Pool Co." width="1254" height="1254" loading="lazy" style="width:100%;height:100%;object-fit:contain;display:block;background:#fff;"/></div>
       <div class="cw-body">
         <div class="cw-head"><h3 class="cw-name" id="cw-ivory">Ivory</h3></div>
@@ -354,7 +357,7 @@ src="https://www.facebook.com/tr?id=1472955013947840&ev=PageView&noscript=1"
         </dl>
       </div>
     </article>
-    <article class="cw" aria-labelledby="cw-sand">
+    <article class="cw" style="--sc:.4919;--drop:0" aria-labelledby="cw-sand">
       <div class="cw-img" style="width:100%;aspect-ratio:4/3;background:#fff;overflow:hidden;"><img src="https://res.cloudinary.com/dueqxh9bo/image/upload/f_auto,q_auto/v1780158887/sand_fbd6s2.png" alt="Sand pool finish — PebbleTec PebbleSheen colorway option from After Hours Pool Co." width="1254" height="1254" loading="lazy" style="width:100%;height:100%;object-fit:contain;display:block;"></div>
       <div class="cw-body">
         <div class="cw-head"><h3 class="cw-name" id="cw-sand">Sand</h3></div>
@@ -367,7 +370,7 @@ src="https://www.facebook.com/tr?id=1472955013947840&ev=PageView&noscript=1"
         <a class="cw-link" href="/gallery?colorway=sand">Explore Sand Pools &rarr;</a>
       </div>
     </article>
-    <article class="cw" aria-labelledby="cw-agave">
+    <article class="cw" style="--sc:.4761;--drop:.19" aria-labelledby="cw-agave">
       <div class="cw-img" style="width:100%;aspect-ratio:4/3;overflow:hidden;"><img src="https://res.cloudinary.com/dueqxh9bo/image/upload/f_auto,q_auto/v1780158887/agave_ot0nky.png" alt="Agave pool finish — PebbleTec PebbleSheen colorway option from After Hours Pool Co." width="1254" height="1254" loading="lazy" style="width:100%;height:100%;object-fit:contain;display:block;"/></div>
       <div class="cw-body">
         <div class="cw-head"><h3 class="cw-name" id="cw-agave">Agave</h3></div>
@@ -380,7 +383,7 @@ src="https://www.facebook.com/tr?id=1472955013947840&ev=PageView&noscript=1"
         <a class="cw-link" href="/gallery?colorway=agave">Explore Agave Pools &rarr;</a>
       </div>
     </article>
-    <article class="cw" aria-labelledby="cw-clementine">
+    <article class="cw" style="--sc:.5079;--drop:0" aria-labelledby="cw-clementine">
       <div class="cw-img" style="width:100%;aspect-ratio:4/3;overflow:hidden;"><img src="https://res.cloudinary.com/dueqxh9bo/image/upload/f_auto,q_auto/v1780158887/clementine_fq4z7k.png" alt="Clementine pool finish — PebbleTec PebbleSheen colorway option from After Hours Pool Co." width="1254" height="1254" loading="lazy" style="width:100%;height:100%;object-fit:contain;display:block;"/></div>
       <div class="cw-body">
         <div class="cw-head"><h3 class="cw-name" id="cw-clementine">Clementine</h3></div>
@@ -392,7 +395,7 @@ src="https://www.facebook.com/tr?id=1472955013947840&ev=PageView&noscript=1"
         </dl>
       </div>
     </article>
-    <article class="cw" aria-labelledby="cw-sky-blue">
+    <article class="cw" style="--sc:.4919;--drop:.19" aria-labelledby="cw-sky-blue">
       <div class="cw-img" style="width:100%;aspect-ratio:4/3;overflow:hidden;"><img src="https://res.cloudinary.com/dueqxh9bo/image/upload/f_auto,q_auto/v1780158887/sky_blue_iwpq3e.png" alt="Sky Blue pool finish — PebbleTec PebbleSheen colorway option from After Hours Pool Co." width="1254" height="1254" loading="lazy" style="width:100%;height:100%;object-fit:contain;display:block;"/></div>
       <div class="cw-body">
         <div class="cw-head"><h3 class="cw-name" id="cw-sky-blue">Sky Blue</h3></div>
@@ -405,7 +408,7 @@ src="https://www.facebook.com/tr?id=1472955013947840&ev=PageView&noscript=1"
         <a class="cw-link" href="/gallery?colorway=sky-blue">Explore Sky Blue Pools &rarr;</a>
       </div>
     </article>
-    <article class="cw" aria-labelledby="cw-slate">
+    <article class="cw" style="--sc:.4868;--drop:0" aria-labelledby="cw-slate">
       <div class="cw-img" style="width:100%;aspect-ratio:4/3;overflow:hidden;"><img src="https://res.cloudinary.com/dueqxh9bo/image/upload/f_auto,q_auto/v1780158887/slate_vdqcjo.png" alt="Slate pool finish — PebbleTec PebbleSheen colorway option from After Hours Pool Co." width="1254" height="1254" loading="lazy" style="width:100%;height:100%;object-fit:contain;display:block;"/></div>
       <div class="cw-body">
         <div class="cw-head"><h3 class="cw-name" id="cw-slate">Slate</h3><p class="cw-price">+$5,000</p></div>
