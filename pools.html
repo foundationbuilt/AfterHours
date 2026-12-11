@@ -81,8 +81,8 @@
     .intro{max-width:1200px;margin:0 auto;padding:136px 40px 40px;text-align:center;}
     .intro h1{font:var(--t-display);letter-spacing:var(--t-display-ls);text-wrap:balance;}
 
-    /* Layout: one centered configuration column, then the summary reveal */
-    .cfg{max-width:900px;margin:0 auto;padding:0 40px;}
+    /* Layout: one centered configuration column, Build Location through the summary */
+    .cfg{max-width:900px;margin:0 auto;padding:0 40px 48px;}
     .panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:var(--pad);}
     .sec{scroll-margin-top:110px;}
     .sec + .sec{margin-top:var(--sec);padding-top:var(--sec);border-top:1px solid var(--line);}
@@ -178,30 +178,25 @@
     .mo{margin-top:8px;font:var(--t-finance);color:var(--ink-2);}
     .mo a,.fine a{color:inherit;text-decoration:underline;text-underline-offset:2px;}
     .fine{margin-top:8px;font:var(--t-fine);color:var(--ink-2);}
-    .ctas{display:flex;flex-direction:column;align-items:stretch;gap:6px;margin-top:24px;}
-    .ctas .text-link{align-self:center;}
+    .ctas{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-top:24px;}
     .btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 26px;border-radius:100px;border:1.5px solid transparent;font:var(--t-button);letter-spacing:var(--t-button-ls);text-transform:uppercase;text-decoration:none;cursor:pointer;transition:opacity 0.2s,background-color 0.2s,color 0.2s;}
     .btn--fill{background:var(--accent);color:#F3EBE1;}
     .btn--line{background:transparent;color:var(--ink);border-color:rgba(28,15,6,0.5);}
     @media(hover:hover){.btn--fill:hover{opacity:0.88;}.btn--line:hover{border-color:var(--ink);}}
     .text-link{display:inline-flex;align-items:center;min-height:44px;padding:0 4px;font:var(--t-ui);color:var(--ink);text-decoration:underline;text-underline-offset:3px;}
 
-    /* Summary reveal: name + colorway, floor plan, then itemized selections beside the price */
-    .reveal{max-width:1160px;margin:0 auto;padding:88px 40px 64px;scroll-margin-top:96px;text-align:center;}
-    .rv-name{margin-top:6px;font:var(--t-display);letter-spacing:var(--t-display-ls);}
-    .rv-color{display:inline-flex;align-items:center;gap:12px;margin-top:14px;font:var(--t-title);letter-spacing:var(--t-title-ls);}
-    .rv-color img{flex:none;width:44px;height:44px;border-radius:10px;border:1px solid var(--line);object-fit:cover;}
-    .rv-plan{display:flex;align-items:center;justify-content:center;height:580px;margin-top:32px;padding:44px;background:var(--panel) radial-gradient(rgba(28,15,6,0.13) 1px,transparent 1.2px) center/22px 22px;border:1px solid var(--line);border-radius:16px;}   /* drafting-paper dots behind the plan */
-    .rv-plan img{width:auto;max-width:100%;max-height:100%;box-shadow:0 10px 30px rgba(28,15,6,0.12);}
-    .rv-grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:48px;align-items:start;margin-top:32px;text-align:left;}
-    .rv-price{padding-top:6px;}
+    /* Summary (last section of the configuration panel) */
+    .sum-plan{display:flex;justify-content:center;padding:20px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);}
+    .sum-plan img{width:auto;height:220px;}
+    .sum-plan + .lines{margin-top:var(--gap);}
+    .sum-price{margin-top:24px;}
     .vals{margin-top:20px;padding-top:18px;border-top:1px solid var(--line);list-style:none;font:var(--t-benefit);color:var(--ink);}
     .vals li{position:relative;padding-left:26px;}
     .vals li + li{margin-top:10px;}
     .vals li::before{content:"";position:absolute;left:0;top:1px;width:18px;height:18px;border-radius:50%;background:var(--sel) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23C4521E' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center/11px no-repeat;}
 
     /* Disclosures */
-    .disc{max-width:1160px;margin:0 auto;padding:0 40px 56px;}
+    .disc{max-width:900px;margin:0 auto;padding:0 40px 56px;}
     .disc details{border-top:1px solid var(--line);border-bottom:1px solid var(--line);}
     .disc summary{list-style:none;display:flex;align-items:center;justify-content:space-between;min-height:56px;cursor:pointer;font:var(--t-h3);letter-spacing:var(--t-h3-ls);}
     .disc summary::-webkit-details-marker{display:none;}
@@ -265,13 +260,11 @@
       .pbar #bCity::before{content:none;}
       .pbar .btn{min-height:44px;padding:0 18px;font-size:13px;}
       body{padding-bottom:calc(72px + env(safe-area-inset-bottom));}
-      .reveal{padding:52px 20px 40px;}
-      .rv-color{margin-top:10px;gap:10px;}
-      .rv-color img{width:38px;height:38px;border-radius:9px;}
-      .rv-plan{height:400px;margin-top:22px;padding:28px;border-radius:14px;}
-      .rv-grid{grid-template-columns:minmax(0,1fr);gap:24px;margin-top:20px;}
-      .rv-price{padding-top:0;}
-      .cfg{padding:0 12px;}
+      .sum-plan{padding:16px;}
+      .sum-plan img{height:180px;}
+      .ctas{flex-direction:column;align-items:stretch;gap:6px;}
+      .ctas .text-link{align-self:center;}
+      .cfg{padding:0 12px 28px;}
       .panel{border-radius:14px;}
       .colors{grid-template-columns:repeat(2,minmax(0,1fr));}
       .visuals,.wf-pick{grid-template-columns:minmax(0,1fr);}
@@ -1573,34 +1566,30 @@ src="https://www.facebook.com/tr?id=1472955013947840&ev=PageView&noscript=1"
         </details>
       </section>
 
+      <section class="sec" id="summary" aria-labelledby="hsum">
+        <h2 class="h2" id="hsum">Your Pool Summary.</h2>
+        <div class="sec-body">
+          <div class="sum-plan"><img id="sumPlan" src="" alt="" width="120" height="220"></div>
+          <div class="lines" id="sumLines"></div>
+          <div class="sum-price">
+            <p class="total-label">Total</p>
+            <p class="total" id="sumTotal">$45,000</p>
+            <p class="mo">Est. <span id="sumMonthly">$299</span>/mo For <span class="termText">30 Years At 6.99% APR</span>. <a href="#disclosures" data-open-disc>Financing Details</a></p>
+            <p class="fine" id="cityNote">Some Cities Add Required Costs. Choose Your City To Include Them.</p>
+            <ul class="vals">
+              <li>Plans, Permits &amp; Construction Included</li>
+              <li>8-Week Construction Timeline</li>
+              <li>Premium Finishes Included</li>
+            </ul>
+            <div class="ctas">
+              <button type="button" class="btn btn--fill" id="openConsult" data-consult>Schedule A Consultation</button>
+              <a class="text-link" href="/financing">Explore Financing</a>
+            </div>
+          </div>
+        </div>
+      </section>
     </div>
   </div>
-
-  <!-- Summary reveal -->
-  <section class="reveal" id="summary" aria-labelledby="rvName">
-    <p class="eyebrow">Your Pool</p>
-    <h2 class="rv-name" id="rvName">The Private</h2>
-    <p class="rv-color"><img id="rvSwatch" src="" alt="" width="80" height="80"><span id="rvColor">Ivory Colorway</span></p>
-    <div class="rv-plan"><img id="rvPlan" src="" alt="" width="300" height="540"></div>
-    <div class="rv-grid">
-      <div class="lines" id="sumLines"></div>
-      <div class="rv-price">
-        <p class="total-label">Total</p>
-        <p class="total" id="sumTotal">$45,000</p>
-        <p class="mo">Est. <span id="sumMonthly">$299</span>/mo For <span class="termText">30 Years At 6.99% APR</span>. <a href="#disclosures" data-open-disc>Financing Details</a></p>
-        <p class="fine" id="cityNote">Some Cities Add Required Costs. Choose Your City To Include Them.</p>
-        <ul class="vals">
-          <li>Plans, Permits &amp; Construction Included</li>
-          <li>8-Week Construction Timeline</li>
-          <li>Premium Finishes Included</li>
-        </ul>
-        <div class="ctas">
-          <button type="button" class="btn btn--fill" id="openConsult" data-consult>Schedule A Consultation</button>
-          <a class="text-link" href="/financing">Explore Financing</a>
-        </div>
-      </div>
-    </div>
-  </section>
 
   <!-- Disclosures -->
   <section class="disc" aria-label="Pricing and financing disclosures">
@@ -1712,7 +1701,7 @@ src="https://www.facebook.com/tr?id=1472955013947840&ev=PageView&noscript=1"
 /* =====================================================================
    BUILD & PRICE
    Prices, options, cities and finance terms live here. Everything on the
-   page (summary reveal, bottom bar, consultation notes and
+   page (summary, bottom bar, consultation notes and
    saved links) reads from these values.
    ===================================================================== */
 var FINANCE = { APR_PERCENT: 6.99, TERM_YEARS: 30 };
@@ -1828,12 +1817,9 @@ function render() {
   document.getElementById("city").value = state.city;
   document.getElementById("spaImg").src = CLD + "e_trim/c_pad,ar_16:9,b_white,f_auto,q_auto,w_640/" + t.renders[(state.adds.baja ? "Baja" : "Standard") + " + Spa"];
 
-  // summary reveal: name, colorway swatch, and the floor plan for this size + Baja + spa
-  setText("rvName", "The " + t.name);
-  setText("rvColor", p.name + " Colorway");
-  document.getElementById("rvSwatch").src = CLD + "c_fill,ar_1:1,g_center,f_auto,q_auto,w_80/" + p.board;
-  var plan = document.getElementById("rvPlan");
-  plan.src = CLD + "e_trim/f_auto,q_auto,h_1000/" + t.renders[lay];
+  // summary floor plan for this size + Baja + spa
+  var plan = document.getElementById("sumPlan");
+  plan.src = CLD + "e_trim/f_auto,q_auto,h_500/" + t.renders[lay];
   plan.alt = "Floor plan of the " + t.name + " pool, " + lay + " layout";
   plan.dataset.layout = state.tier + "|" + lay;
 
