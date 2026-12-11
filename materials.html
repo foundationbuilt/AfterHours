@@ -27,195 +27,75 @@
   <meta name="facebook-domain-verification" content="g802jqbjf23phbabhwm5ieop6rq2wl" />
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-  <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=DM+Sans:wght@300;400;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'"/>
-  <noscript><link href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=DM+Sans:wght@300;400;700&display=swap" rel="stylesheet"/></noscript>
+  <link rel="preload" href="/fonts/Brinell-Bold.woff2" as="font" type="font/woff2" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'"/>
+  <noscript><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"/></noscript>
+  <link rel="stylesheet" href="/css/design-system.css"/>
   <style>
+    /* Colorways. Brinell faces, typography tokens, colors and .btn come from /css/design-system.css. The headline matches
+       /gallery (--t-display, centered, the same distance below the bar); the closing CTA matches the /gallery CTA. */
     *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
     :root{color-scheme:light only;}
     html{background:#F3EBE1!important;scroll-behavior:smooth;}
-    body{background:#F3EBE1!important;color:#1C0F06!important;font-family:"Courier Prime",monospace;font-weight:300;line-height:1.7;overflow-x:hidden;}
-
-    /* NAV */
-
-    /* SHARED */
-    .section{padding:88px 40px;background:#F3EBE1!important;}
-    hr.div{border:none;border-top:1px solid rgba(196,82,30,0.13);margin:0;}
-    .center{text-align:center;}
-    .inner{max-width:640px;margin:0 auto;}
-    .eyebrow{font-size:14px;letter-spacing:0.28em;text-transform:uppercase;color:#C4521E;margin-bottom:18px;}
-    h1,h2{font-family:"Courier Prime",monospace!important;font-weight:700!important;font-style:normal!important;font-size:clamp(28px,3.5vw,42px);color:#1C0F06;line-height:1.1;margin-bottom:20px;}
-    h2 em{font-style:italic;color:#C4521E;font-family:inherit;}
-    .sub{font-size:16px;color:#1C0F06;line-height:1.8;font-weight:400;}
-
-    /* HERO */
-    #hero{padding-top:96px;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding-bottom:32px;text-align:center;padding-left:24px;padding-right:24px;background-image:url("https://res.cloudinary.com/dueqxh9bo/image/upload/f_auto,q_auto/v1776023429/heroafterhours_cuqsgt.png");background-size:cover;background-position:center;position:relative;}#hero::before{content:"";position:absolute;inset:0;background:rgba(243,235,225,0.55);}#hero>*{position:relative;z-index:1;}
-    .hero-eye{font-size:14px;letter-spacing:0.3em;text-transform:uppercase;color:#C4521E;margin-bottom:28px;}
-    .hero-h{font-family:"Courier Prime",monospace;font-weight:700;font-size:clamp(52px,8vw,110px);line-height:0.95;color:#F3EBE1;}
-    .hero-h em{font-style:normal;color:#F3EBE1;display:block;font-family:"Courier Prime",monospace;}
-    .hero-sub{font-size:14px;color:#1C0F06;max-width:360px;margin:32px auto 40px;line-height:1.85;font-weight:300;}
-    .btn-fill{display:inline-block;background:#C4521E;color:#F3EBE1;padding:15px 38px;font-size:13px;font-weight:500;letter-spacing:0.18em;text-transform:uppercase;text-decoration:none;border-radius:100px;transition:opacity 0.2s;font-family:"DM Sans",sans-serif;}
-    .btn-fill:hover{opacity:0.85;}
-    .scroll-cue{margin-top:72px;display:flex;flex-direction:column;align-items:center;gap:10px;font-size:10px;letter-spacing:0.24em;text-transform:uppercase;color:#1C0F06;}
-    .scroll-cue i{width:1px;height:44px;background:#C4B09A;display:block;}
-
-    /* ── TIME CARD POOLS ── */
-    #pools .inner{max-width:700px;}
-    .timecard-wrap{position:relative;margin-top:44px;}
-
-    /* Stack of cards behind */
-    .timecard-stack{position:relative;}
-    
-
-    /* The actual card */
-    .timecard{
-      position:relative;z-index:2;
-      background:#F5EDD9;
-      border:1px solid rgba(196,82,30,0.25);
-      border-radius:2px;
-      padding:0;
-      overflow:hidden;
-      transition:opacity 0.3s;
-      box-shadow:0 2px 12px rgba(28,15,6,0.08);
-    }
-
-    .tc-header{
-      border-bottom:1px solid rgba(28,15,6,0.15);
-      padding:32px 28px;
-      display:block;
-    }
-    .tc-header-left{text-align:left;}
-    .tc-punch-label{font-size:13px;letter-spacing:0.2em;text-transform:uppercase;color:#1C0F06;margin-bottom:4px;}
-    .tc-pool-name{font-family:"Courier Prime",monospace;font-weight:700;font-size:32px;line-height:1.1;color:#1C0F06;}
-    .tc-header-right{text-align:center;}
-    .tc-no{font-size:14px;letter-spacing:0.12em;text-transform:uppercase;color:#1C0F06;margin-bottom:4px;}
-    .tc-price{font-family:"Courier Prime",monospace;font-size:26px;font-weight:300;color:#1C0F06;line-height:1.3;margin-top:10px;}
-    .tc-dims{font-size:14px;color:#1C0F06;letter-spacing:0.04em;margin-top:4px;}
-
-    /* Grid lines */
-    .tc-grid{border-top:1px solid rgba(196,82,30,0.2);}
-    .tc-row{
-      display:grid;
-      grid-template-columns:90px 1fr;
-      border-bottom:1px solid rgba(28,15,6,0.1);
-    }
-    .tc-row-label{
-      padding:14px;
-      border-right:1px solid rgba(196,82,30,0.2);
-      font-size:13px;letter-spacing:0.08em;text-transform:uppercase;color:#1C0F06;
-      display:flex;align-items:center;justify-content:center;text-align:center;
-    }
-    .tc-row-val{
-      padding:14px 16px;
-      font-size:16px;color:#1C0F06;font-weight:300;
-      display:flex;align-items:center;justify-content:flex-start;text-align:left;white-space:nowrap;
-    }
-    .tc-row-val.italic{font-family:"Courier Prime",monospace;font-size:14px;}
-
-    /* Pool image row */
-    .tc-img-row{border-bottom:1px solid rgba(196,82,30,0.12);}
-    .tc-img-row img{width:100%;display:block;object-fit:cover;}
-    .tc-img-row .ph{height:280px;display:flex;align-items:center;justify-content:center;font-size:14px;letter-spacing:0.14em;text-transform:uppercase;color:#1C0F06;}
-
-    /* Footer row */
-    .tc-footer{
-      padding:12px 24px;
-      display:flex;align-items:center;justify-content:space-between;
-      border-top:1px solid rgba(196,82,30,0.2);
-    }
-    .tc-footer-label{font-size:13px;letter-spacing:0.12em;text-transform:uppercase;color:#1C0F06;}
-    .tc-cta{font-size:13px;letter-spacing:0.12em;text-transform:uppercase;color:#1C0F06;text-decoration:none;border-bottom:1px solid #1C0F06;padding-bottom:1px;}
-
-    /* Card nav */
-    .card-nav{display:flex;align-items:center;justify-content:center;gap:20px;margin-top:28px;}
-    .card-arrow{width:36px;height:36px;border:1px solid rgba(28,15,6,0.18);border-radius:50%;background:none;cursor:pointer;font-size:14px;color:#1C0F06;transition:border-color 0.2s;}
-    .card-arrow:hover{border-color:#1C0F06;}
-    .card-counter{font-size:14px;letter-spacing:0.1em;color:#1C0F06;}
-
-    /* PROCESS */
-    .process-carousel{overflow:hidden;max-width:540px;margin:44px auto 0;}
-    .process-slides{display:flex;transition:transform 0.4s ease;}
-    .process-slide{min-width:100%;text-align:center;}
-    .proc-week{font-size:14px;letter-spacing:0.28em;text-transform:uppercase;color:#1C0F06;margin-bottom:8px;}
-    .proc-stage{font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:300;font-size:28px;color:#1C0F06;margin-bottom:22px;}
-    .proc-img{width:100%;aspect-ratio:1;background:rgba(28,15,6,0.05);border-radius:2px;display:flex;align-items:center;justify-content:center;overflow:hidden;}
-    .proc-img .ph{font-size:14px;letter-spacing:0.14em;text-transform:uppercase;color:#1C0F06;}
-    .dots{display:flex;align-items:center;justify-content:center;margin-top:24px;gap:0;}
-    .dot{width:22px;height:8px;cursor:pointer;display:flex;align-items:center;justify-content:center;}
-    .dot::before{content:"";width:5px;height:5px;border-radius:50%;background:rgba(28,15,6,0.15);display:block;transition:width 0.3s,background 0.3s;}
-    .dot.on::before{width:16px;border-radius:3px;background:#1C0F06;}
-    .dot-line{width:10px;height:1px;background:rgba(28,15,6,0.1);}
-    .proc-arrows{display:flex;justify-content:center;gap:10px;margin-top:16px;}
-    .proc-arrow{width:36px;height:36px;border:1px solid rgba(28,15,6,0.15);border-radius:50%;background:none;cursor:pointer;font-size:13px;color:#1C0F06;}
-    .proc-arrow:hover{border-color:#1C0F06;}
-
-    /* MISSION */
-    .mission-rule{width:28px;height:1px;background:#1C0F06;margin:0 auto 28px;}
-    .mission-text{font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:300;font-size:clamp(22px,3vw,38px);color:#1C0F06;max-width:700px;margin:0 auto 36px;line-height:1.35;}
-    .btn-outline{display:inline-block;border:1px solid rgba(28,15,6,0.25);border-radius:100px;padding:11px 30px;font-size:14px;letter-spacing:0.16em;text-transform:uppercase;color:#1C0F06;text-decoration:none;transition:border-color 0.2s;font-family:"DM Sans",sans-serif;}
-    .btn-outline:hover{border-color:#1C0F06;}
-
-    /* MARQUEE */
-    .marquee-wrap{border-top:1px solid rgba(196,82,30,0.13);border-bottom:1px solid rgba(196,82,30,0.13);padding:12px 0;overflow:hidden;background:#F3EBE1!important;}
-    .marquee-track{display:flex;white-space:nowrap;animation:marquee 26s linear infinite;}
-    .marquee-item{font-size:13px;letter-spacing:0.16em;text-transform:uppercase;color:#1C0F06;padding:0 28px;display:inline-flex;align-items:center;gap:28px;font-weight:400;}
-    .marquee-item::after{content:"·";color:#1C0F06;font-size:14px;}
-    @keyframes marquee{from{transform:translateX(0);}to{transform:translateX(-50%);}}
-
-    /* FAQ */
-    .faq-item{border-bottom:1px solid rgba(196,82,30,0.13);}
-    .faq-q{width:100%;text-align:left;background:none;border:none;cursor:pointer;padding:22px 0;font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:300;font-size:20px;color:#1C0F06;display:flex;justify-content:space-between;align-items:center;gap:16px;}
-    .faq-icon{font-style:normal;font-family:"DM Sans",sans-serif;font-size:18px;color:#1C0F06;flex-shrink:0;transition:transform 0.25s;}
-    .faq-item.open .faq-icon{transform:rotate(45deg);}
-    .faq-a{font-size:14px;color:#1C0F06;line-height:1.8;max-height:0;overflow:hidden;transition:max-height 0.35s ease,padding 0.2s;font-weight:300;}
-    .faq-item.open .faq-a{max-height:180px;padding-bottom:22px;}
-
-    /* CONTACT */
-    .contact-meta{display:flex;justify-content:center;gap:24px;flex-wrap:wrap;margin:24px 0 8px;}
-    .contact-meta a{font-size:15px;color:#1C0F06;text-decoration:none;transition:color 0.2s;}
-    .contact-meta a:hover{color:#C4521E;}
-    .service-areas{font-size:14px;color:#1C0F06;line-height:2.2;margin-bottom:40px;letter-spacing:0.06em;}
-    .form-grid{display:grid;grid-template-columns:90px 1fr;gap:12px;margin-bottom:12px;text-align:left;}
-    .form-field{display:flex;flex-direction:column;gap:6px;}
-    .form-field label{font-size:13px;letter-spacing:0.14em;text-transform:uppercase;color:#1C0F06;}
-    .form-field input,.form-field select,.form-field textarea{border:none;border-bottom:1px solid rgba(28,15,6,0.2);padding:14px 0;background:transparent;font-family:"Courier Prime",monospace;font-size:16px;font-weight:400;color:#1C0F06;outline:none;transition:border-color 0.2s;border-radius:0;width:100%;}
-    .form-field input:focus,.form-field select:focus,.form-field textarea:focus{border-color:#C4521E;}
-    .form-field textarea{resize:vertical;min-height:80px;}
-    .form-full{grid-column:1/-1;}
-    .form-submit{width:100%;padding:14px;background:#C4521E;color:#F3EBE1;border:none;font-family:"Courier Prime",monospace;font-size:15px;font-weight:400;letter-spacing:0.2em;text-transform:uppercase;cursor:pointer;margin-top:16px;border-radius:100px;transition:opacity 0.2s;}
-    .form-submit:hover{opacity:0.88;}
-    .form-note{font-size:13px;color:#1C0F06;margin-top:12px;line-height:1.65;}
-
-    /* FOOTER */
-
-
+    body{background:#F3EBE1!important;color:#1C0F06!important;font:var(--t-body);overflow-x:hidden;}
+    main{font-synthesis:none;}   /* real font files only, never faux bold */
     .topbar{position:fixed;top:0;left:0;right:0;z-index:101;height:32px;background:#C4521E!important;display:flex;align-items:center;justify-content:center;}
     .topbar span{font-family:"DM Sans",sans-serif!important;font-size:11px;letter-spacing:0.22em;text-transform:uppercase;color:#F3EBE1;font-weight:400;}
+
+    /* Spacing is measured on the visible ink: each --*-ink value is a style's own leading above its cap tops (top) or below
+       its baseline (bottom), subtracted so the stated gaps are what the eye sees. */
+    :root{--bar:96px;--top:64px;--space:56px;--edge:64px;--gap-intro:24px;--gap-list:64px;--gap-cw:96px;--gap-name:32px;--gap-specs:28px;--gap-link:24px;
+      --display-ink-top:6px;--display-ink-bottom:9px;--sub-ink-top:6px;--sub-ink-bottom:7px;--note-ink-top:5.2px;--note-ink-bottom:5px;
+      --name-ink-top:6px;--name-ink-bottom:8px;--desc-ink-top:7px;--desc-ink-bottom:8px;--link-ink-top:15.3px;--link-ink-bottom:16.8px;
+      --section-ink-top:5px;--section-ink-bottom:8px;--body-ink-bottom:6px;
+      --desc:400 16px/1.7 var(--sans);}
+    @media(max-width:768px){:root{--top:32px;--space:40px;--edge:48px;--gap-intro:20px;--gap-list:40px;--gap-cw:64px;--gap-name:24px;--gap-specs:24px;--gap-link:20px;}}
+    @media(max-width:700px){:root{--display-ink-top:3px;--display-ink-bottom:6.7px;--name-ink-top:5px;--name-ink-bottom:6.1px;}}
+
+    .cw-page{padding:calc(var(--bar) + var(--top) - var(--display-ink-top)) 40px var(--gap-cw);}   /* the list ends on Slate's last spec hairline */
+    .cw-wrap{max-width:680px;margin:0 auto;}
+
+    /* Introduction */
+    .cw-title{font:var(--t-display);letter-spacing:var(--t-display-ls);color:var(--ink);text-align:center;text-wrap:balance;}
+    .cw-sub{margin-top:calc(var(--gap-intro) - var(--display-ink-bottom) - var(--sub-ink-top));font:var(--desc);color:var(--ink);text-align:center;text-wrap:pretty;}
+    .cw-note{margin-top:calc(12px - var(--sub-ink-bottom) - var(--note-ink-top));font:500 12px/1.5 var(--sans);letter-spacing:0.12em;text-transform:uppercase;color:var(--ink-2);text-align:center;text-wrap:balance;}
+
+    /* Colorways */
+    .cw-list{margin-top:calc(var(--gap-list) - var(--note-ink-bottom));}
+    .cw + .cw{margin-top:calc(var(--gap-cw) - var(--link-ink-bottom));}
+    .cw--nolink + .cw{margin-top:var(--gap-cw);}   /* measured from the last spec hairline */
+    .cw-img{border-radius:4px;background:#fff;}   /* the boards are shot on white: every frame is white edge to edge, as in the old cards */
+    .cw-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-top:calc(var(--gap-name) - var(--name-ink-top));}
+    .cw-name{font:600 38px/1.1 var(--brinell);letter-spacing:-0.01em;color:var(--ink);}
+    .cw-price{flex:none;font:500 15px/1.3 var(--sans);letter-spacing:0.02em;color:var(--ink-2);white-space:nowrap;}
+    .cw-price--premium{font-weight:600;font-size:17px;color:var(--accent);}
+    .cw-desc{margin-top:calc(12px - var(--name-ink-bottom) - var(--desc-ink-top));font:var(--desc);color:var(--ink);}
+
+    /* Material specifications: label and value, hairlines between */
+    .cw-specs{margin-top:calc(var(--gap-specs) - var(--desc-ink-bottom));border-top:1px solid var(--line);}
+    .cw-spec{display:grid;grid-template-columns:120px minmax(0,1fr);align-items:baseline;gap:0 16px;padding:14px 0;border-bottom:1px solid var(--line);}
+    .cw-spec dt{font:500 12px/1.4 var(--sans);letter-spacing:0.12em;text-transform:uppercase;color:var(--ink-2);}
+    .cw-spec dd{font:400 16px/1.45 var(--sans);color:var(--ink);}
+    .cw-link{display:inline-flex;align-items:center;min-height:44px;margin-top:calc(var(--gap-link) - var(--link-ink-top));font:600 15px/1.3 var(--sans);color:var(--accent);text-decoration:none;}
+    .cw-link:hover,.cw-link:focus-visible{text-decoration:underline;text-underline-offset:4px;}
+    .cw-link:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
+
+    /* Closing CTA: the /gallery CTA */
+    .cw-cta{background:#EADFCF;padding:calc(var(--space) - var(--section-ink-top)) 40px var(--edge);text-align:center;}
+    .cw-cta-title{font:var(--t-section);letter-spacing:var(--t-section-ls);color:var(--ink);text-wrap:balance;}
+    .cw-cta-sub{font:var(--t-body);color:var(--ink-2);margin:12px 0 0;text-wrap:balance;}
+    .cw-cta-btn{margin:calc(var(--space) - var(--body-ink-bottom)) 0 0;}
+
     @media(max-width:768px){
-      .section{padding:72px 20px;}
-      .form-grid{grid-template-columns:1fr;}
-      .tc-header{flex-direction:column;gap:8px;}
-      .tc-header-right{text-align:left;}
+      .cw-page{padding-left:20px;padding-right:20px;}
+      .cw-cta{padding-left:20px;padding-right:20px;}
+      .cw-spec{grid-template-columns:96px minmax(0,1fr);gap:0 12px;padding:12px 0;}
+      .cw-spec dd{font-size:15px;}
     }
-
-  @media(max-width:768px) {
-    .comparison-row { grid-template-columns: 1fr !important; }
-    .comparison-row > div { border-right: none !important; border-bottom: 1px solid rgba(28,15,6,0.1); }
-    .comparison-header { display: none !important; }
-    .comparison-val::before { font-family: "Courier Prime", monospace; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: #957060; display: block; margin-bottom: 4px; }
-    .comparison-ah::before { content: "After Hours"; }
-    .comparison-bb::before { content: "Budget Builders"; }
-  }
-
-  @media(max-width:600px) {
-    .comp-row, .comp-header { grid-template-columns: 1.2fr 1fr 1fr !important; }
-    .comp-header > div { padding: 10px 6px !important; display: flex !important; align-items: center !important; justify-content: center !important; }
-    .comp-header > div span { font-family: "Courier Prime", monospace !important; font-weight: 700 !important; font-size: 14px !important; }
-    .comp-row > div { padding: 10px 6px !important; font-size: 10px !important; display: flex !important; flex-direction: column !important; align-items: center !important; justify-content: center !important; }
-    .comp-row .comp-feature { font-weight: 700 !important; font-size: 14px !important; text-transform: none !important; letter-spacing: 0 !important; display: flex !important; align-items: center !important; justify-content: center !important; text-align: center !important; }
-    .comp-row > div span:not([style*="width:28px"]) { font-size: 10px !important; }
-    .comp-row > div span[style*="width:28px"] { width: 24px !important; height: 24px !important; font-size: 16px !important; margin-bottom: 2px !important; }
-  }
-
+    @media(max-width:700px){
+      .cw-title{font-size:min(37px,calc((100vw - 40px) / 6.4));line-height:1.02;}   /* the /gallery mobile headline */
+      .cw-name{font-size:31px;}
+    }
   </style>
   <script type="application/ld+json">
   {
@@ -292,7 +172,6 @@ src="https://www.facebook.com/tr?id=1472955013947840&ev=PageView&noscript=1"
 />
 </noscript>
 <!-- End Meta Pixel Code -->
-  <link rel="stylesheet" href="/fonts/brinell-footer.css"/>
   <style>
     /* SITE FOOTER: identical on every page; edit all pages together */
     footer.sf{display:block;background:#F3EBE1!important;padding:0 40px;border:0;border-top:1px solid rgba(28,15,6,0.15);text-align:left;font-family:"DM Sans",sans-serif;font-size:16px;font-weight:400;line-height:1.5;letter-spacing:normal;color:#1C0F06;}
@@ -340,7 +219,7 @@ src="https://www.facebook.com/tr?id=1472955013947840&ev=PageView&noscript=1"
     .sn ul{list-style:none;margin:0;padding:0;}
     .sn-logo{display:flex;align-items:center;min-height:44px;flex-shrink:0;}
     .sn-logo img{display:block;width:auto;height:24px;}
-    .sn-links{--sn-gap:clamp(18px,2vw,28px);display:flex;align-items:center;gap:var(--sn-gap);}   /* tightens a little on narrower laptops so the full bar fits */
+    .sn-links{--sn-gap:clamp(18px,calc(2.5vw - 7px),28px);display:flex;align-items:center;gap:var(--sn-gap);}   /* tightens a little on narrower laptops so the full bar fits; 28px from 1400px up */
     .sn-links a,.sn-dd-btn{display:inline-flex;align-items:center;min-height:44px;font-family:"DM Sans",sans-serif;font-size:14px;font-weight:400;line-height:1;letter-spacing:0.05em;text-transform:uppercase;white-space:nowrap;color:#1C0F06;text-decoration:none;transition:color 0.2s;}
     .sn-links a:hover,.sn-dd-btn:hover,.sn-dd.is-open .sn-dd-btn{color:#C4521E;}
     .sn-links .sn-cta{font-weight:700;}
@@ -383,7 +262,7 @@ src="https://www.facebook.com/tr?id=1472955013947840&ev=PageView&noscript=1"
   <ul class="sn-links">
     <li><a href="/pools">Price My Pool</a></li>
     <li><a href="/gallery">Gallery</a></li>
-    <li><a href="/materials">Materials</a></li>
+    <li><a href="/materials">Colorways</a></li>
     <li><a href="/our-process">Our Process</a></li>
     <li class="sn-dd">
       <button class="sn-dd-btn" type="button" aria-expanded="false" aria-controls="snResources">Resources<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true" focusable="false"><path d="M1.5 3.5 5 7l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
@@ -404,7 +283,7 @@ src="https://www.facebook.com/tr?id=1472955013947840&ev=PageView&noscript=1"
   <ul>
     <li><a href="/pools">Price My Pool</a></li>
     <li><a href="/gallery">Gallery</a></li>
-    <li><a href="/materials">Materials</a></li>
+    <li><a href="/materials">Colorways</a></li>
     <li><a href="/our-process">Our Process</a></li>
     <li><a href="/why-us">Why Us</a></li>
     <li><a href="/financing">Financing</a></li>
@@ -443,185 +322,88 @@ src="https://www.facebook.com/tr?id=1472955013947840&ev=PageView&noscript=1"
 
 <h1 style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;">Pool Materials &amp; Finishes in Phoenix, AZ</h1>
 
-<section class="section" style="background:#F3EBE1!important;padding-top:120px;">
-  <div class="inner" style="max-width:680px;">
+<main>
+<section class="cw-page" aria-labelledby="cw-title">
+  <div class="cw-wrap">
+    <h2 class="cw-title" id="cw-title">Six Signature Colorways.</h2>
+    <p class="cw-sub">Our current curated colorways to choose from for your project. Every material selected for quality, durability, and lasting beauty.</p>
+    <p class="cw-note">Colorways refresh annually&nbsp;&nbsp;·&nbsp; Designer series coming soon</p>
 
-    <h2 style="margin-bottom:8px;text-align:center;">Our Materials.</h2>
-    <p class="sub" style="text-align:center;margin-bottom:12px;">Our current curated colorways to choose from for your project. Every material selected for quality, durability, and lasting beauty.</p>
-    <p style="font-family:'DM Sans',sans-serif;font-size:12px;letter-spacing:0.12em;text-transform:uppercase;color:#1C0F06;opacity:0.4;text-align:center;margin-bottom:48px;">Colorways refresh annually &nbsp;·&nbsp; Designer series coming soon</p>
-
-    
-    <div style="background:#fff;border:1px solid rgba(28,15,6,0.1);border-radius:4px;overflow:hidden;margin-bottom:32px;">
-      <!-- Photo placeholder -->
-      <div style="width:100%;aspect-ratio:4/3;background:#fff;overflow:hidden;"><img src="https://res.cloudinary.com/dueqxh9bo/image/upload/f_auto,q_auto/v1780158887/ivory_gx74ih.png" alt="Ivory pool finish — PebbleTec PebbleSheen colorway option from After Hours Pool Co." width="1254" height="1254" loading="lazy" style="width:100%;height:100%;object-fit:contain;display:block;background:#fff;"/></div>
-      <!-- Header -->
-      <div style="padding:24px 24px 0;display:flex;justify-content:space-between;align-items:flex-start;">
-        <div>
-          <p style="font-family:'Courier Prime',monospace;font-weight:700;font-size:22px;color:#1C0F06;margin-bottom:6px;">Ivory</p>
-          <p style="font-family:'Courier Prime',monospace;font-size:13px;color:#1C0F06;line-height:1.7;opacity:0.65;max-width:380px;">Clean, timeless, and bright. The Ivory package pairs warm limestone with crisp white tile and a sparkling diamond finish — a classic that photographs beautifully.</p>
-        </div>
-        <span style="font-family:'DM Sans',sans-serif;font-size:12px;font-weight:700;letter-spacing:0.1em;color:#2E7D32;white-space:nowrap;margin-left:16px;">Included</span>
-      </div>
-      <!-- Materials grid -->
-      <div style="margin:20px 24px 24px;border:1px solid rgba(28,15,6,0.08);border-radius:4px;overflow:hidden;">
-        <div style="display:grid;grid-template-columns:120px 1fr;border-bottom:1px solid rgba(28,15,6,0.08);">
-          <span style="padding:12px 14px;font-family:'DM Sans',sans-serif;font-size:10px;letter-spacing:0.16em;text-transform:uppercase;color:#1C0F06;opacity:0.4;border-right:1px solid rgba(28,15,6,0.08);display:flex;align-items:center;">Coping</span>
-          <span style="padding:12px 14px;font-family:'Courier Prime',monospace;font-size:13px;color:#1C0F06;">16×24 Limestone Coping</span>
-        </div>
-        <div style="display:grid;grid-template-columns:120px 1fr;border-bottom:1px solid rgba(28,15,6,0.08);">
-          <span style="padding:12px 14px;font-family:'DM Sans',sans-serif;font-size:10px;letter-spacing:0.16em;text-transform:uppercase;color:#1C0F06;opacity:0.4;border-right:1px solid rgba(28,15,6,0.08);display:flex;align-items:center;">Tile</span>
-          <span style="padding:12px 14px;font-family:'Courier Prime',monospace;font-size:13px;color:#1C0F06;">2×6 White Porcelain Tile</span>
-        </div>
-        <div style="display:grid;grid-template-columns:120px 1fr;">
-          <span style="padding:12px 14px;font-family:'DM Sans',sans-serif;font-size:10px;letter-spacing:0.16em;text-transform:uppercase;color:#1C0F06;opacity:0.4;border-right:1px solid rgba(28,15,6,0.08);display:flex;align-items:center;">Interior</span>
-          <span style="padding:12px 14px;font-family:'Courier Prime',monospace;font-size:13px;color:#1C0F06;">PebbleTec PebbleSheen White Diamonds</span>
-        </div>
-      </div>
+    <div class="cw-list">
+    <article class="cw cw--nolink" aria-labelledby="cw-ivory">
+      <div class="cw-img" style="width:100%;aspect-ratio:4/3;background:#fff;overflow:hidden;"><img src="https://res.cloudinary.com/dueqxh9bo/image/upload/f_auto,q_auto/v1780158887/ivory_gx74ih.png" alt="Ivory pool finish — PebbleTec PebbleSheen colorway option from After Hours Pool Co." width="1254" height="1254" loading="lazy" style="width:100%;height:100%;object-fit:contain;display:block;background:#fff;"/></div>
+      <div class="cw-head"><h3 class="cw-name" id="cw-ivory">Ivory</h3><p class="cw-price">Included</p></div>
+      <p class="cw-desc">Clean, timeless, and bright. The Ivory package pairs warm limestone with crisp white tile and a sparkling diamond finish — a classic that photographs beautifully.</p>
+      <dl class="cw-specs">
+        <div class="cw-spec"><dt>Coping</dt><dd>16×24 Limestone Coping</dd></div>
+        <div class="cw-spec"><dt>Tile</dt><dd>2×6 White Porcelain Tile</dd></div>
+        <div class="cw-spec"><dt>Interior</dt><dd>PebbleTec PebbleSheen White Diamonds</dd></div>
+      </dl>
+    </article>
+    <article class="cw" aria-labelledby="cw-sand">
+      <div class="cw-img" style="width:100%;aspect-ratio:4/3;background:#fff;overflow:hidden;"><img src="https://res.cloudinary.com/dueqxh9bo/image/upload/f_auto,q_auto/v1780158887/sand_fbd6s2.png" alt="Sand pool finish — PebbleTec PebbleSheen colorway option from After Hours Pool Co." width="1254" height="1254" loading="lazy" style="width:100%;height:100%;object-fit:contain;display:block;"></div>
+      <div class="cw-head"><h3 class="cw-name" id="cw-sand">Sand</h3><p class="cw-price">Included</p></div>
+      <p class="cw-desc">Warm and earthy. Sand brings the desert palette into your backyard with soft beige tones that blend seamlessly with the Arizona landscape.</p>
+      <dl class="cw-specs">
+        <div class="cw-spec"><dt>Coping</dt><dd>16×24 Limestone Coping</dd></div>
+        <div class="cw-spec"><dt>Tile</dt><dd>3×6 Beige Porcelain Tile</dd></div>
+        <div class="cw-spec"><dt>Interior</dt><dd>PebbleTec PebbleSheen White Diamonds</dd></div>
+      </dl>
+      <a class="cw-link" href="/gallery?colorway=sand">Explore Sand Pools &rarr;</a>
+    </article>
+    <article class="cw" aria-labelledby="cw-agave">
+      <div class="cw-img" style="width:100%;aspect-ratio:4/3;overflow:hidden;"><img src="https://res.cloudinary.com/dueqxh9bo/image/upload/f_auto,q_auto/v1780158887/agave_ot0nky.png" alt="Agave pool finish — PebbleTec PebbleSheen colorway option from After Hours Pool Co." width="1254" height="1254" loading="lazy" style="width:100%;height:100%;object-fit:contain;display:block;"/></div>
+      <div class="cw-head"><h3 class="cw-name" id="cw-agave">Agave</h3><p class="cw-price">Included</p></div>
+      <p class="cw-desc">Organic and sophisticated. Agave layers natural terrazzo with sage-toned tile for a pool that feels like it belongs in the landscape.</p>
+      <dl class="cw-specs">
+        <div class="cw-spec"><dt>Coping</dt><dd>24×24 Terrazzo Coping</dd></div>
+        <div class="cw-spec"><dt>Tile</dt><dd>Pattern Sage Porcelain Tile</dd></div>
+        <div class="cw-spec"><dt>Interior</dt><dd>PebbleTec PebbleSheen Ivory Mist</dd></div>
+      </dl>
+      <a class="cw-link" href="/gallery?colorway=agave">Explore Agave Pools &rarr;</a>
+    </article>
+    <article class="cw cw--nolink" aria-labelledby="cw-clementine">
+      <div class="cw-img" style="width:100%;aspect-ratio:4/3;overflow:hidden;"><img src="https://res.cloudinary.com/dueqxh9bo/image/upload/f_auto,q_auto/v1780158887/clementine_fq4z7k.png" alt="Clementine pool finish — PebbleTec PebbleSheen colorway option from After Hours Pool Co." width="1254" height="1254" loading="lazy" style="width:100%;height:100%;object-fit:contain;display:block;"/></div>
+      <div class="cw-head"><h3 class="cw-name" id="cw-clementine">Clementine</h3><p class="cw-price">Included</p></div>
+      <p class="cw-desc">Bold and distinctive. Our signature colorway pairs terrazzo coping with handcrafted glass tile and a deep blue finish for a pool that commands attention.</p>
+      <dl class="cw-specs">
+        <div class="cw-spec"><dt>Coping</dt><dd>24×24 Terrazzo Coping</dd></div>
+        <div class="cw-spec"><dt>Tile</dt><dd>Matte Finish Glass Tile</dd></div>
+        <div class="cw-spec"><dt>Interior</dt><dd>PebbleTec PebbleSheen Prism Blue</dd></div>
+      </dl>
+    </article>
+    <article class="cw" aria-labelledby="cw-sky-blue">
+      <div class="cw-img" style="width:100%;aspect-ratio:4/3;overflow:hidden;"><img src="https://res.cloudinary.com/dueqxh9bo/image/upload/f_auto,q_auto/v1780158887/sky_blue_iwpq3e.png" alt="Sky Blue pool finish — PebbleTec PebbleSheen colorway option from After Hours Pool Co." width="1254" height="1254" loading="lazy" style="width:100%;height:100%;object-fit:contain;display:block;"/></div>
+      <div class="cw-head"><h3 class="cw-name" id="cw-sky-blue">Sky Blue</h3><p class="cw-price">Included</p></div>
+      <p class="cw-desc">The quintessential pool. Crisp limestone, blue tile, and an aqua finish deliver the iconic backyard pool look done right.</p>
+      <dl class="cw-specs">
+        <div class="cw-spec"><dt>Coping</dt><dd>16×24 Limestone Coping</dd></div>
+        <div class="cw-spec"><dt>Tile</dt><dd>2×6 Blue Porcelain Tile</dd></div>
+        <div class="cw-spec"><dt>Interior</dt><dd>PebbleTec PebbleSheen Aqua Blue</dd></div>
+      </dl>
+      <a class="cw-link" href="/gallery?colorway=sky-blue">Explore Sky Blue Pools &rarr;</a>
+    </article>
+    <article class="cw cw--nolink" aria-labelledby="cw-slate">
+      <div class="cw-img" style="width:100%;aspect-ratio:4/3;overflow:hidden;"><img src="https://res.cloudinary.com/dueqxh9bo/image/upload/f_auto,q_auto/v1780158887/slate_vdqcjo.png" alt="Slate pool finish — PebbleTec PebbleSheen colorway option from After Hours Pool Co." width="1254" height="1254" loading="lazy" style="width:100%;height:100%;object-fit:contain;display:block;"/></div>
+      <div class="cw-head"><h3 class="cw-name" id="cw-slate">Slate</h3><p class="cw-price cw-price--premium">+$5,000</p></div>
+      <p class="cw-desc">Dark, moody, and modern. Slate pairs Japanese pencil tile with a Black Onyx finish for a pool unlike anything else in the Valley.</p>
+      <dl class="cw-specs">
+        <div class="cw-spec"><dt>Coping</dt><dd>16×24 Limestone Coping</dd></div>
+        <div class="cw-spec"><dt>Tile</dt><dd>Japanese Porcelain Pencil Tile</dd></div>
+        <div class="cw-spec"><dt>Interior</dt><dd>PebbleTec PebbleSheen Black Onyx</dd></div>
+      </dl>
+    </article>
     </div>
-    <div style="background:#fff;border:1px solid rgba(28,15,6,0.1);border-radius:4px;overflow:hidden;margin-bottom:32px;">
-      <!-- Photo placeholder -->
-      <div style="width:100%;aspect-ratio:4/3;background:#fff;overflow:hidden;">
-        <img src="https://res.cloudinary.com/dueqxh9bo/image/upload/f_auto,q_auto/v1780158887/sand_fbd6s2.png" alt="Sand pool finish — PebbleTec PebbleSheen colorway option from After Hours Pool Co." width="1254" height="1254" loading="lazy" style="width:100%;height:100%;object-fit:contain;display:block;">
-      </div>
-      <!-- Header -->
-      <div style="padding:24px 24px 0;display:flex;justify-content:space-between;align-items:flex-start;">
-        <div>
-          <p style="font-family:'Courier Prime',monospace;font-weight:700;font-size:22px;color:#1C0F06;margin-bottom:6px;">Sand</p>
-          <p style="font-family:'Courier Prime',monospace;font-size:13px;color:#1C0F06;line-height:1.7;opacity:0.65;max-width:380px;">Warm and earthy. Sand brings the desert palette into your backyard with soft beige tones that blend seamlessly with the Arizona landscape.</p>
-        </div>
-        <span style="font-family:'DM Sans',sans-serif;font-size:12px;font-weight:700;letter-spacing:0.1em;color:#2E7D32;white-space:nowrap;margin-left:16px;">Included</span>
-      </div>
-      <!-- Materials grid -->
-      <div style="margin:20px 24px 24px;border:1px solid rgba(28,15,6,0.08);border-radius:4px;overflow:hidden;">
-        <div style="display:grid;grid-template-columns:120px 1fr;border-bottom:1px solid rgba(28,15,6,0.08);">
-          <span style="padding:12px 14px;font-family:'DM Sans',sans-serif;font-size:10px;letter-spacing:0.16em;text-transform:uppercase;color:#1C0F06;opacity:0.4;border-right:1px solid rgba(28,15,6,0.08);display:flex;align-items:center;">Coping</span>
-          <span style="padding:12px 14px;font-family:'Courier Prime',monospace;font-size:13px;color:#1C0F06;">16×24 Limestone Coping</span>
-        </div>
-        <div style="display:grid;grid-template-columns:120px 1fr;border-bottom:1px solid rgba(28,15,6,0.08);">
-          <span style="padding:12px 14px;font-family:'DM Sans',sans-serif;font-size:10px;letter-spacing:0.16em;text-transform:uppercase;color:#1C0F06;opacity:0.4;border-right:1px solid rgba(28,15,6,0.08);display:flex;align-items:center;">Tile</span>
-          <span style="padding:12px 14px;font-family:'Courier Prime',monospace;font-size:13px;color:#1C0F06;">3×6 Beige Porcelain Tile</span>
-        </div>
-        <div style="display:grid;grid-template-columns:120px 1fr;">
-          <span style="padding:12px 14px;font-family:'DM Sans',sans-serif;font-size:10px;letter-spacing:0.16em;text-transform:uppercase;color:#1C0F06;opacity:0.4;border-right:1px solid rgba(28,15,6,0.08);display:flex;align-items:center;">Interior</span>
-          <span style="padding:12px 14px;font-family:'Courier Prime',monospace;font-size:13px;color:#1C0F06;">PebbleTec PebbleSheen White Diamonds</span>
-        </div>
-      </div>
-    </div>
-    <div style="background:#fff;border:1px solid rgba(28,15,6,0.1);border-radius:4px;overflow:hidden;margin-bottom:32px;">
-      <!-- Photo placeholder -->
-      <div style="width:100%;aspect-ratio:4/3;overflow:hidden;"><img src="https://res.cloudinary.com/dueqxh9bo/image/upload/f_auto,q_auto/v1780158887/agave_ot0nky.png" alt="Agave pool finish — PebbleTec PebbleSheen colorway option from After Hours Pool Co." width="1254" height="1254" loading="lazy" style="width:100%;height:100%;object-fit:contain;display:block;"/></div>
-      <!-- Header -->
-      <div style="padding:24px 24px 0;display:flex;justify-content:space-between;align-items:flex-start;">
-        <div>
-          <p style="font-family:'Courier Prime',monospace;font-weight:700;font-size:22px;color:#1C0F06;margin-bottom:6px;">Agave</p>
-          <p style="font-family:'Courier Prime',monospace;font-size:13px;color:#1C0F06;line-height:1.7;opacity:0.65;max-width:380px;">Organic and sophisticated. Agave layers natural terrazzo with sage-toned tile for a pool that feels like it belongs in the landscape.</p>
-        </div>
-        <span style="font-family:'DM Sans',sans-serif;font-size:12px;font-weight:700;letter-spacing:0.1em;color:#2E7D32;white-space:nowrap;margin-left:16px;">Included</span>
-      </div>
-      <!-- Materials grid -->
-      <div style="margin:20px 24px 24px;border:1px solid rgba(28,15,6,0.08);border-radius:4px;overflow:hidden;">
-        <div style="display:grid;grid-template-columns:120px 1fr;border-bottom:1px solid rgba(28,15,6,0.08);">
-          <span style="padding:12px 14px;font-family:'DM Sans',sans-serif;font-size:10px;letter-spacing:0.16em;text-transform:uppercase;color:#1C0F06;opacity:0.4;border-right:1px solid rgba(28,15,6,0.08);display:flex;align-items:center;">Coping</span>
-          <span style="padding:12px 14px;font-family:'Courier Prime',monospace;font-size:13px;color:#1C0F06;">24×24 Terrazzo Coping</span>
-        </div>
-        <div style="display:grid;grid-template-columns:120px 1fr;border-bottom:1px solid rgba(28,15,6,0.08);">
-          <span style="padding:12px 14px;font-family:'DM Sans',sans-serif;font-size:10px;letter-spacing:0.16em;text-transform:uppercase;color:#1C0F06;opacity:0.4;border-right:1px solid rgba(28,15,6,0.08);display:flex;align-items:center;">Tile</span>
-          <span style="padding:12px 14px;font-family:'Courier Prime',monospace;font-size:13px;color:#1C0F06;">Pattern Sage Porcelain Tile</span>
-        </div>
-        <div style="display:grid;grid-template-columns:120px 1fr;">
-          <span style="padding:12px 14px;font-family:'DM Sans',sans-serif;font-size:10px;letter-spacing:0.16em;text-transform:uppercase;color:#1C0F06;opacity:0.4;border-right:1px solid rgba(28,15,6,0.08);display:flex;align-items:center;">Interior</span>
-          <span style="padding:12px 14px;font-family:'Courier Prime',monospace;font-size:13px;color:#1C0F06;">PebbleTec PebbleSheen Ivory Mist</span>
-        </div>
-      </div>
-    </div>
-    <div style="background:#fff;border:1px solid rgba(28,15,6,0.1);border-radius:4px;overflow:hidden;margin-bottom:32px;">
-      <!-- Photo placeholder -->
-      <div style="width:100%;aspect-ratio:4/3;overflow:hidden;"><img src="https://res.cloudinary.com/dueqxh9bo/image/upload/f_auto,q_auto/v1780158887/clementine_fq4z7k.png" alt="Clementine pool finish — PebbleTec PebbleSheen colorway option from After Hours Pool Co." width="1254" height="1254" loading="lazy" style="width:100%;height:100%;object-fit:contain;display:block;"/></div>
-      <!-- Header -->
-      <div style="padding:24px 24px 0;display:flex;justify-content:space-between;align-items:flex-start;">
-        <div>
-          <p style="font-family:'Courier Prime',monospace;font-weight:700;font-size:22px;color:#1C0F06;margin-bottom:6px;">Clementine</p>
-          <p style="font-family:'Courier Prime',monospace;font-size:13px;color:#1C0F06;line-height:1.7;opacity:0.65;max-width:380px;">Bold and distinctive. Our signature colorway pairs terrazzo coping with handcrafted glass tile and a deep blue finish for a pool that commands attention.</p>
-        </div>
-        <span style="font-family:'DM Sans',sans-serif;font-size:12px;font-weight:700;letter-spacing:0.1em;color:#2E7D32;white-space:nowrap;margin-left:16px;">Included</span>
-      </div>
-      <!-- Materials grid -->
-      <div style="margin:20px 24px 24px;border:1px solid rgba(28,15,6,0.08);border-radius:4px;overflow:hidden;">
-        <div style="display:grid;grid-template-columns:120px 1fr;border-bottom:1px solid rgba(28,15,6,0.08);">
-          <span style="padding:12px 14px;font-family:'DM Sans',sans-serif;font-size:10px;letter-spacing:0.16em;text-transform:uppercase;color:#1C0F06;opacity:0.4;border-right:1px solid rgba(28,15,6,0.08);display:flex;align-items:center;">Coping</span>
-          <span style="padding:12px 14px;font-family:'Courier Prime',monospace;font-size:13px;color:#1C0F06;">24×24 Terrazzo Coping</span>
-        </div>
-        <div style="display:grid;grid-template-columns:120px 1fr;border-bottom:1px solid rgba(28,15,6,0.08);">
-          <span style="padding:12px 14px;font-family:'DM Sans',sans-serif;font-size:10px;letter-spacing:0.16em;text-transform:uppercase;color:#1C0F06;opacity:0.4;border-right:1px solid rgba(28,15,6,0.08);display:flex;align-items:center;">Tile</span>
-          <span style="padding:12px 14px;font-family:'Courier Prime',monospace;font-size:13px;color:#1C0F06;">Matte Finish Glass Tile</span>
-        </div>
-        <div style="display:grid;grid-template-columns:120px 1fr;">
-          <span style="padding:12px 14px;font-family:'DM Sans',sans-serif;font-size:10px;letter-spacing:0.16em;text-transform:uppercase;color:#1C0F06;opacity:0.4;border-right:1px solid rgba(28,15,6,0.08);display:flex;align-items:center;">Interior</span>
-          <span style="padding:12px 14px;font-family:'Courier Prime',monospace;font-size:13px;color:#1C0F06;">PebbleTec PebbleSheen Prism Blue</span>
-        </div>
-      </div>
-    </div>
-    <div style="background:#fff;border:1px solid rgba(28,15,6,0.1);border-radius:4px;overflow:hidden;margin-bottom:32px;">
-      <!-- Photo placeholder -->
-      <div style="width:100%;aspect-ratio:4/3;overflow:hidden;"><img src="https://res.cloudinary.com/dueqxh9bo/image/upload/f_auto,q_auto/v1780158887/sky_blue_iwpq3e.png" alt="Sky Blue pool finish — PebbleTec PebbleSheen colorway option from After Hours Pool Co." width="1254" height="1254" loading="lazy" style="width:100%;height:100%;object-fit:contain;display:block;"/></div>
-      <!-- Header -->
-      <div style="padding:24px 24px 0;display:flex;justify-content:space-between;align-items:flex-start;">
-        <div>
-          <p style="font-family:'Courier Prime',monospace;font-weight:700;font-size:22px;color:#1C0F06;margin-bottom:6px;">Sky Blue</p>
-          <p style="font-family:'Courier Prime',monospace;font-size:13px;color:#1C0F06;line-height:1.7;opacity:0.65;max-width:380px;">The quintessential pool. Crisp limestone, blue tile, and an aqua finish deliver the iconic backyard pool look done right.</p>
-        </div>
-        <span style="font-family:'DM Sans',sans-serif;font-size:12px;font-weight:700;letter-spacing:0.1em;color:#2E7D32;white-space:nowrap;margin-left:16px;">Included</span>
-      </div>
-      <!-- Materials grid -->
-      <div style="margin:20px 24px 24px;border:1px solid rgba(28,15,6,0.08);border-radius:4px;overflow:hidden;">
-        <div style="display:grid;grid-template-columns:120px 1fr;border-bottom:1px solid rgba(28,15,6,0.08);">
-          <span style="padding:12px 14px;font-family:'DM Sans',sans-serif;font-size:10px;letter-spacing:0.16em;text-transform:uppercase;color:#1C0F06;opacity:0.4;border-right:1px solid rgba(28,15,6,0.08);display:flex;align-items:center;">Coping</span>
-          <span style="padding:12px 14px;font-family:'Courier Prime',monospace;font-size:13px;color:#1C0F06;">16×24 Limestone Coping</span>
-        </div>
-        <div style="display:grid;grid-template-columns:120px 1fr;border-bottom:1px solid rgba(28,15,6,0.08);">
-          <span style="padding:12px 14px;font-family:'DM Sans',sans-serif;font-size:10px;letter-spacing:0.16em;text-transform:uppercase;color:#1C0F06;opacity:0.4;border-right:1px solid rgba(28,15,6,0.08);display:flex;align-items:center;">Tile</span>
-          <span style="padding:12px 14px;font-family:'Courier Prime',monospace;font-size:13px;color:#1C0F06;">2×6 Blue Porcelain Tile</span>
-        </div>
-        <div style="display:grid;grid-template-columns:120px 1fr;">
-          <span style="padding:12px 14px;font-family:'DM Sans',sans-serif;font-size:10px;letter-spacing:0.16em;text-transform:uppercase;color:#1C0F06;opacity:0.4;border-right:1px solid rgba(28,15,6,0.08);display:flex;align-items:center;">Interior</span>
-          <span style="padding:12px 14px;font-family:'Courier Prime',monospace;font-size:13px;color:#1C0F06;">PebbleTec PebbleSheen Aqua Blue</span>
-        </div>
-      </div>
-    </div>
-    <div style="background:#fff;border:1px solid rgba(28,15,6,0.1);border-radius:4px;overflow:hidden;margin-bottom:32px;">
-      <!-- Photo placeholder -->
-      <div style="width:100%;aspect-ratio:4/3;overflow:hidden;"><img src="https://res.cloudinary.com/dueqxh9bo/image/upload/f_auto,q_auto/v1780158887/slate_vdqcjo.png" alt="Slate pool finish — PebbleTec PebbleSheen colorway option from After Hours Pool Co." width="1254" height="1254" loading="lazy" style="width:100%;height:100%;object-fit:contain;display:block;"/></div>
-      <!-- Header -->
-      <div style="padding:24px 24px 0;display:flex;justify-content:space-between;align-items:flex-start;">
-        <div>
-          <p style="font-family:'Courier Prime',monospace;font-weight:700;font-size:22px;color:#1C0F06;margin-bottom:6px;">Slate</p>
-          <p style="font-family:'Courier Prime',monospace;font-size:13px;color:#1C0F06;line-height:1.7;opacity:0.65;max-width:380px;">Dark, moody, and modern. Slate pairs Japanese pencil tile with a Black Onyx finish for a pool unlike anything else in the Valley.</p>
-        </div>
-        <span style="font-family:'DM Sans',sans-serif;font-size:12px;font-weight:700;letter-spacing:0.1em;color:#1C0F06;white-space:nowrap;margin-left:16px;">+$5,000</span>
-      </div>
-      <!-- Materials grid -->
-      <div style="margin:20px 24px 24px;border:1px solid rgba(28,15,6,0.08);border-radius:4px;overflow:hidden;">
-        <div style="display:grid;grid-template-columns:120px 1fr;border-bottom:1px solid rgba(28,15,6,0.08);">
-          <span style="padding:12px 14px;font-family:'DM Sans',sans-serif;font-size:10px;letter-spacing:0.16em;text-transform:uppercase;color:#1C0F06;opacity:0.4;border-right:1px solid rgba(28,15,6,0.08);display:flex;align-items:center;">Coping</span>
-          <span style="padding:12px 14px;font-family:'Courier Prime',monospace;font-size:13px;color:#1C0F06;">16×24 Limestone Coping</span>
-        </div>
-        <div style="display:grid;grid-template-columns:120px 1fr;border-bottom:1px solid rgba(28,15,6,0.08);">
-          <span style="padding:12px 14px;font-family:'DM Sans',sans-serif;font-size:10px;letter-spacing:0.16em;text-transform:uppercase;color:#1C0F06;opacity:0.4;border-right:1px solid rgba(28,15,6,0.08);display:flex;align-items:center;">Tile</span>
-          <span style="padding:12px 14px;font-family:'Courier Prime',monospace;font-size:13px;color:#1C0F06;">Japanese Porcelain Pencil Tile</span>
-        </div>
-        <div style="display:grid;grid-template-columns:120px 1fr;">
-          <span style="padding:12px 14px;font-family:'DM Sans',sans-serif;font-size:10px;letter-spacing:0.16em;text-transform:uppercase;color:#1C0F06;opacity:0.4;border-right:1px solid rgba(28,15,6,0.08);display:flex;align-items:center;">Interior</span>
-          <span style="padding:12px 14px;font-family:'Courier Prime',monospace;font-size:13px;color:#1C0F06;">PebbleTec PebbleSheen Black Onyx</span>
-        </div>
-      </div>
-    </div>
-
-    <div style="text-align:center;margin-top:16px;">
-      <a href="/pools" class="btn-fill">Build Your Pool</a>
-    </div>
-
   </div>
 </section>
+
+<!-- CLOSING CTA -->
+<section class="cw-cta" aria-labelledby="cw-cta-title">
+  <h2 class="cw-cta-title" id="cw-cta-title">Make It Yours.</h2>
+  <p class="cw-cta-sub">Choose Your Pool, Find Your Colorway And Bring It All Together.</p>
+  <p class="cw-cta-btn"><a class="btn btn--fill" href="/pools">Price My Pool</a></p>
+</section>
+</main>
 
 <!-- SITE FOOTER: identical on every page; edit all pages together -->
 <footer class="sf">
