@@ -144,10 +144,6 @@
     .vis details{margin:-8px 16px 12px 48px;font:var(--t-fine);color:var(--ink-2);}
     .vis summary{display:inline-flex;align-items:center;min-height:44px;margin:-6px 0;cursor:pointer;color:var(--ink);font:var(--t-ui-sm);text-decoration:underline;text-underline-offset:3px;}
     .vis details p{margin-top:2px;}
-    .wf-pick{margin-top:var(--gap);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gap);}
-    .wf-pick[hidden]{display:none;}
-    .wf-pick .opt{gap:12px;padding:10px 14px 10px 10px;}
-    .wf-pick img{flex:none;width:72px;height:48px;border-radius:6px;object-fit:cover;}
 
     /* What's included */
     .inc{background:var(--card);border:1px solid var(--line);border-radius:var(--r);}
@@ -266,7 +262,7 @@
       .cfg{padding:0 12px 28px;}
       .panel{border-radius:14px;}
       .colors{grid-template-columns:repeat(2,minmax(0,1fr));}
-      .visuals,.wf-pick{grid-template-columns:minmax(0,1fr);}
+      .visuals{grid-template-columns:minmax(0,1fr);}
       .vis .opt{flex-direction:row;align-items:stretch;}
       .vis .img{flex:none;width:96px;aspect-ratio:auto;border-bottom:0;border-right:1px solid var(--line);}
       .vis .body{flex:1;display:grid;grid-template-columns:20px minmax(0,1fr);gap:0 10px;align-content:start;padding:12px 14px;}
@@ -678,7 +674,7 @@
           "@type": "Offer",
           "itemOffered": {
             "@type": "Service",
-            "name": "Water Feature or Rain Curtain"
+            "name": "Water Feature"
           },
           "price": "7500",
           "priceCurrency": "USD"
@@ -936,7 +932,7 @@
           "@type": "Offer",
           "itemOffered": {
             "@type": "Service",
-            "name": "Water Feature or Rain Curtain"
+            "name": "Water Feature"
           },
           "price": "7500",
           "priceCurrency": "USD"
@@ -1194,7 +1190,7 @@
           "@type": "Offer",
           "itemOffered": {
             "@type": "Service",
-            "name": "Water Feature or Rain Curtain"
+            "name": "Water Feature"
           },
           "price": "7500",
           "priceCurrency": "USD"
@@ -1513,7 +1509,7 @@ src="https://www.facebook.com/tr?id=1472955013947840&ev=PageView&noscript=1"
             </label>
             <div class="visuals">
               <div class="vis">
-                <label class="opt"><input type="checkbox" data-add="water-feature" aria-controls="wfPick">
+                <label class="opt"><input type="checkbox" data-add="water-feature">
                   <span class="img"><img src="https://res.cloudinary.com/dueqxh9bo/image/upload/c_fill,ar_16:9,g_center,f_auto,q_auto,w_640/v1781305555/image0_9_bomf4r.png" alt="" width="640" height="360" loading="lazy"></span>
                   <span class="body"><span class="ind ind--check" aria-hidden="true"></span><span class="grow"><span class="t-name">Water Feature</span><span class="t-desc">The Sound Of Moving Water, Day And Night.</span></span><span class="t-price">+$7,500</span></span>
                 </label>
@@ -1526,11 +1522,6 @@ src="https://www.facebook.com/tr?id=1472955013947840&ev=PageView&noscript=1"
                 <details><summary>Details</summary><p>Spa Builds Upgrade To iAquaLink Automation And The Jandy 2.7 VSPLUSHP Pump.</p></details>
               </div>
             </div>
-            <fieldset class="wf-pick" id="wfPick" hidden style="border:0">
-              <legend class="sr">Water Feature Style (Same Price)</legend>
-              <label class="opt"><input type="radio" name="wf" value="water-feature"><img src="https://res.cloudinary.com/dueqxh9bo/image/upload/c_fill,ar_3:2,g_center,f_auto,q_auto,w_160/v1781305555/image0_9_bomf4r.png" alt="" width="72" height="48"><span class="grow"><span class="t-name">Water Feature</span><span class="t-desc">Sheer Spillways</span></span><span class="ind ind--radio" aria-hidden="true"></span></label>
-              <label class="opt"><input type="radio" name="wf" value="rain-curtain"><img src="https://res.cloudinary.com/dueqxh9bo/image/upload/c_fill,ar_3:2,g_center,f_auto,q_auto,w_160/v1781305555/image1_5_gzxlwk.png" alt="" width="72" height="48"><span class="grow"><span class="t-name">Rain Curtain</span><span class="t-desc">Same Price</span></span><span class="ind ind--radio" aria-hidden="true"></span></label>
-            </fieldset>
           </div>
 
           <p class="group" style="margin-top:28px">Equipment &amp; Comfort</p>
@@ -1734,7 +1725,6 @@ var ADDONS = {   // in summary order
   "chiller":       { name: "Chiller",           price: 6500 },
   "in-floor":      { name: "In-Floor Cleaning", price: 12500 }
 };
-var WATER_FEATURES = { "water-feature": "Water Feature", "rain-curtain": "Rain Curtain" };
 
 /* Heat & Cool Pump already cools, so it can't be combined with a Chiller. Heater pairs with either one. */
 var CONFLICTS = { "heat-cool": ["chiller"], "chiller": ["heat-cool"] };
@@ -1748,7 +1738,7 @@ var CITIES = ["Phoenix", "Scottsdale", "Paradise Valley", "Cave Creek", "Carefre
               "Buckeye", "Litchfield Park", "Avondale", "Mesa", "Gilbert", "Chandler", "Tempe", "Ahwatukee", "Queen Creek"];
 var BONDING_GRID = { cities: ["Phoenix", "Chandler"], price: 1750, label: "Bonding Grid (Required By City Code)" };
 
-var state = { tier: "private", palette: "ivory", adds: {}, wf: "water-feature", city: "" };
+var state = { tier: "private", palette: "ivory", adds: {}, city: "" };
 
 /* ---------- helpers ---------- */
 function money(n) { return "$" + Math.round(n).toLocaleString("en-US"); }
@@ -1762,7 +1752,6 @@ function layoutName() { return (state.adds.baja ? "Baja" : "Standard") + (state.
 function blocked(key) { return (CONFLICTS[key] || []).some(function (k) { return state.adds[k]; }); }
 function bonding() { return BONDING_GRID.cities.indexOf(state.city) >= 0; }
 function addonLabel(key) {
-  if (key === "water-feature") return state.wf === "water-feature" ? "Water Feature" : "Water Feature: " + WATER_FEATURES[state.wf];
   if (key === "baja") return "Baja Shelf (" + TIERS[state.tier].baja + ")";
   return ADDONS[key].name;
 }
@@ -1801,14 +1790,12 @@ function render() {
   // inputs reflect state (also used when a saved link restores a build)
   document.querySelectorAll('input[name="size"]').forEach(function (i) { i.checked = i.value === state.tier; mark(i, i.checked); });
   document.querySelectorAll('input[name="palette"]').forEach(function (i) { i.checked = i.value === state.palette; mark(i, i.checked); });
-  document.querySelectorAll('input[name="wf"]').forEach(function (i) { i.checked = i.value === state.wf; mark(i, i.checked); });
   document.querySelectorAll("input[data-add]").forEach(function (i) {
     var k = i.dataset.add, off = blocked(k);
     i.checked = !!state.adds[k]; i.disabled = off; mark(i, i.checked);
     (i.closest(".vis") || i.closest(".opt")).classList.toggle("is-off", off);
     var why = i.closest(".opt").querySelector(".why"); if (why) why.textContent = off ? CONFLICT_NOTE[k] : "";
   });
-  document.getElementById("wfPick").hidden = !state.adds["water-feature"];
   document.getElementById("city").value = state.city;
   document.getElementById("spaImg").src = CLD + "e_trim/c_pad,ar_16:9,b_white,f_auto,q_auto,w_640/" + t.renders[(state.adds.baja ? "Baja" : "Standard") + " + Spa"];
 
@@ -1852,7 +1839,6 @@ document.addEventListener("change", function (e) {
   var i = e.target;
   if (i.name === "size") state.tier = i.value;
   else if (i.name === "palette") state.palette = i.value;
-  else if (i.name === "wf") state.wf = i.value;
   else if (i.dataset && i.dataset.add) { if (blocked(i.dataset.add)) { i.checked = false; return; } state.adds[i.dataset.add] = i.checked; }
   else if (i.id === "city") state.city = i.value;
   else return;
@@ -1882,7 +1868,6 @@ function shareURL() {
   var q = new URLSearchParams();
   q.set("size", state.tier); q.set("palette", state.palette);
   var adds = chosenAddons(); if (adds.length) q.set("add", adds.join(","));
-  if (state.adds["water-feature"]) q.set("wf", state.wf);
   if (state.city) q.set("city", slug(state.city));
   return location.origin + "/pools?" + q.toString() + "#build";
 }
@@ -1890,7 +1875,6 @@ function shareURL() {
   var q = new URLSearchParams(location.search);
   if (TIERS[q.get("size")]) state.tier = q.get("size");
   if (PALETTES.some(function (p) { return p.key === q.get("palette"); })) state.palette = q.get("palette");
-  if (WATER_FEATURES[q.get("wf")]) state.wf = q.get("wf");
   (q.get("add") || "").split(",").forEach(function (k) { if (ADDONS[k] && !blocked(k)) state.adds[k] = true; });
   var c = CITIES.filter(function (x) { return slug(x) === q.get("city"); })[0]; if (c) state.city = c;
 })();
