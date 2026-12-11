@@ -18,8 +18,10 @@
   <meta name="facebook-domain-verification" content="g802jqbjf23phbabhwm5ieop6rq2wl" />
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-  <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=DM+Sans:wght@300;400;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'"/>
-  <noscript><link href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=DM+Sans:wght@300;400;700&display=swap" rel="stylesheet"/></noscript>
+  <link rel="preload" href="/fonts/Brinell-Bold.woff2" as="font" type="font/woff2" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'"/>
+  <noscript><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"/></noscript>
+  <link rel="stylesheet" href="/css/design-system.css"/>
 <!-- Meta Pixel Code -->
 <script>
 !function(f,b,e,v,n,t,s)
@@ -42,81 +44,110 @@ src="https://www.facebook.com/tr?id=1472955013947840&ev=PageView&noscript=1"
 </noscript>
 <!-- End Meta Pixel Code -->
   <style>
+    /* Thank-you page. Brinell faces, typography tokens, colors and the card come from /css/design-system.css (the /pools system).
+       Roles: --t-step kickers; --t-display headline; --t-h2 section and card headings; --t-h3 size names; --t-title colorway
+       names; DM Sans tokens for body, specs, prices and labels. Cards: white, 1px hairline, 12px radius, no shadow. */
     *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
-    :root{color-scheme:light only;}
     html{background:#F3EBE1!important;scroll-behavior:smooth;}
-    body{background:#F3EBE1!important;color:#1C0F06!important;font-family:"Courier Prime",monospace;font-weight:300;line-height:1.7;overflow-x:hidden;}
+    body{background:#F3EBE1!important;color:#1C0F06!important;font:var(--t-body);overflow-x:hidden;}
+    section{font-synthesis:none;}   /* real font files only, never faux bold or italic */
 
     /* NAV */
     .topbar{position:fixed;top:0;left:0;right:0;z-index:101;height:32px;background:#C4521E!important;display:flex;align-items:center;justify-content:center;}
     .topbar span{font-family:"DM Sans",sans-serif!important;font-size:11px;letter-spacing:0.22em;text-transform:uppercase;color:#F3EBE1;font-weight:400;}
 
-    /* SHARED */
-    .section{padding:88px 40px;background:#F3EBE1!important;}
-    hr.div{border:none;border-top:1px solid rgba(196,82,30,0.13);margin:0;max-width:640px;margin-left:auto;margin-right:auto;}
+    /* Section rhythm, as on the homepage, measured on the visible ink: --space from a section's top edge (the hairline, or
+       the bottom of the fixed 96px bar) to its first cap tops or card edge and from a heading to its content; --edge from
+       the last text or card edge to the section's bottom edge. The --*-ink values are each style's own leading. */
+    :root{--bar:96px;--space:56px;--edge:64px;--kicker-ink-top:4px;--h2-ink-top:5px;--h2-ink-bottom:6px;--body-ink-top:5px;--body-ink-bottom:7px;--lead-ink-bottom:5.8px;}
+    @media(max-width:768px){:root{--space:40px;--edge:48px;}}
+    @media(max-width:700px){:root{--h2-ink-top:5px;--h2-ink-bottom:6px;--body-ink-top:3px;--body-ink-bottom:6.8px;--lead-ink-bottom:5.5px;}}
+    .section{padding:var(--space) 40px var(--edge);background:#F3EBE1!important;}
+    .section:has(> .inner > .ty-section-head){padding-top:calc(var(--space) - var(--h2-ink-top));}
+    .section:has(.ty-tiers-note){padding-bottom:calc(var(--edge) - var(--body-ink-bottom));}   /* ends on a line of text */
+    .section.center:not(.ty-hero){padding-top:calc(var(--space) - var(--body-ink-top));}        /* closing: starts on a line of text */
+    hr.div{border:0;height:1px;background:var(--line);margin:0 auto;max-width:640px;}
     .center{text-align:center;}
     .inner{max-width:640px;margin:0 auto;}
-    .eyebrow{font-size:14px;letter-spacing:0.28em;text-transform:uppercase;color:#C4521E;margin-bottom:18px;}
+    .eyebrow,.tc-punch-label{font:var(--t-step);letter-spacing:var(--t-step-ls);color:var(--accent);}
 
-    /* TIMECARD (matches site) */
-    .timecard{position:relative;z-index:2;background:#F5EDD9;border:1px solid rgba(196,82,30,0.25);border-radius:2px;padding:0;overflow:hidden;box-shadow:0 2px 12px rgba(28,15,6,0.08);}
-    .tc-header{border-bottom:1px solid rgba(28,15,6,0.15);padding:32px 28px;display:block;}
-    .tc-punch-label{font-size:13px;letter-spacing:0.2em;text-transform:uppercase;color:#1C0F06;margin-bottom:4px;}
-    .tc-pool-name{font-family:"Courier Prime",monospace;font-weight:700;font-size:32px;line-height:1.1;color:#1C0F06;}
+    /* HERO */
+    .ty-hero{padding-top:calc(var(--bar) + var(--space) - var(--kicker-ink-top));padding-bottom:calc(var(--edge) - var(--lead-ink-bottom));}
+    .ty-hero .eyebrow{margin-bottom:14px;}
+    .ty-hero-h{font:var(--t-display);letter-spacing:var(--t-display-ls);color:var(--ink);text-wrap:balance;margin-bottom:24px;}
+    .ty-lead{font:var(--t-body);color:var(--ink-2);max-width:560px;margin:0 auto 16px;text-wrap:pretty;}
+    .ty-lead-em{font:var(--t-ui);color:var(--ink);margin-bottom:0;}
 
-    /* THANK YOU PAGE */
-    .ty-hero{padding-top:148px;padding-bottom:60px;}
-    .ty-hero-h{font-family:"Courier Prime",monospace;font-weight:700;font-size:clamp(30px,5vw,48px);color:#1C0F06;line-height:1.12;margin-bottom:28px;}
-    .ty-lead{font-family:"DM Sans",sans-serif;font-size:16px;font-weight:400;color:#1C0F06;line-height:1.85;max-width:560px;margin:0 auto 18px;}
-    .ty-lead-em{font-family:"Courier Prime",monospace;font-weight:700;font-size:clamp(16px,2vw,19px);line-height:1.5;margin-top:6px;}
-
+    /* CARDS: the /pools card */
+    .timecard,.ty-tier,.ty-sign{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:none;}
+    .timecard{overflow:hidden;}
     .ty-card{max-width:560px;margin:0 auto;}
-    .ty-card-body{padding:28px 28px 32px;}
-    .ty-card-sub{font-family:"DM Sans",sans-serif;font-size:15px;color:#1C0F06;line-height:1.7;margin-bottom:22px;}
+    .tc-header{border-bottom:1px solid var(--line);padding:28px 28px 24px;}
+    .tc-punch-label{margin-bottom:8px;}
+    .tc-pool-name{font:var(--t-h2);letter-spacing:var(--t-h2-ls);color:var(--ink);text-wrap:balance;}
+    .ty-card-body{padding:24px 28px 28px;}
+    .ty-card-sub{font:var(--t-body);color:var(--ink-2);margin-bottom:12px;}
     .ty-list{list-style:none;}
-    .ty-list li{font-family:"Courier Prime",monospace;font-size:15px;color:#1C0F06;padding:11px 0 11px 26px;position:relative;border-bottom:1px solid rgba(28,15,6,0.08);}
-    .ty-list li::before{content:"";position:absolute;left:4px;top:18px;width:6px;height:6px;border-radius:50%;background:#C4521E;}
-    .ty-card-close{font-family:"Courier Prime",monospace;font-weight:700;font-size:14px;color:#1C0F06;margin-top:22px;text-align:center;}
+    .ty-list li{position:relative;padding:12px 0 12px 22px;border-bottom:1px solid var(--line);font:var(--t-body);color:var(--ink);}
+    .ty-list li::before{content:"";position:absolute;left:3px;top:calc(12px + 0.75em - 3px);width:6px;height:6px;border-radius:50%;background:var(--accent);}
+    .ty-card-close{font:var(--t-ui);color:var(--ink);margin-top:20px;text-align:center;}
+    .ty-card-close--note{font:var(--t-fine);color:var(--ink-2);margin-top:20px;}
 
-    .ty-tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;max-width:640px;margin:0 auto;}
-    .ty-tier{background:#F5EDD9;border:1px solid rgba(196,82,30,0.25);border-radius:2px;box-shadow:0 2px 12px rgba(28,15,6,0.08);padding:28px 18px;text-align:center;}
-    .ty-tier-name{font-family:"Courier Prime",monospace;font-weight:700;font-size:24px;color:#1C0F06;}
-    .ty-tier-dims{font-family:"DM Sans",sans-serif;font-size:13px;letter-spacing:0.06em;color:#957060;margin-top:6px;}
-    .ty-tier-price{font-family:"Courier Prime",monospace;font-weight:700;font-size:22px;color:#C4521E;margin-top:14px;}
-    .ty-tiers-note{font-family:"DM Sans",sans-serif;font-size:14px;color:#1C0F06;line-height:1.7;text-align:center;max-width:560px;margin:24px auto 0;}
+    /* SIZES */
+    .ty-section-head{font:var(--t-h2);letter-spacing:var(--t-h2-ls);color:var(--ink);text-align:center;margin-bottom:calc(var(--space) - var(--h2-ink-bottom));}
+    .ty-tiers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap);max-width:640px;margin:0 auto;}
+    .ty-tier{padding:24px 16px;text-align:center;}
+    .ty-tier-name{font:var(--t-h3);letter-spacing:var(--t-h3-ls);color:var(--ink);}
+    .ty-tier-dims{font:var(--t-ui-sm);color:var(--ink-2);margin-top:6px;}
+    .ty-tier-price{font:var(--t-price);font-size:19px;font-variant-numeric:tabular-nums;color:var(--accent);margin-top:12px;}
+    .ty-tiers-note{font:var(--t-body);color:var(--ink-2);text-align:center;max-width:560px;margin:24px auto 0;text-wrap:pretty;}
 
-    .ty-section-head{font-family:"Courier Prime",monospace;font-weight:700;font-size:13px;letter-spacing:0.2em;text-transform:uppercase;color:#C4521E;text-align:center;margin-bottom:14px;}
-    .ty-intro{font-family:"DM Sans",sans-serif;font-size:15px;color:#1C0F06;line-height:1.8;text-align:center;max-width:560px;margin:0 auto 28px;}
-    .ty-colorways{max-width:520px;margin:0 auto;}
-    .ty-color-row{display:flex;align-items:flex-start;gap:14px;padding:14px 0;border-bottom:1px solid rgba(28,15,6,0.08);}
-    .ty-dot{flex:0 0 auto;width:18px;height:18px;border-radius:50%;margin-top:3px;border:1px solid rgba(28,15,6,0.15);}
-    .ty-color-name{font-family:"Courier Prime",monospace;font-weight:700;font-size:15px;color:#1C0F06;}
-    .ty-color-desc{font-family:"DM Sans",sans-serif;font-size:14px;color:#1C0F06;line-height:1.6;opacity:0.85;}
+    /* COLORWAYS: a heading with an intro under it */
+    .ty-section-head:has(+ .ty-intro){margin-bottom:16px;}
+    .ty-intro{font:var(--t-body);color:var(--ink-2);text-align:center;max-width:560px;margin:0 auto calc(var(--space) - var(--body-ink-bottom));text-wrap:pretty;}
+    .ty-colorways{max-width:520px;margin:0 auto;border-top:1px solid var(--line);}
+    .ty-color-row{display:flex;align-items:center;gap:16px;padding:14px 0;border-bottom:1px solid var(--line);}
+    .ty-dot{flex:none;width:28px;height:28px;border-radius:50%;box-shadow:0 0 0 1px var(--line);border:0;margin:0;}
+    .ty-color-name{display:block;font:var(--t-title);letter-spacing:var(--t-title-ls);color:var(--ink);}
+    .ty-color-desc{font:var(--t-fine);color:var(--ink-2);margin-top:2px;}
 
-    .ty-check-list{margin-top:6px;}
-    .ty-check-row{display:flex;align-items:flex-start;gap:12px;padding:14px 0;border-bottom:1px solid rgba(28,15,6,0.08);}
-    .ty-check{flex:0 0 auto;color:#C4521E;font-weight:700;font-size:16px;line-height:1.5;}
-    .ty-check-text{font-family:"DM Sans",sans-serif;font-size:14px;color:#1C0F06;line-height:1.65;}
-    .ty-check-text b{font-family:"Courier Prime",monospace;font-weight:700;}
+    /* SITE REQUIREMENTS */
+    .ty-check-list{border-top:1px solid var(--line);}
+    .ty-check-row{display:flex;align-items:flex-start;gap:12px;padding:14px 0;border-bottom:1px solid var(--line);}
+    .ty-check{flex:none;color:var(--accent);font:600 16px/1.5 var(--sans);}
+    .ty-check-text{font:var(--t-body);color:var(--ink-2);}
+    .ty-check-text b{font-weight:600;color:var(--ink);}
 
-    .ty-closing-line{font-family:"DM Sans",sans-serif;font-size:16px;color:#1C0F06;line-height:1.8;max-width:520px;margin:0 auto 32px;}
-    .ty-closing-line a{color:#C4521E;text-decoration:underline;}
-    .ty-sign{display:inline-block;background:#F5EDD9;border:1px solid rgba(196,82,30,0.25);border-radius:2px;box-shadow:0 2px 12px rgba(28,15,6,0.08);padding:28px 44px;}
-    .ty-sign-name{font-family:"Courier Prime",monospace;font-weight:700;font-size:20px;color:#1C0F06;}
-    .ty-sign-co{font-family:"DM Sans",sans-serif;font-size:13px;letter-spacing:0.1em;text-transform:uppercase;color:#957060;margin-top:6px;}
-    .ty-sign-contact{font-family:"DM Sans",sans-serif;font-size:14px;color:#1C0F06;margin-top:14px;line-height:1.9;}
-    .ty-sign-contact a{color:#1C0F06;text-decoration:none;}
-    .ty-sign-contact a:hover{color:#C4521E;}
+    /* CLOSING */
+    .ty-closing-line{font:var(--t-body);color:var(--ink);max-width:520px;margin:0 auto 32px;}
+    .ty-closing-line a{font-weight:500;color:var(--accent);text-decoration:underline;text-underline-offset:3px;}
+    .ty-sign{display:inline-block;min-width:280px;padding:28px 40px;}
+    .ty-sign-name{font:var(--t-h3);letter-spacing:var(--t-h3-ls);color:var(--ink);}
+    .ty-sign-co{font:var(--t-ui-sm);color:var(--ink-2);margin-top:6px;}
+    .ty-sign-contact{font:var(--t-body);line-height:2;color:var(--ink);margin-top:16px;padding-top:14px;border-top:1px solid var(--line);}
+    .ty-sign-contact a{color:var(--ink);text-decoration:none;transition:color 0.2s;}
+    @media(hover:hover){.ty-sign-contact a:hover{color:var(--accent);}}
 
+    /* DESKTOP-ONLY / MOBILE-ONLY tuning */
     @media(max-width:768px){
-      .section{padding:64px 20px;}
-      .ty-hero{padding-top:128px;}
+      .section{padding-left:20px;padding-right:20px;}
     }
-    @media(max-width:600px){
-      .ty-tiers{grid-template-columns:1fr;}
+    @media(max-width:700px){
+      .ty-hero-h{margin-bottom:20px;}
+      .tc-header{padding:24px 20px 20px;}
+      .ty-card-body{padding:20px 20px 24px;}
+      .ty-list li{padding-top:11px;padding-bottom:11px;}
+      .ty-list li::before{top:calc(11px + 0.725em - 3px);}
+      /* sizes as rows: name and dimensions left, price right */
+      .ty-tiers{grid-template-columns:1fr;gap:8px;}
+      .ty-tier{display:grid;grid-template-columns:1fr auto;grid-template-rows:auto auto;column-gap:16px;align-items:baseline;padding:16px 20px;text-align:left;}
+      .ty-tier-dims{grid-column:1;grid-row:2;margin-top:2px;}
+      .ty-tier-price{grid-column:2;grid-row:1 / span 2;align-self:center;margin-top:0;font-size:17px;}
+      .ty-tiers-note{margin-top:20px;}
+      .ty-dot{width:24px;height:24px;}
+      .ty-sign{display:block;min-width:0;padding:24px 20px;}
     }
   </style>
-  <link rel="stylesheet" href="/fonts/brinell-footer.css"/>
   <style>
     /* SITE FOOTER: identical on every page; edit all pages together */
     footer.sf{display:block;background:#F3EBE1!important;padding:0 40px;border:0;border-top:1px solid rgba(28,15,6,0.15);text-align:left;font-family:"DM Sans",sans-serif;font-size:16px;font-weight:400;line-height:1.5;letter-spacing:normal;color:#1C0F06;}
@@ -269,7 +300,7 @@ src="https://www.facebook.com/tr?id=1472955013947840&ev=PageView&noscript=1"
 <section class="section center ty-hero">
   <div class="inner">
     <p class="eyebrow">Request Received</p>
-    <h1 class="ty-hero-h">You're about to have the best backyard on the block.</h1>
+    <h1 class="ty-hero-h">You're About to Have the Best Backyard on the Block.</h1>
     <p class="ty-lead">We got your message, and honestly, we're excited for you. Whether you're imagining weekend hangs, summer nights with the family, or just finally having the backyard you've been putting off, you're in the right place.</p>
     <p class="ty-lead ty-lead-em">Either Kayne or Michael (the two owners) will personally reach out within 24 hours to get the conversation started.</p>
   </div>
@@ -281,7 +312,7 @@ src="https://www.facebook.com/tr?id=1472955013947840&ev=PageView&noscript=1"
 <section class="section">
   <div class="inner">
     <div class="timecard ty-card">
-      <div class="tc-header" style="text-align:center;">
+      <div class="tc-header center">
         <div class="tc-punch-label">Standard Inclusions</div>
         <div class="tc-pool-name">What's Included</div>
       </div>
@@ -354,21 +385,21 @@ src="https://www.facebook.com/tr?id=1472955013947840&ev=PageView&noscript=1"
 <section class="section">
   <div class="inner">
     <div class="timecard ty-card">
-      <div class="tc-header" style="text-align:center;">
+      <div class="tc-header center">
         <div class="tc-punch-label">Site Requirements</div>
         <div class="tc-pool-name">Does Your Backyard Qualify?</div>
       </div>
       <div class="ty-card-body">
         <p class="ty-card-sub">Our all-inclusive pricing is built around a straightforward build process. Here's what we need to be true for our pricing to apply:</p>
         <div class="ty-check-list">
-          <div class="ty-check-row"><span class="ty-check">&#10003;</span><div class="ty-check-text"><b>Relatively flat yard.</b> No slopes or hillsides.</div></div>
-          <div class="ty-check-row"><span class="ty-check">&#10003;</span><div class="ty-check-text"><b>Cleared workspace.</b> Existing grass, pavers, or hardscape needs to be cleared prior to build. Demo and clearing isn't included in our pool pricing. We can quote it separately or you can hire it out. We'll talk through it on the call.</div></div>
-          <div class="ty-check-row"><span class="ty-check">&#10003;</span><div class="ty-check-text"><b>Minimum 4-foot gate access.</b> Our excavation equipment needs room to get in. If your gate is smaller, we'll need to discuss options.</div></div>
-          <div class="ty-check-row"><span class="ty-check">&#10003;</span><div class="ty-check-text"><b>Equipment placement within 40 feet of the waterline.</b> Our equipment pad needs to be within 40 feet of the pool's edge.</div></div>
-          <div class="ty-check-row"><span class="ty-check">&#10003;</span><div class="ty-check-text"><b>Main power panel within 100 feet.</b> Electrical runs beyond 100 feet will require a separate quote.</div></div>
-          <div class="ty-check-row"><span class="ty-check">&#10003;</span><div class="ty-check-text"><b>No hard dig.</b> Some properties have caliche, rock, or other underground conditions that can't be identified until excavation begins. If we hit hard dig, that cost is separate and we'll flag it immediately before proceeding.</div></div>
+          <div class="ty-check-row"><span class="ty-check">&#10003;</span><div class="ty-check-text"><b>Relatively Flat Yard.</b> No slopes or hillsides.</div></div>
+          <div class="ty-check-row"><span class="ty-check">&#10003;</span><div class="ty-check-text"><b>Cleared Workspace.</b> Existing grass, pavers, or hardscape needs to be cleared prior to build. Demo and clearing isn't included in our pool pricing. We can quote it separately or you can hire it out. We'll talk through it on the call.</div></div>
+          <div class="ty-check-row"><span class="ty-check">&#10003;</span><div class="ty-check-text"><b>Minimum 4-Foot Gate Access.</b> Our excavation equipment needs room to get in. If your gate is smaller, we'll need to discuss options.</div></div>
+          <div class="ty-check-row"><span class="ty-check">&#10003;</span><div class="ty-check-text"><b>Equipment Placement Within 40 Feet of the Waterline.</b> Our equipment pad needs to be within 40 feet of the pool's edge.</div></div>
+          <div class="ty-check-row"><span class="ty-check">&#10003;</span><div class="ty-check-text"><b>Main Power Panel Within 100 Feet.</b> Electrical runs beyond 100 feet will require a separate quote.</div></div>
+          <div class="ty-check-row"><span class="ty-check">&#10003;</span><div class="ty-check-text"><b>No Hard Dig.</b> Some properties have caliche, rock, or other underground conditions that can't be identified until excavation begins. If we hit hard dig, that cost is separate and we'll flag it immediately before proceeding.</div></div>
         </div>
-        <p class="ty-card-close" style="margin-top:24px;font-weight:400;font-family:'DM Sans',sans-serif;font-size:14px;line-height:1.7;">Not sure if your yard qualifies? That's exactly what our first call is for. We'll talk through it together.</p>
+        <p class="ty-card-close ty-card-close--note">Not sure if your yard qualifies? That's exactly what our first call is for. We'll talk through it together.</p>
       </div>
     </div>
   </div>
