@@ -87,7 +87,7 @@
     @media(max-width:600px){
       /* Image runs taller than the hero and is anchored to its bottom, lifting the blue tile and waterline above the text;
          the darkening gradient covers only the lower part, behind the text. */
-      #hero .hero-img{top:auto;bottom:0;height:128%;}
+      #hero .hero-img{top:auto;bottom:-4%;height:128%;}   /* 4% lower than flush: the largest shift that keeps the waterline clear of the headline at 360px */
       #hero::after{height:52%;background:linear-gradient(to top,rgba(28,15,6,0.72) 0%,rgba(28,15,6,0.5) 55%,rgba(28,15,6,0) 100%);}
       #hero .hero-h--stack{font-size:min(36px,calc((100vw - 48px) / 12.2));}   /* each of the three lines stays on one line down to 320px */
       #hero .hero-support--d{display:none;}
