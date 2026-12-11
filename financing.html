@@ -129,13 +129,14 @@
     .fn-res-row dd{margin-top:6px;font:500 28px/1.2 var(--sans);color:#F3EBE1;font-variant-numeric:tabular-nums;}
 
     /* Closing call to action */
-    .fn-cta{margin-top:40px;padding:calc(64px - var(--sect-top)) 40px 64px;background:#F3EBE1;border-radius:16px;text-align:center;}
-    .fn-cta .fn-heading{font:600 36px/1.12 var(--brinell);letter-spacing:-0.01em;}   /* below the hero headline */
-    .fn-cta .fn-lead{margin-top:calc(20px - var(--cta-h-bottom) - var(--lead-top));}
-    .fn-cta .btn{margin-top:calc(32px - var(--cta-h-bottom));}
+    /* Compact call-to-action bar under the calculator: text left, Apply button right */
+    .fn-cta{display:flex;align-items:center;justify-content:space-between;gap:24px;margin-top:16px;padding:24px 32px;background:#F3EBE1;border-radius:16px;}
+    .fn-cta-title{font:600 24px/1.2 var(--brinell);letter-spacing:-0.005em;color:#1C0F06;}
+    .fn-cta-sub{margin-top:4px;font:400 15px/1.5 var(--sans);color:var(--ink-2);}
+    .fn-cta .btn{flex:none;}
     .btn:focus-visible,.fn-disc a:focus-visible{outline:2px solid #C4521E;outline-offset:3px;}
 
-    .fn-discs{max-width:860px;margin:calc(32px - var(--small-top)) auto 0;padding-bottom:calc(var(--disc-end) - var(--small-bottom));}
+    .fn-discs{max-width:860px;margin:calc(20px - var(--small-top)) auto 0;padding-bottom:calc(var(--disc-end) - var(--small-bottom));}
     .fn-disc + .fn-disc{margin-top:8px;}
     .fn-disc a{color:#C4521E;text-decoration:underline;text-underline-offset:3px;}
     .fn-disc{font:400 13px/1.6 var(--sans);color:var(--ink-2);text-align:center;}
@@ -157,7 +158,6 @@
       .fn-panel-title{font-size:30px;}
       .fn-panel p{font-size:16px;}
       .fn-box-title{padding-top:calc(28px - var(--sect-top));}
-      .fn-cta .fn-heading{font-size:28px;}
       .fn-lead{font-size:16px;}
       .fn-bens{margin-top:calc(24px - var(--sect-bottom));}
       .fn-ben{padding:20px 12px 22px;}
@@ -172,7 +172,8 @@
       .fn-res-row dd{font-size:23px;}
       .fn-money--amt{width:136px;} .fn-money--apr{width:92px;}
       .fn-ticks--amt{margin-left:152px;}
-      .fn-cta{margin-top:32px;padding:calc(40px - var(--sect-top)) 20px 40px;}
+      .fn-cta{flex-direction:column;align-items:stretch;gap:16px;margin-top:16px;padding:20px;border-radius:14px;}
+      .fn-cta .btn{width:100%;}
     }
   </style>
   <script type="application/ld+json">
@@ -468,7 +469,10 @@ src="https://www.facebook.com/tr?id=1472955013947840&ev=PageView&noscript=1"
   </form>
 
   <section class="fn-cta" aria-labelledby="fn-cta-title">
-    <h2 class="fn-heading" id="fn-cta-title">Ready When You Are.</h2>
+    <div class="fn-cta-text">
+      <h2 class="fn-cta-title" id="fn-cta-title">Ready When You Are.</h2>
+      <p class="fn-cta-sub">Apply directly through our financing partner, Lyon Financial.</p>
+    </div>
     <a class="btn btn--fill" data-apply target="_blank" rel="noopener">Apply for Financing<span class="fn-sr"> (opens in a new tab)</span></a>
   </section>
 
