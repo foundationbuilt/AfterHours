@@ -53,31 +53,37 @@
        96px bar) to the heading's cap tops and from the heading to its content; --edge from the last content to the bottom edge.
        The --*-ink values are each style's own leading above its cap tops / below its baseline. */
     :root{--bar:96px;--space:56px;--edge:64px;--display-ink-top:6px;--display-ink-bottom:9px;--section-ink-top:5px;--section-ink-bottom:8px;
-      --tab-ink-top:13px;--body-ink-bottom:6px;--cap-ink-bottom:4px;}
+      --body-ink-bottom:6px;--cap-ink-bottom:4px;}
     @media(max-width:768px){:root{--space:40px;--edge:48px;}}
-    @media(max-width:700px){:root{--display-ink-top:4px;--display-ink-bottom:7px;--section-ink-top:5px;--section-ink-bottom:7px;--tab-ink-top:16px;--body-ink-bottom:6px;}}
+    @media(max-width:700px){:root{--display-ink-top:4px;--display-ink-bottom:7px;--section-ink-top:5px;--section-ink-bottom:7px;--body-ink-bottom:6px;}}
 
     /* GALLERY PAGE: architectural lookbook */
     .gal-section{padding:calc(var(--bar) + var(--space) - var(--display-ink-top)) 40px calc(var(--edge) - var(--cap-ink-bottom));background:#F3EBE1;}
     .gal-wrap{max-width:1240px;margin:0 auto;}
     .gal-title{font:var(--t-display);letter-spacing:var(--t-display-ls);color:var(--ink);text-align:center;margin:0;white-space:nowrap;}
-    @media(max-width:700px){.gal-title{font-size:min(36px,calc((100vw - 40px) / 6.4));}}   /* only shrinks on very narrow phones, so "Made for Life" never wraps */
+    @media(max-width:700px){.gal-title{font-size:min(37px,calc((100vw - 40px) / 6.4));line-height:1.02;}}   /* tight two-line stack; only shrinks on very narrow phones, so "Made for Life" never wraps */
 
     /* Filters: size as a text nav (the homepage size tabs), colorway as swatches */
-    .lk-filters{margin-top:calc(var(--space) - var(--display-ink-bottom) - var(--tab-ink-top));}   /* tab text, not its 44px tap box, sits --space under the heading */
+    /* Filter spacing, measured on the visible ink: headline baseline to the size tabs' cap tops --gap-cat; tab baseline to
+       the swatch chips --gap-sw; swatch label baseline to the photographs --gap-photo. The --*-ink values are the space
+       between the text and its tap box (tabs are 44px tall; swatch buttons have 4px padding). */
+    :root{--gap-cat:32px;--gap-sw:24px;--gap-photo:32px;--lk-head-bottom:8px;--lk-tab-top:14.3px;--lk-tab-bottom:16.7px;--lk-label-bottom:4.9px;}
+    @media(max-width:900px){:root{--gap-cat:24px;--gap-sw:20px;--gap-photo:24px;}}
+    @media(max-width:700px){:root{--lk-head-bottom:5.7px;--lk-tab-top:15.3px;--lk-tab-bottom:17.8px;--lk-label-bottom:4.6px;}}   /* 37px/1.02 headline, 15px tabs, 12px labels */
+    .lk-filters{margin-top:calc(var(--gap-cat) - var(--lk-head-bottom) - var(--lk-tab-top));}
     .lk-scroll{display:flex;justify-content:center;}
     .lk-tiers{display:flex;gap:40px;}
-    .lk-tier{position:relative;min-height:44px;padding:0;border:0;background:none;cursor:pointer;font:var(--t-title);letter-spacing:var(--t-title-ls);white-space:nowrap;color:var(--ink);transition:color 0.2s;}
+    .lk-tier{position:relative;min-height:44px;min-width:44px;padding:0;border:0;background:none;cursor:pointer;font:500 18px/1.3 var(--sans);letter-spacing:0;white-space:nowrap;color:var(--ink);transition:color 0.2s;}
     .lk-tier::after{content:"";position:absolute;left:0;right:0;bottom:6px;height:1.5px;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform 0.25s ease;}
     .lk-tier[aria-pressed="true"]{color:var(--accent);}
     @media(hover:hover){.lk-tier:hover:not(:disabled){color:var(--accent);}}   /* no sticky hover colour after a tap on touch screens */
     .lk-tier[aria-pressed="true"]::after{transform:scaleX(1);}
-    .lk-swatches{display:flex;gap:24px;margin-top:20px;}
+    .lk-swatches{display:flex;gap:24px;margin-top:calc(var(--gap-sw) - var(--lk-tab-bottom) - 4px);}
     .lk-swatch{display:flex;flex-direction:column;align-items:center;gap:8px;min-width:56px;padding:4px 0;border:0;background:none;cursor:pointer;}
     .lk-chip{display:block;width:40px;height:40px;border-radius:50%;box-shadow:0 0 0 1px var(--line);transition:box-shadow 0.2s;}
     .lk-chip img{display:block;width:100%;height:100%;border-radius:50%;}
     .lk-chip--all{background:conic-gradient(#F5F0E8 0 60deg,#C9B99A 60deg 120deg,#8FA88A 120deg 180deg,#C4521E 180deg 240deg,#5B8FA8 240deg 300deg,#4A4F54 300deg 360deg);}
-    .lk-swatch-name{font:var(--t-ui-sm);white-space:nowrap;color:var(--ink);transition:color 0.2s;}
+    .lk-swatch-name{font:500 13px/1.3 var(--sans);white-space:nowrap;color:var(--ink);transition:color 0.2s;}
     .lk-swatch[aria-pressed="true"] .lk-swatch-name{color:var(--accent);}
     @media(hover:hover){.lk-swatch:hover:not(:disabled) .lk-swatch-name{color:var(--accent);}}
     .lk-swatch[aria-pressed="true"] .lk-chip{box-shadow:0 0 0 3px #F3EBE1,0 0 0 4px var(--accent);}
@@ -86,7 +92,7 @@
     .lk-tier:focus-visible,.lk-swatch:focus-visible,.lk-photo:focus-visible{outline:2px solid var(--accent);outline-offset:4px;}
 
     /* Justified grid: photos shown whole at their own aspect ratio; widths set by flex-grow = aspect ratio */
-    .lk-grid{display:flex;flex-direction:column;gap:24px;margin-top:56px;}
+    .lk-grid{display:flex;flex-direction:column;gap:24px;margin-top:calc(var(--gap-photo) - var(--lk-label-bottom) - 4px);}
     .lk-row{display:flex;gap:24px;align-items:flex-start;}
     .lk-item{flex:1 1 0;margin:0;min-width:0;}
     .lk-photo{display:block;width:100%;padding:0;border:0;background:#EADFCF;cursor:zoom-in;}
@@ -126,16 +132,17 @@
       .lk-scroll{justify-content:flex-start;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;margin:0 -20px;padding:0 20px;}
       .lk-scroll::-webkit-scrollbar{display:none;}
       .lk-tiers,.lk-swatches{margin-left:auto;margin-right:auto;}
-      /* size tabs: one line, thin dividers centred between options */
+      /* size tabs: one centred line, no dividers */
       .lk-scroll:first-child{padding:0 8px;}
-      .lk-tiers{flex:1 1 auto;max-width:420px;justify-content:space-between;align-items:center;gap:6px;}
-      .lk-div{display:block;flex:none;width:1px;height:14px;background:rgba(28,15,6,0.25);}
+      .lk-tiers{flex:0 1 auto;justify-content:center;align-items:center;gap:28px;}
+      .lk-tier{font-size:15px;}
       /* colorway swatches: wrap, 4 on top and 3 below, no scrolling */
-      .lk-swatches{flex:1 1 auto;flex-wrap:wrap;justify-content:center;column-gap:20px;row-gap:0;margin-top:16px;}
+      .lk-swatches{flex:1 1 auto;flex-wrap:wrap;justify-content:center;column-gap:20px;row-gap:0;}
+      .lk-chip{width:36px;height:36px;}
+      .lk-swatch-name{font-size:12px;}
       .lk-swatches::after{content:"";flex-basis:100%;height:0;order:2;}
       .lk-swatch:nth-child(-n+4){order:1;}
       .lk-swatch:nth-child(n+5){order:3;margin-top:12px;}
-      .lk-grid{margin-top:40px;}
       .gal-cta{padding-left:20px;padding-right:20px;}
       .gal-lb-stage{padding:64px 12px 12px;}
       .gal-lb-prev,.gal-lb-next{top:auto;bottom:16px;transform:none;}
