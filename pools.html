@@ -55,7 +55,7 @@
       --t-title:600 19px/1.28 var(--brinell);     --t-title-ls:0;            /* product, colorway, upgrade names */
       --t-item:500 18px/1.3 var(--brinell);       --t-item-ls:0;             /* summary line items */
       --t-step:500 16px/1.3 var(--brinell);       --t-step-ls:0.01em;        /* Step 01-03, pop-up kicker */
-      --t-price-label:500 21px/1.25 var(--brinell); --t-price-label-ls:0;    /* Your Pool Price, Total */
+      --t-price-label:500 26px/1.2 var(--brinell); --t-price-label-ls:0;     /* Total (summary) */
       --t-total:600 35px/1.08 var(--brinell);     --t-total-ls:-0.01em;      /* main dollar amounts */
       --t-price:600 17px/1.3 var(--sans);                                    /* product prices */
       --t-body:400 16px/1.5 var(--sans);                                     /* descriptions, specs */
@@ -183,19 +183,20 @@
     .btn--fill{background:var(--accent);color:#F3EBE1;}
     .btn--line{background:transparent;color:var(--ink);border-color:rgba(28,15,6,0.5);}
     @media(hover:hover){.btn--fill:hover{opacity:0.88;}.btn--line:hover{border-color:var(--ink);}}
-    .text-link{display:inline-flex;align-items:center;min-height:44px;padding:0 4px;font:var(--t-ui);color:var(--ink);text-decoration:underline;text-underline-offset:3px;}
 
     /* Summary (last section of the configuration panel) */
-    .sum-plan{display:flex;justify-content:center;padding:20px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);}
+    .sum-plan{display:flex;justify-content:center;padding:4px 0;}
     .sum-plan img{width:auto;height:auto;max-width:100%;max-height:170px;}   /* plan is rotated horizontal by Cloudinary (a_90) */
-    .sum-plan + .lines{margin-top:var(--gap);}
-    /* Total as a receipt row: label in line with the item names, amount in line with the item prices */
-    .sum-price{--name-inset:17px;--price-inset:calc(19px + var(--edit-w));margin-top:24px;}
-    .sum-total{display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding:0 var(--price-inset) 0 var(--name-inset);}
-    .sum-total .total{margin-top:0;font-variant-numeric:tabular-nums;}
-    .sum-meta{padding:0 var(--price-inset) 0 var(--name-inset);text-align:right;}
-    .sum-price .ctas{flex-direction:column;align-items:stretch;gap:6px;}
-    .sum-price .ctas .text-link{align-self:center;}
+    .sum-plan + .lines{margin-top:16px;}
+    /* Pricing: centered stack (label, price, estimate, city note), then the checkmarks as a centered group */
+    .sum-price{margin-top:28px;text-align:center;}
+    .sum-total .total{margin-top:2px;font-variant-numeric:tabular-nums;}
+    .sum-meta .mo{margin-top:6px;}
+    .sum-meta{padding-bottom:20px;border-bottom:1px solid var(--line);}
+    .sum-meta .fine{margin-top:4px;}
+    .sum-price .vals{width:fit-content;margin:20px auto 0;padding-top:0;border-top:0;text-align:left;}
+    .sum-price .ctas{justify-content:center;margin-top:22px;}
+    .sum-price .ctas .btn{min-height:44px;padding:0 32px;}
     .vals{margin-top:20px;padding-top:18px;border-top:1px solid var(--line);list-style:none;font:var(--t-benefit);color:var(--ink);}
     .vals li{position:relative;padding-left:26px;}
     .vals li + li{margin-top:10px;}
@@ -249,7 +250,7 @@
         --t-title:600 16px/1.28 var(--brinell);
         --t-item:500 16px/1.3 var(--brinell);
         --t-step:500 15px/1.3 var(--brinell);
-        --t-price-label:500 18px/1.25 var(--brinell);
+        --t-price-label:500 22px/1.2 var(--brinell);
         --t-total:600 30px/1.08 var(--brinell);
         --t-price:600 16px/1.3 var(--sans);
         --t-body:400 15px/1.45 var(--sans);
@@ -266,7 +267,8 @@
       .pbar #bCity::before{content:none;}
       .pbar .btn{min-height:44px;padding:0 18px;font-size:13px;}
       body{padding-bottom:calc(72px + env(safe-area-inset-bottom));}
-      .sum-plan{padding:16px;}
+      .sum-plan{padding:2px 0;}
+      .sum-price .ctas .btn{flex:1 1 100%;}
       .cfg{padding:0 12px 28px;}
       .panel{border-radius:14px;}
       .colors{grid-template-columns:repeat(2,minmax(0,1fr));}
@@ -1587,7 +1589,6 @@ src="https://www.facebook.com/tr?id=1472955013947840&ev=PageView&noscript=1"
             </ul>
             <div class="ctas">
               <button type="button" class="btn btn--fill" id="openConsult" data-consult>Schedule A Consultation</button>
-              <a class="text-link" href="/financing">Explore Financing</a>
             </div>
           </div>
         </div>
