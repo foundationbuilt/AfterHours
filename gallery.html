@@ -142,7 +142,11 @@
       .lk-swatch-name{font-size:12px;}
       .lk-swatches::after{content:"";flex-basis:100%;height:0;order:2;}
       .lk-swatch:nth-child(-n+4){order:1;}
-      .lk-swatch:nth-child(n+5){order:3;margin-top:12px;}
+      .lk-swatch:nth-child(n+5){order:3;margin-top:16px;}
+      /* the active ring reaches 4px past the chip: the wrapping swatch row never scrolls, so it doesn't clip, and the name
+         sits 12px under the chip so the whole ring clears it */
+      .lk-scroll:has(> .lk-swatches){overflow:visible;}
+      .lk-swatch{gap:12px;}
       .gal-cta{padding-left:20px;padding-right:20px;}
       .gal-lb-stage{padding:64px 12px 12px;}
       .gal-lb-prev,.gal-lb-next{top:auto;bottom:16px;transform:none;}
