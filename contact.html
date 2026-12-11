@@ -62,14 +62,13 @@
     .ct-main{display:grid;grid-template-columns:minmax(0,45fr) minmax(0,55fr);grid-template-areas:"intro form" "photo form";grid-template-rows:auto 1fr;column-gap:40px;padding:var(--box-pad);background:#EADFCF;}
     .ct-intro{grid-area:intro;padding:calc(32px - var(--h-top)) 0 0 16px;}
     .ct-intro .ct-h{text-wrap:pretty;}
-    .ct-intro p{margin-top:calc(20px - var(--h-bottom) - var(--body-top));font:400 17px/1.65 var(--sans);color:var(--ink-2);}
-    .ct-assure{list-style:none;margin-top:calc(28px - var(--body-bottom));border-top:1px solid var(--line);}
+    .ct-assure{list-style:none;margin-top:calc(28px - var(--h-bottom));border-top:1px solid var(--line);}
     .ct-assure li{padding:14px 0;border-bottom:1px solid var(--line);font:600 17px/1.4 var(--sans);color:#1C0F06;}
-    .ct-intro .ct-call{margin-top:calc(28px - var(--body-top));font:400 16px/1.6 var(--sans);color:var(--ink-2);}
+    .ct-intro .ct-call{margin-top:calc(28px - var(--body-top));font:400 16px/1.6 var(--sans);color:var(--ink-2);text-align:center;}
     .ct-call a{color:#C4521E;font-weight:600;text-decoration:underline;text-underline-offset:3px;}
     /* Photo fills the rest of the column; its bottom meets the form panel's bottom */
     .ct-photo{grid-area:photo;position:relative;min-height:220px;margin:calc(28px - var(--body-bottom)) 0 0 16px;border-radius:16px;overflow:hidden;background:#D9CBB6;}
-    .ct-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:58% 62%;display:block;}
+    .ct-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%;display:block;}
     .ct-form{grid-area:form;align-self:start;padding:16px;background:#F3EBE1;border-radius:16px;}
     .ct-form iframe{display:block;width:100%;min-height:0!important;border:none;}   /* lifts the embed's 900px min-height: the iframe takes the form's own height */
 
@@ -98,7 +97,7 @@
     .ct-reviews{padding:calc(80px - var(--h-top)) 0 96px;}
     .ct-reviews{--rv-pad:48px;}
     .ct-reviews .ct-h{padding:0 var(--rv-pad);}
-    .ct-rv-list{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 56px;margin-top:calc(32px - var(--h-bottom));padding:0 var(--rv-pad);}
+    .ct-rv-list{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px;margin-top:calc(32px - var(--h-bottom));padding:0 var(--rv-pad);}
     .ct-rv-list > li{display:flex;padding-top:24px;border-top:1px solid var(--line);}
     .ct-rv-list .rv{flex:1;}
     .ct-rv-list .rv figcaption{margin-top:auto;padding-top:16px;}   /* names sit on one line across each row */
@@ -355,7 +354,6 @@ src="https://www.facebook.com/tr?id=1472955013947840&ev=PageView&noscript=1"
 <section class="ct-panel ct-main" aria-labelledby="ct-intro-h">
   <div class="ct-intro">
     <h2 class="ct-h" id="ct-intro-h">Good Things Start Here.</h2>
-    <p>Whether you know exactly what you want or are just beginning to explore, we're here to help.</p>
     <ul class="ct-assure">
       <li>Complimentary Consultation</li>
       <li>Upfront, Transparent Pricing</li>
@@ -386,13 +384,13 @@ src="https://www.facebook.com/tr?id=1472955013947840&ev=PageView&noscript=1"
       <script src="https://link.msgsndr.com/js/form_embed.js" defer></script>
   </div>
   <div class="ct-photo">
-    <img src="https://res.cloudinary.com/dueqxh9bo/image/upload/f_auto,q_auto,w_800/v1794599325/Private_Sand_Zoomed_Out_1_mxcsej.jpg"
-      srcset="https://res.cloudinary.com/dueqxh9bo/image/upload/f_auto,q_auto,w_480/v1794599325/Private_Sand_Zoomed_Out_1_mxcsej.jpg 480w,
-              https://res.cloudinary.com/dueqxh9bo/image/upload/f_auto,q_auto,w_800/v1794599325/Private_Sand_Zoomed_Out_1_mxcsej.jpg 800w,
-              https://res.cloudinary.com/dueqxh9bo/image/upload/f_auto,q_auto,w_1200/v1794599325/Private_Sand_Zoomed_Out_1_mxcsej.jpg 1200w,
-              https://res.cloudinary.com/dueqxh9bo/image/upload/f_auto,q_auto,w_1600/v1794599325/Private_Sand_Zoomed_Out_1_mxcsej.jpg 1600w"
+    <img src="https://res.cloudinary.com/dueqxh9bo/image/upload/a_-90/f_auto,q_auto,w_800/v1794599331/Sky_Blue_Gathering_Drone_2_mc82gi.jpg"
+      srcset="https://res.cloudinary.com/dueqxh9bo/image/upload/a_-90/f_auto,q_auto,w_480/v1794599331/Sky_Blue_Gathering_Drone_2_mc82gi.jpg 480w,
+              https://res.cloudinary.com/dueqxh9bo/image/upload/a_-90/f_auto,q_auto,w_800/v1794599331/Sky_Blue_Gathering_Drone_2_mc82gi.jpg 800w,
+              https://res.cloudinary.com/dueqxh9bo/image/upload/a_-90/f_auto,q_auto,w_1200/v1794599331/Sky_Blue_Gathering_Drone_2_mc82gi.jpg 1200w,
+              https://res.cloudinary.com/dueqxh9bo/image/upload/a_-90/f_auto,q_auto,w_1600/v1794599331/Sky_Blue_Gathering_Drone_2_mc82gi.jpg 1600w"
       sizes="(max-width: 900px) calc(100vw - 64px), 520px"
-      alt="A finished After Hours Private pool at dusk, lit, with a paver patio and covered seating area" loading="lazy" decoding="async" width="1600" height="1064">
+      alt="Sky Blue Gathering pool by After Hours Pool Co., aerial view" loading="lazy" decoding="async" width="1600" height="2400">
   </div>
 </section>
 
@@ -408,12 +406,6 @@ src="https://www.facebook.com/tr?id=1472955013947840&ev=PageView&noscript=1"
 <section class="ct-reviews ct-panel" aria-labelledby="ct-rv-h">
   <h2 class="ct-h" id="ct-rv-h">From Our Pool Owners.</h2>
   <ul class="ct-rv-list">
-    <li><figure class="rv">
-        <div class="rv-stars" role="img" aria-label="5 out of 5 stars">★★★★★</div>
-        <blockquote class="rv-quote rv-clamp" id="rv-marco">Kayne and the After Hours team were great to work with. The transparent pricing was so refreshing. We knew exactly what the pool would cost from the beginning and that price never changed. The build moved incredibly fast and the whole process was simple and straightforward. Couldn’t be happier with how it turned out!</blockquote>
-        <button class="rv-more" type="button" aria-expanded="false" aria-controls="rv-marco" hidden>Read More</button>
-        <figcaption><span class="rv-name">Marco Castilla</span><span class="rv-src"><svg class="rv-g" width="14" height="14" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg>via Google</span></figcaption>
-      </figure></li>
     <li><figure class="rv">
         <div class="rv-stars" role="img" aria-label="5 out of 5 stars">★★★★★</div>
         <blockquote class="rv-quote rv-clamp" id="rv-buy">The most stress-free pool building experience in AZ! We wanted a beautiful backyard pool but didn’t want to spend six months working with a pool builder going over infinite custom design choices and hidden fees. We loved working with After Hours Pool Co. Their curated approach made the entire process incredibly straightforward and stress-free. They have fantastic, modern layouts ready to go, and selecting our tile and finishes from their pre-curated options was so easy. Because everything is already designed, there were no budget surprises, and the timeline was way faster than expected. The communication was excellent, and the actual construction team was professional and efficient. If you want a stunning, high-quality pool without the headache, After Hours Pool Co. is the absolute best way to go!</blockquote>
