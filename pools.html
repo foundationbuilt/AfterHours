@@ -1498,7 +1498,7 @@ src="https://www.facebook.com/tr?id=1472955013947840&ev=PageView&noscript=1"
             <div class="sum-price">
               <p class="total-label">Total</p>
               <p class="total" id="sumTotal">$45,000</p>
-              <p class="mo">Est. <span id="sumMonthly">$299</span>/mo For <span class="termText">30 Years At 6.99% APR</span>. <a href="#disclosures" data-open-disc>Financing Details</a></p>
+              <p class="mo">Est. <span id="sumMonthly">$404</span>/mo For <span class="termText">15 Years At 7% APR</span>. <a href="#disclosures" data-open-disc>Financing Details</a></p>
               <p class="fine" id="cityNote">Some Cities Add Required Costs. Choose Your City To Include Them.</p>
             </div>
           </div>
@@ -1517,7 +1517,7 @@ src="https://www.facebook.com/tr?id=1472955013947840&ev=PageView&noscript=1"
       <div class="d-body">
         <p>Prices are for the pool as configured and include plans, permits and construction. Scope is pool to coping. Site conditions such as demolition, longer electrical runs, tight excavation access or specialty equipment are additional and are identified on the site visit, before you sign.</p>
         <p>Phoenix and Chandler require a bonding grid by city code. It is added at $1,750 when you choose either city.</p>
-        <p>After Hours Pool Co. is not a lender. Estimated monthly payments are based on <span class="termText">30 years at 6.99% APR</span> and are for illustrative purposes only. Actual rates and terms are subject to credit approval through our lending partner.</p>
+        <p>After Hours Pool Co. is not a lender. Estimated monthly payments are based on <span class="termText">15 years at 7% APR</span> and are for illustrative purposes only. Actual rates and terms are subject to credit approval through our lending partner.</p>
       </div>
     </details>
   </section>
@@ -1610,7 +1610,7 @@ src="https://www.facebook.com/tr?id=1472955013947840&ev=PageView&noscript=1"
   </div>
 </dialog>
 
-<script src="/js/site-data.js?v=20261211"></script>   <!-- pool base prices, shared with /financing -->
+<script src="/js/site-data.js?v=20261211b"></script>   <!-- pool base prices, shared with /financing -->
 <script>
 /* =====================================================================
    BUILD & PRICE
@@ -1618,7 +1618,7 @@ src="https://www.facebook.com/tr?id=1472955013947840&ev=PageView&noscript=1"
    page (summary, consultation notes and
    saved links) reads from these values.
    ===================================================================== */
-var FINANCE = { APR_PERCENT: 6.99, TERM_YEARS: 30 };
+var FINANCE = AH.FINANCE;   /* illustrative APR and term, shared with /financing (/js/site-data.js) */
 
 var CLD = "https://res.cloudinary.com/dueqxh9bo/image/upload/";
 
@@ -1809,7 +1809,9 @@ function shareURL() {
 (function () {
   var dlg = document.getElementById("consult"), frame = document.getElementById("inline-PKeez48ok6Ki1Kp2zDhC"), opener = null;
   var FORM = "https://api.leadconnectorhq.com/widget/form/PKeez48ok6Ki1Kp2zDhC";
-  // "Your Pool of Choice" dropdown: GHL query key (the trailing ? is part of it) and its exact option values
+  // "Your Pool of Choice" dropdown: GHL query key (the trailing ? is part of it) and its option values. GHL can't be read
+  // from this page and doesn't match partial values: it shows and submits exactly the text sent, so these must equal the
+  // options as written in GHL (update them together; the ($/m) figures there still predate the 7% / 15-year estimates).
   var POOL_KEY = "what_pool_option_are_you_interested_in?";
   var POOL_OPTION = {
     private:   "Private (10' x 18') $45,000 ($299/m)",
