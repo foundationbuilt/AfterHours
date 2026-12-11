@@ -87,6 +87,7 @@
     .sec + .sec{margin-top:var(--sec);padding-top:var(--sec);border-top:1px solid var(--line);}
     .eyebrow{font:var(--t-step);letter-spacing:var(--t-step-ls);color:var(--accent);}
     .h2{margin-top:6px;font:var(--t-h2);letter-spacing:var(--t-h2-ls);text-wrap:balance;}
+    #hsum{text-align:center;}
     .lede{margin-top:6px;font:var(--t-body);color:var(--ink-2);}
     .sec-body{margin-top:22px;}
     .group{margin:30px 0 12px;font:var(--t-category);letter-spacing:var(--t-category-ls);color:var(--ink);}
@@ -492,7 +493,7 @@
     "@type": "Service",
     "serviceType": "Swimming Pool Construction",
     "name": "Private",
-    "description": "10' × 18' pool, 5' depth, with an optional 4' Baja shelf.",
+    "description": "10' × 18' pool, 4'6\" depth, with an optional 4' Baja shelf.",
     "provider": {
       "@id": "https://afterhourspoolco.com/#business"
     },
@@ -750,7 +751,7 @@
     "@type": "Service",
     "serviceType": "Swimming Pool Construction",
     "name": "Social",
-    "description": "12' × 24' pool, 5'6\" depth, with an optional 5' Baja shelf.",
+    "description": "12' × 24' pool, 5' depth, with an optional 5' Baja shelf.",
     "provider": {
       "@id": "https://afterhourspoolco.com/#business"
     },
@@ -1008,7 +1009,7 @@
     "@type": "Service",
     "serviceType": "Swimming Pool Construction",
     "name": "Gathering",
-    "description": "14' × 28' pool, 6' depth, with an optional 6' Baja shelf.",
+    "description": "14' × 28' pool, 5'6\" depth, with an optional 6' Baja shelf.",
     "provider": {
       "@id": "https://afterhourspoolco.com/#business"
     },
@@ -1474,17 +1475,17 @@ src="https://www.facebook.com/tr?id=1472955013947840&ev=PageView&noscript=1"
           <legend class="sr">Pool Size</legend>
           <label class="opt pool"><input type="radio" name="size" value="private">
             <span class="plan"><img src="https://res.cloudinary.com/dueqxh9bo/image/upload/e_trim/f_auto,q_auto,h_200/v1781287641/Private_Standard_actbd6.png" alt="" style="height:50px" width="30" height="50"></span>
-            <span class="grow"><span class="row1"><span class="t-name">Private</span><span class="t-price">$45,000</span></span><span class="t-desc">10' &times; 18' &middot; 5' Depth</span></span>
+            <span class="grow"><span class="row1"><span class="t-name">Private</span><span class="t-price">$45,000</span></span><span class="t-desc">10' &times; 18' &middot; 4'6" Depth</span></span>
             <span class="ind ind--radio" aria-hidden="true"></span>
           </label>
           <label class="opt pool"><input type="radio" name="size" value="social">
             <span class="plan"><img src="https://res.cloudinary.com/dueqxh9bo/image/upload/e_trim/f_auto,q_auto,h_200/v1781287626/Social_Standard_mfdcwp.png" alt="" style="height:67px" width="36" height="67"></span>
-            <span class="grow"><span class="row1"><span class="t-name">Social</span><span class="t-price">$52,500</span></span><span class="t-desc">12' &times; 24' &middot; 5'6" Depth</span></span>
+            <span class="grow"><span class="row1"><span class="t-name">Social</span><span class="t-price">$52,500</span></span><span class="t-desc">12' &times; 24' &middot; 5' Depth</span></span>
             <span class="ind ind--radio" aria-hidden="true"></span>
           </label>
           <label class="opt pool"><input type="radio" name="size" value="gathering">
             <span class="plan"><img src="https://res.cloudinary.com/dueqxh9bo/image/upload/e_trim/f_auto,q_auto,h_200/v1781287617/Gathering_Standard_br7wr2.png" alt="" style="height:78px" width="42" height="78"></span>
-            <span class="grow"><span class="row1"><span class="t-name">Gathering</span><span class="t-price">$60,000</span></span><span class="t-desc">14' &times; 28' &middot; 6' Depth</span></span>
+            <span class="grow"><span class="row1"><span class="t-name">Gathering</span><span class="t-price">$60,000</span></span><span class="t-desc">14' &times; 28' &middot; 5'6" Depth</span></span>
             <span class="ind ind--radio" aria-hidden="true"></span>
           </label>
         </fieldset>
@@ -1695,13 +1696,13 @@ var FINANCE = { APR_PERCENT: 6.99, TERM_YEARS: 30 };
 var CLD = "https://res.cloudinary.com/dueqxh9bo/image/upload/";
 
 var TIERS = {
-  private:   { name: "Private",   price: 45000, dims: "10' × 18'", depth: "5' Depth",    baja: "4'",
+  private:   { name: "Private",   price: 45000, dims: "10' × 18'", depth: "4'6\" Depth", baja: "4'",
                renders: { "Standard": "v1781287641/Private_Standard_actbd6.png", "Standard + Spa": "v1781287641/Private_Standard_Spa_sjivlj.png",
                           "Baja": "v1781287641/Private_Baja_fqtnor.png", "Baja + Spa": "v1781287640/Private_Baja_Spa_o5nefa.png" } },
-  social:    { name: "Social",    price: 52500, dims: "12' × 24'", depth: "5'6\" Depth", baja: "5'",
+  social:    { name: "Social",    price: 52500, dims: "12' × 24'", depth: "5' Depth",    baja: "5'",
                renders: { "Standard": "v1781287626/Social_Standard_mfdcwp.png", "Standard + Spa": "v1781287626/Social_Standard_Spa_kgbozs.png",
                           "Baja": "v1781287626/Social_Baja_gr6w2o.png", "Baja + Spa": "v1781287626/Social_Baja_Spa_zecjbx.png" } },
-  gathering: { name: "Gathering", price: 60000, dims: "14' × 28'", depth: "6' Depth",    baja: "6'",
+  gathering: { name: "Gathering", price: 60000, dims: "14' × 28'", depth: "5'6\" Depth", baja: "6'",
                renders: { "Standard": "v1781287617/Gathering_Standard_br7wr2.png", "Standard + Spa": "v1781287617/Gathering_Standard_Spa_xpkt7j.png",
                           "Baja": "v1781287617/Gathering_Baja_t7m9uq.png", "Baja + Spa": "v1781287617/Gathering_Baja_Spa_h0dqo6.png" } }
 };
