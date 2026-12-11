@@ -50,14 +50,14 @@
       --h-size:38px;--body:400 17px/1.7 var(--sans);--p-gap:16px;--stack-gap:20px;
       --h-top:8px;--h-bottom:8.5px;--p-top:9px;--p-bottom:8.9px;
       --kick-top:5px;--kick-bottom:5.2px;--title-top:8px;--title-bottom:8px;
-      --goal-kick-gap:16px;--goal-btn-gap:32px;--display-top:7px;--display-bottom:8px;}
-    @media(max-width:700px){:root{--display-top:5px;--display-bottom:6.9px;}}
+      --goal-kick-gap:16px;--goal-btn-gap:32px;--sect-top:6px;--sect-bottom:8.4px;}
+    @media(max-width:700px){:root{--sect-top:5px;--sect-bottom:6.8px;}}
     @media(max-width:768px){:root{--wu-pad:40px;--goal-btn-gap:24px;--h-size:28px;--body:400 16px/1.7 var(--sans);
       --h-top:5px;--h-bottom:4.7px;--p-top:8.5px;--p-bottom:8.2px;--title-top:6.1px;--title-bottom:6.9px;}}
 
     /* Founder cards: the existing time-card design; Brinell for the names, DM Sans for the details */
-    .wu-cards{padding:calc(var(--bar) + var(--wu-pad) - var(--display-top)) 40px var(--wu-pad);}
-    .wu-title{margin-bottom:calc(var(--wu-pad) - var(--display-bottom));font:var(--t-display);letter-spacing:var(--t-display-ls);color:#1C0F06;text-align:center;text-wrap:balance;}   /* the page headline, as on /gallery and /materials */
+    .wu-cards{padding:calc(var(--bar) + var(--wu-pad) - var(--sect-top)) 40px var(--wu-pad);}
+    .wu-title{margin-bottom:calc(var(--wu-pad) - var(--sect-bottom));font:var(--t-section);letter-spacing:var(--t-section-ls);color:#1C0F06;text-align:center;text-wrap:balance;}   /* the site's section heading size */
     .team-cards-grid{max-width:960px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:24px;}
     .timecard{position:relative;display:flex;flex-direction:column;background:#F5EDD9;border:1px solid rgba(196,82,30,0.25);border-radius:2px;overflow:hidden;box-shadow:0 2px 12px rgba(28,15,6,0.08);}
     .tc-header{border-bottom:2px solid #C4521E;}
@@ -323,7 +323,7 @@ src="https://www.facebook.com/tr?id=1472955013947840&ev=PageView&noscript=1"
 
 <main>
 <section class="wu-cards" aria-labelledby="wu-title">
-  <h1 class="wu-title" id="wu-title">The People Behind After Hours</h1>
+  <h2 class="wu-title" id="wu-title">The People Behind After Hours</h2>
   <div class="team-cards-grid">
 
     <!-- MICHAEL CARD -->
@@ -382,7 +382,7 @@ src="https://www.facebook.com/tr?id=1472955013947840&ev=PageView&noscript=1"
 <div class="wu-story">
   <div class="wu-wrap">
     <section class="wu-sec" aria-labelledby="wu-h1">
-      <h2 class="wu-h" id="wu-h1">Why After Hours</h2>
+      <h1 class="wu-h" id="wu-h1">Why After Hours</h1>
       <div class="wu-body">
         <p>Michael Schinzel and Kayne Zamorano didn't start in construction. They started with pool cleaning routes, getting up early, learning every backyard in the Valley, seeing firsthand what made a great pool and what made a frustrating one. That's how they met.</p>
         <p>Over the last decade they went on to build luxury pools for custom home builders and high end clientele across the Phoenix Valley, learning the materials, the process, the craft. The kind of builds most people only see in magazines.</p>
