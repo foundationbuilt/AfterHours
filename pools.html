@@ -185,9 +185,6 @@
     .btn--line{background:transparent;color:var(--ink);border-color:rgba(28,15,6,0.5);}
     @media(hover:hover){.btn--fill:hover{opacity:0.88;}.btn--line:hover{border-color:var(--ink);}}
     .text-link{display:inline-flex;align-items:center;min-height:44px;padding:0 4px;font:var(--t-ui);color:var(--ink);text-decoration:underline;text-underline-offset:3px;}
-    .save-status{flex-basis:100%;font:var(--t-fine);}
-    .save-status:empty{display:none;}
-    .save-status input{width:100%;margin-top:6px;padding:8px 10px;font:var(--t-fine);border:1px solid var(--line);border-radius:8px;background:#fff;}
 
     /* Sticky summary (desktop) */
     .side{position:sticky;top:116px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;}
@@ -250,11 +247,14 @@
       .pbar{position:fixed;left:0;right:0;bottom:0;z-index:90;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px calc(16px + env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom)) calc(16px + env(safe-area-inset-left));background:var(--ink);color:#F3EBE1;transform:translateY(110%);transition:transform 0.25s ease;}
       .pbar.is-on{transform:none;}
       .pbar-total{font:600 24px/1.05 var(--brinell);letter-spacing:-0.01em;}
-      .pbar-total small{display:block;margin-top:3px;font:400 13px/1.3 var(--sans);letter-spacing:0;white-space:nowrap;opacity:0.82;}
-      .pbar .btn{flex:none;min-height:44px;padding:0 16px;font-size:13px;letter-spacing:0.05em;white-space:nowrap;}
+      .pbar-total{min-width:0;}
+      .pbar-total small{display:block;margin-top:3px;font:400 13px/1.3 var(--sans);letter-spacing:0;opacity:0.82;}
+      .pbar .lbl-short{display:none;}
+      .pbar .btn{flex:none;min-height:44px;padding:0 14px;font-size:13px;letter-spacing:0.03em;white-space:nowrap;}
+      .pbar #bCity{display:block;}
       body{padding-bottom:calc(72px + env(safe-area-inset-bottom));}   /* the bar never covers the end of the page */
     }
-    @media(max-width:359px){.pbar-total small{white-space:normal;}}   /* very narrow phones: let the estimate wrap so the button stays on screen */
+    @media(max-width:479px){.pbar .lbl-long{display:none;}.pbar .lbl-short{display:inline;}}   /* phones: the full label does not fit beside the price */
     @media(max-width:700px){
       :root{--pad:20px;--sec:28px;
         --t-display:700 36px/1.08 var(--brinell);
@@ -1591,10 +1591,8 @@ src="https://www.facebook.com/tr?id=1472955013947840&ev=PageView&noscript=1"
           <p class="included-line">Plans, Permits &amp; Construction Included.</p>
           <p class="fine" id="cityNote">Some Cities Add Required Costs. Choose Your City To Include Them.</p>
           <div class="ctas">
-            <button type="button" class="btn btn--fill" id="openConsult">Schedule A Consultation</button>
-            <button type="button" class="btn btn--line" id="saveBuild">Save My Pool</button>
+            <button type="button" class="btn btn--fill" id="openConsult" data-consult>Schedule A Consultation</button>
             <a class="text-link" href="/financing">Explore Financing</a>
-            <p class="save-status" id="saveStatus" aria-live="polite"></p>
           </div>
         </div>
       </section>
@@ -1620,7 +1618,7 @@ src="https://www.facebook.com/tr?id=1472955013947840&ev=PageView&noscript=1"
           <li>Premium Finishes Included</li>
         </ul>
       </div>
-      <a class="btn btn--fill" href="#summary">Review My Pool</a>
+      <button type="button" class="btn btn--fill" data-consult>Schedule A Consultation</button>
     </aside>
   </div>
 
@@ -1685,7 +1683,7 @@ src="https://www.facebook.com/tr?id=1472955013947840&ev=PageView&noscript=1"
 <!-- MOBILE PRICE BAR: hidden once the final summary is reached, and over the footer -->
 <div class="pbar" id="pbar" aria-hidden="true">
   <p class="pbar-total"><span id="bTotal">$45,000</span><small>Est. <span id="bMonthly">$299</span>/mo<span id="bCity"></span></small></p>
-  <a class="btn btn--fill" href="#summary" tabindex="-1">Review My Pool</a>
+  <button type="button" class="btn btn--fill" data-consult tabindex="-1" aria-label="Schedule A Consultation"><span class="lbl-long">Schedule A Consultation</span><span class="lbl-short">Schedule Consultation</span></button>
 </div>
 
 <!-- COLORWAY LIGHTBOX -->
@@ -1779,12 +1777,11 @@ var ADDONS = {   // in summary order
 };
 var WATER_FEATURES = { "water-feature": "Water Feature", "rain-curtain": "Rain Curtain" };
 
-/* Heat & Cool Pump does both jobs, so it can't be combined with a Heater or Chiller (Heater + Chiller is fine) */
-var CONFLICTS = { "heat-cool": ["heater", "chiller"], "heater": ["heat-cool"], "chiller": ["heat-cool"] };
+/* Heat & Cool Pump already cools, so it can't be combined with a Chiller. Heater pairs with either one. */
+var CONFLICTS = { "heat-cool": ["chiller"], "chiller": ["heat-cool"] };
 var CONFLICT_NOTE = {
-  "heater":    "Not Available With The Heat & Cool Pump, Which Already Heats The Water.",
   "chiller":   "Not Available With The Heat & Cool Pump, Which Already Cools The Water.",
-  "heat-cool": "Not Available With A Heater Or Chiller. The Heat & Cool Pump Replaces Both."
+  "heat-cool": "Not Available With The Chiller. The Heat & Cool Pump Already Cools The Water."
 };
 
 /* Service cities (same 19 as the homepage). Cities listed in BONDING_GRID add a required line item. */
@@ -1901,7 +1898,7 @@ function render() {
                             : "Does Not Yet Include City-Specific Costs. Choose Your Build Location To Add Them.";
   setText("cityNote", cityNote);
   setText("vCity", cityNote);
-  setText("bCity", state.city ? "" : " · Before City Costs");
+  setText("bCity", state.city ? "" : "Before City Costs");
 }
 
 /* ---------- interactions ---------- */
@@ -1935,7 +1932,7 @@ document.querySelectorAll("[data-open-disc]").forEach(function (a) { a.addEventL
   lb.addEventListener("close", function () { document.documentElement.classList.remove("lock"); if (from) from.focus(); });
 })();
 
-/* ---------- Save My Pool: shareable link that restores this build ---------- */
+/* ---------- saved-build link: sent in the consultation Notes, and restores the build when opened ---------- */
 function shareURL() {
   var q = new URLSearchParams();
   q.set("size", state.tier); q.set("palette", state.palette);
@@ -1952,23 +1949,13 @@ function shareURL() {
   (q.get("add") || "").split(",").forEach(function (k) { if (ADDONS[k] && !blocked(k)) state.adds[k] = true; });
   var c = CITIES.filter(function (x) { return slug(x) === q.get("city"); })[0]; if (c) state.city = c;
 })();
-document.getElementById("saveBuild").addEventListener("click", function () {
-  var url = shareURL(), status = document.getElementById("saveStatus");
-  function fallback() {
-    status.textContent = "Copy This Link To Come Back To Your Pool Anytime:";
-    var inp = document.createElement("input"); inp.readOnly = true; inp.value = url; inp.setAttribute("aria-label", "Link to your pool");
-    status.appendChild(inp); inp.focus(); inp.select();
-  }
-  if (navigator.clipboard && window.isSecureContext) {
-    navigator.clipboard.writeText(url).then(function () { status.textContent = "Link Copied. Open It Anytime To Pick Up Right Where You Left Off."; }, fallback);
-  } else fallback();
-});
 
 /* ---------- consultation pop-up (build summary + contact form, pre-filled Notes) ---------- */
 (function () {
-  var dlg = document.getElementById("consult"), frame = document.getElementById("inline-DFi2hvVk1yUjuOS5tIRl");
+  var dlg = document.getElementById("consult"), frame = document.getElementById("inline-DFi2hvVk1yUjuOS5tIRl"), opener = null;
   var FORM = "https://api.leadconnectorhq.com/widget/form/DFi2hvVk1yUjuOS5tIRl";
-  function open() {
+  function open(e) {
+    opener = e && e.currentTarget;
     var t = TIERS[state.tier], p = palette(), adds = chosenAddons().map(addonLabel), tot = total();
     setText("bdPool", t.name + " (" + t.dims + ")");
     setText("bdColor", p.name);
@@ -1990,11 +1977,12 @@ document.getElementById("saveBuild").addEventListener("click", function () {
   dlg.addEventListener("close", function () {
     document.documentElement.classList.remove("lock");
     frame.src = "about:blank";
-    document.getElementById("openConsult").focus();
+    var back = opener && opener.offsetParent ? opener : document.getElementById("openConsult");   // return focus to the button that opened it, if still visible
+    back.focus();
   });
   document.getElementById("bdClose").addEventListener("click", function () { dlg.close(); });
   dlg.addEventListener("click", function (e) { if (e.target === dlg) dlg.close(); });
-  document.getElementById("openConsult").addEventListener("click", open);
+  document.querySelectorAll("[data-consult]").forEach(function (b) { b.addEventListener("click", open); });
 })();
 
 /* ---------- mobile bar: shown below 1025px, hidden once the final summary is reached (and over the footer) ---------- */
@@ -2002,7 +1990,7 @@ document.getElementById("saveBuild").addEventListener("click", function () {
   var bar = document.getElementById("pbar"), seen = { summary: false, footer: false }, narrow = window.matchMedia("(max-width: 1024px)");
   function update() {
     var on = narrow.matches && !seen.summary && !seen.footer;
-    bar.classList.toggle("is-on", on); bar.setAttribute("aria-hidden", on ? "false" : "true"); bar.querySelector("a").tabIndex = on ? 0 : -1;
+    bar.classList.toggle("is-on", on); bar.setAttribute("aria-hidden", on ? "false" : "true"); bar.querySelector(".btn").tabIndex = on ? 0 : -1;
   }
   if ("IntersectionObserver" in window) {
     // reached = summary on screen or already scrolled past it (its total and conversion buttons)
