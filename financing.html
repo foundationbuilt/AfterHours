@@ -44,6 +44,10 @@
        iframe top and its privacy line's baseline --form-ink-bottom above the iframe bottom, as embedded (24px padding; 16px once the form is 480px wide or less) */
     :root{--form-ink-top:31px;--form-ink-bottom:48px;}
     @media(max-width:520px){:root{--form-ink-top:20px;--form-ink-bottom:43px;}}
+    :root{--form-gap:48px;}   /* text above the form (baseline) to the form's first label (cap tops) */
+    @media(max-width:768px){:root{--form-gap:40px;}}
+    :root{--lead-ink-bottom:11.5px;}   /* the intro line's baseline to the bottom of its box */
+    .form-lead{margin-bottom:calc(var(--form-gap) - var(--lead-ink-bottom) - var(--form-ink-top))!important;}
     .section.form-end{padding-bottom:calc(88px - var(--form-ink-bottom));}   /* the form is last: its privacy line sits the usual 88px above the edge */
     hr.div{border:none;border-top:1px solid rgba(196,82,30,0.13);margin:0;}
     .center{text-align:center;}
@@ -505,11 +509,11 @@ src="https://www.facebook.com/tr?id=1472955013947840&ev=PageView&noscript=1"
 <section class="section center form-end" style="background:#F3EBE1!important;">
   <div class="inner" style="max-width:640px;">
     <h2 style="margin-bottom:24px;">Ready to get started?</h2>
-    <p style="font-family:'Courier Prime',monospace;font-size:15px;color:#1C0F06;line-height:1.9;margin-bottom:36px;">Reach out and we'll walk you through the financing process and answer any questions you have.</p>
+    <p class="form-lead" style="font-family:'Courier Prime',monospace;font-size:15px;color:#1C0F06;line-height:1.9;">Reach out and we'll walk you through the financing process and answer any questions you have.</p>
     <div class="inquiry-form" style="max-width:600px;margin:0 auto;">
       <iframe
         src="https://api.leadconnectorhq.com/widget/form/PKeez48ok6Ki1Kp2zDhC"
-        style="display:block;width:100%;height:944px;min-height:925px;border:none;border-radius:4px"
+        style="display:block;width:100%;height:920px;min-height:900px;border:none;border-radius:4px"
         id="inline-PKeez48ok6Ki1Kp2zDhC"
         data-layout="{'id':'INLINE'}"
         data-trigger-type="alwaysShow"

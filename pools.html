@@ -183,7 +183,7 @@
     .bd-rows dd{margin:0;color:var(--ink-2);}
     .bd-rows dd#bdTotal{font:var(--t-price);color:var(--ink);}
     .bd-form{padding:0 8px 8px;}   /* the form brings its own 24px inner padding, so its fields line up with the 32px summary */
-    .bd-form iframe{display:block;width:100%;max-width:600px;height:944px;min-height:925px;margin:0 auto;border:0;border-radius:4px;}   /* form_embed.js resizes it to the form */
+    .bd-form iframe{display:block;width:100%;max-width:600px;height:920px;min-height:900px;margin:0 auto;border:0;border-radius:4px;}   /* form_embed.js resizes it to the form */
     html.lock{overflow:hidden;}
 
     @media(max-width:700px){
@@ -1809,6 +1809,13 @@ function shareURL() {
 (function () {
   var dlg = document.getElementById("consult"), frame = document.getElementById("inline-PKeez48ok6Ki1Kp2zDhC"), opener = null;
   var FORM = "https://api.leadconnectorhq.com/widget/form/PKeez48ok6Ki1Kp2zDhC";
+  // "Your Pool of Choice" dropdown: GHL query key (the trailing ? is part of it) and its exact option values
+  var POOL_KEY = "what_pool_option_are_you_interested_in?";
+  var POOL_OPTION = {
+    private:   "Private (10' x 18') $45,000 ($299/m)",
+    social:    "Social (12' x 24') $52,500 ($349/m)",
+    gathering: "Gathering (14' x 28') $60,000 ($399/m)"
+  };
   function open(e) {
     opener = e && e.currentTarget;
     var t = TIERS[state.tier], p = palette(), adds = chosenAddons().map(addonLabel), tot = total();
@@ -1824,7 +1831,8 @@ function shareURL() {
       "• Build City: " + (state.city || "Not Chosen") + (bonding() ? " (Includes " + money(BONDING_GRID.price) + " Bonding Grid)" : "") + "\n" +
       "• Estimated Price: " + money(tot) + "\n" +
       "• Saved Build: " + shareURL();
-    frame.src = FORM + "?notes=" + encodeURIComponent(notes);   // V2 form: "Anything Else We Should Know?" is the Notes field (contact.notes), query key "notes"
+    frame.src = FORM + "?notes=" + encodeURIComponent(notes) +   // V2 form: "Anything Else We Should Know?" is the Notes field (contact.notes), query key "notes"
+      "&" + encodeURIComponent(POOL_KEY) + "=" + encodeURIComponent(POOL_OPTION[state.tier]);   // pre-selects "Your Pool of Choice"
     document.documentElement.classList.add("lock");
     dlg.showModal();
     document.getElementById("bdTitle").focus();

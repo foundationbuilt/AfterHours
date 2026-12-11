@@ -315,13 +315,15 @@
     .qa-a a{color:#C4521E;text-decoration:underline;text-underline-offset:3px;}
     @media(max-width:600px){.qa-item summary{padding:14px 18px;}.qa-a{padding:0 18px 16px;}}
 
-    /* LET'S TALK: the inquiry form sits straight on the sand; heading baseline to the form's first label 32px,
+    /* LET'S TALK: the inquiry form sits straight on the sand; heading baseline to the form's first label --form-gap,
        privacy line to the section's bottom edge --edge */
     /* The inquiry form (GHL iframe) keeps its own inner padding: its first label's cap tops sit --form-ink-top below the
        iframe top and its privacy line's baseline --form-ink-bottom above the iframe bottom, as embedded (24px padding; 16px once the form is 480px wide or less) */
     :root{--form-ink-top:31px;--form-ink-bottom:48px;}
     @media(max-width:520px){:root{--form-ink-top:20px;--form-ink-bottom:43px;}}
-    #contact h2{margin-bottom:calc(32px - var(--h2-ink-bottom) - var(--form-ink-top));}
+    :root{--form-gap:48px;}   /* text above the form (baseline) to the form's first label (cap tops) */
+    @media(max-width:768px){:root{--form-gap:40px;}}
+    #contact h2{margin-bottom:calc(var(--form-gap) - var(--h2-ink-bottom) - var(--form-ink-top));}
     #contact{padding-bottom:calc(var(--edge) - var(--form-ink-bottom));}
 
     .topbar{position:fixed;top:0;left:0;right:0;z-index:101;height:32px;background:#C4521E!important;display:flex;align-items:center;justify-content:center;}
@@ -931,7 +933,7 @@ src="https://www.facebook.com/tr?id=1472955013947840&ev=PageView&noscript=1"
     <div class="inquiry-form" style="max-width:600px;margin:0 auto;">
       <iframe
         src="https://api.leadconnectorhq.com/widget/form/PKeez48ok6Ki1Kp2zDhC"
-        style="display:block;width:100%;height:944px;min-height:925px;border:none;border-radius:4px"
+        style="display:block;width:100%;height:920px;min-height:900px;border:none;border-radius:4px"
         id="inline-PKeez48ok6Ki1Kp2zDhC"
         data-layout="{'id':'INLINE'}"
         data-trigger-type="alwaysShow"
