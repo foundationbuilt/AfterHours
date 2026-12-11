@@ -1,7 +1,7 @@
 /*
  * Brinell. Copyright (c) 2026 by Latinotype Ltda. All rights reserved. http://www.latinotype.com/
  * Licensed web font, vendor-supplied WOFF2/WOFF, unmodified.
- * Shared footer weights only: SemiBold (600) and Bold (700). /pools declares these itself and does not load this file.
+ * Shared footer weights only: Medium (500, tagline) and SemiBold (600, column labels). /pools declares these itself and does not load this file.
  */
 @font-face{font-family:"Brinell";src:url("/fonts/Brinell-SemiBold.woff2") format("woff2"),url("/fonts/Brinell-SemiBold.woff") format("woff");font-weight:600;font-style:normal;font-display:swap;}
-@font-face{font-family:"Brinell";src:url("/fonts/Brinell-Bold.woff2") format("woff2"),url("/fonts/Brinell-Bold.woff") format("woff");font-weight:700;font-style:normal;font-display:swap;}
+@font-face{font-family:"Brinell";src:url("/fonts/Brinell-Medium.woff2") format("woff2"),url("/fonts/Brinell-Medium.woff") format("woff");font-weight:500;font-style:normal;font-display:swap;}

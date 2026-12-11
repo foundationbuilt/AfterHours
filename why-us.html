@@ -295,7 +295,7 @@ src="https://www.facebook.com/tr?id=1472955013947840&ev=PageView&noscript=1"
     .sf-top{display:flex;align-items:center;justify-content:space-between;gap:40px;padding-bottom:40px;border-bottom:1px solid rgba(28,15,6,0.15);}
     .sf{font-synthesis:none;}   /* real Brinell files only, never faux bold */
     .sf-statement{text-align:right;}
-    .sf .sf-headline{font-family:"Brinell",Georgia,serif;font-weight:700;font-size:32px;line-height:1.15;letter-spacing:-0.01em;color:#1C0F06;}
+    .sf .sf-headline{font-family:"Brinell",Georgia,serif;font-weight:500;font-size:29px;line-height:1.24;letter-spacing:-0.01em;color:#1C0F06;}
     .sf-headline span{display:block;}
     .sf-logo{flex-shrink:0;display:block;line-height:0;}
     .sf-logo img{display:block;width:260px;height:auto;}
@@ -313,7 +313,7 @@ src="https://www.facebook.com/tr?id=1472955013947840&ev=PageView&noscript=1"
       .sf-panel{padding:48px 0 32px;}
       .sf-top{flex-direction:column;align-items:flex-start;gap:20px;padding-bottom:32px;}
       .sf-statement{text-align:left;}
-      .sf .sf-headline{font-size:clamp(20px,6.5vw,26px);}   /* two lines down to 320px wide */
+      .sf .sf-headline{font-size:clamp(18px,5.85vw,23.5px);}   /* two lines down to 320px wide */
       .sf-logo{display:flex;align-items:center;min-height:44px;}
       .sf-logo img{width:220px;}
       .sf-cols{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 24px;padding:32px 0;}
@@ -333,9 +333,7 @@ src="https://www.facebook.com/tr?id=1472955013947840&ev=PageView&noscript=1"
     .sn-links{--sn-gap:clamp(18px,2vw,28px);display:flex;align-items:center;gap:var(--sn-gap);}   /* tightens a little on narrower laptops so the full bar fits */
     .sn-links a,.sn-dd-btn{display:inline-flex;align-items:center;min-height:44px;font-family:"DM Sans",sans-serif;font-size:14px;font-weight:400;line-height:1;letter-spacing:0.05em;text-transform:uppercase;white-space:nowrap;color:#1C0F06;text-decoration:none;transition:color 0.2s;}
     .sn-links a:hover,.sn-dd-btn:hover,.sn-dd.is-open .sn-dd-btn{color:#C4521E;}
-    .sn-links .sn-phone,.sn-links .sn-cta{font-weight:700;}
-    .sn-phone-item{position:relative;}
-    .sn-phone-item::before{content:"";position:absolute;top:50%;left:calc(var(--sn-gap) / -2);width:2px;height:14px;margin:-7px 0 0 -1px;background:#1C0F06;}   /* divider centred in the gap after Contact Us */
+    .sn-links .sn-cta{font-weight:700;}
     .sn-links .sn-cta{position:relative;min-height:40px;padding:0 22px;border-radius:100px;background:#C4521E;color:#F3EBE1;transition:opacity 0.2s;}
     .sn-links .sn-cta:hover{color:#F3EBE1;opacity:0.88;}
     .sn-links .sn-cta::after{content:"";position:absolute;left:0;right:0;top:-2px;bottom:-2px;}   /* 44px tap area */
@@ -386,8 +384,8 @@ src="https://www.facebook.com/tr?id=1472955013947840&ev=PageView&noscript=1"
         <li><a href="/faq">FAQ</a></li>
       </ul>
     </li>
+    <li><a class="sn-phone" href="tel:+16028033095">(602) 803-3095</a></li>
     <li><a class="sn-cta" href="/contact">Contact Us</a></li>
-    <li class="sn-phone-item"><a class="sn-phone" href="tel:+16028033095">(602) 803-3095</a></li>
   </ul>
   <a class="sn-call" href="tel:+16028033095" aria-label="Call After Hours Pool Co."><svg width="20" height="20" viewBox="0 0 24 24" fill="#1C0F06" aria-hidden="true" focusable="false"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></a>
   <button class="sn-burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="snMenu"><span></span><span></span><span></span></button>
