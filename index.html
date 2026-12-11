@@ -57,7 +57,7 @@
     :root{--edge:64px;--space:56px;--h2-ink-top:5px;--h2-ink-bottom:8px;--text-ink-bottom:6px;}
     @media(max-width:768px){:root{--edge:48px;--space:40px;--h2-ink-top:5px;--h2-ink-bottom:7px;}}
     .section{padding:calc(var(--space) - var(--h2-ink-top)) 40px var(--edge);background:var(--section-bg,#F3EBE1)!important;}
-    #whats-included,#reviews,#contact{padding-bottom:calc(var(--edge) - var(--text-ink-bottom));}
+    #whats-included,#reviews{padding-bottom:calc(var(--edge) - var(--text-ink-bottom));}
     #where-we-build{padding-top:var(--edge);}   /* the drawn panel, not the heading, meets the section edges; inside it the same rhythm applies */
     .bg-sand{--section-bg:#EADFCF;}
     .bg-white{--section-bg:#FFFFFF;}
@@ -315,8 +315,14 @@
     .qa-a a{color:#C4521E;text-decoration:underline;text-underline-offset:3px;}
     @media(max-width:600px){.qa-item summary{padding:14px 18px;}.qa-a{padding:0 18px 16px;}}
 
-    /* LET'S TALK: form card */
-    .form-note{font:var(--t-fine);color:var(--ink-2);margin-top:16px;}
+    /* LET'S TALK: the inquiry form sits straight on the sand; heading baseline to the form's first label 32px,
+       privacy line to the section's bottom edge --edge */
+    /* The inquiry form (GHL iframe) keeps its own inner padding: its first label's cap tops sit --form-ink-top below the
+       iframe top and its privacy line's baseline --form-ink-bottom above the iframe bottom, as embedded (24px padding; 16px once the form is 480px wide or less) */
+    :root{--form-ink-top:31px;--form-ink-bottom:48px;}
+    @media(max-width:520px){:root{--form-ink-top:20px;--form-ink-bottom:43px;}}
+    #contact h2{margin-bottom:calc(32px - var(--h2-ink-bottom) - var(--form-ink-top));}
+    #contact{padding-bottom:calc(var(--edge) - var(--form-ink-bottom));}
 
     .topbar{position:fixed;top:0;left:0;right:0;z-index:101;height:32px;background:#C4521E!important;display:flex;align-items:center;justify-content:center;}
     .topbar span{font-family:"DM Sans",sans-serif!important;font-size:11px;letter-spacing:0.22em;text-transform:uppercase;color:#F3EBE1;font-weight:400;}
@@ -944,7 +950,6 @@ src="https://www.facebook.com/tr?id=1472955013947840&ev=PageView&noscript=1"
       </iframe>
       <script src="https://link.msgsndr.com/js/form_embed.js" defer></script>
     </div>
-    <p class="form-note" style="margin-top:16px;">By submitting you agree to be contacted by After Hours Pools. Reply STOP to opt out.</p>
     </div>
 </section>
 

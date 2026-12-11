@@ -40,6 +40,11 @@
 
     /* SHARED */
     .section{padding:88px 40px;background:#F3EBE1!important;}
+    /* The inquiry form (GHL iframe) keeps its own inner padding: its first label's cap tops sit --form-ink-top below the
+       iframe top and its privacy line's baseline --form-ink-bottom above the iframe bottom, as embedded (24px padding; 16px once the form is 480px wide or less) */
+    :root{--form-ink-top:31px;--form-ink-bottom:48px;}
+    @media(max-width:520px){:root{--form-ink-top:20px;--form-ink-bottom:43px;}}
+    .section.form-end{padding-bottom:calc(88px - var(--form-ink-bottom));}   /* the form is last: its privacy line sits the usual 88px above the edge */
     hr.div{border:none;border-top:1px solid rgba(196,82,30,0.13);margin:0;}
     .center{text-align:center;}
     .inner{max-width:640px;margin:0 auto;}
@@ -193,6 +198,7 @@
     .topbar span{font-family:"DM Sans",sans-serif!important;font-size:11px;letter-spacing:0.22em;text-transform:uppercase;color:#F3EBE1;font-weight:400;}
     @media(max-width:768px){
       .section{padding:72px 20px;}
+      .section.form-end{padding-bottom:calc(72px - var(--form-ink-bottom));}
       .form-grid{grid-template-columns:1fr;}
       .tc-header{flex-direction:column;gap:8px;}
       .tc-header-right{text-align:left;}
@@ -496,7 +502,7 @@ src="https://www.facebook.com/tr?id=1472955013947840&ev=PageView&noscript=1"
 <hr class="div"/>
 
 <!-- CTA -->
-<section class="section center" style="background:#F3EBE1!important;">
+<section class="section center form-end" style="background:#F3EBE1!important;">
   <div class="inner" style="max-width:640px;">
     <h2 style="margin-bottom:24px;">Ready to get started?</h2>
     <p style="font-family:'Courier Prime',monospace;font-size:15px;color:#1C0F06;line-height:1.9;margin-bottom:36px;">Reach out and we'll walk you through the financing process and answer any questions you have.</p>
@@ -522,7 +528,6 @@ src="https://www.facebook.com/tr?id=1472955013947840&ev=PageView&noscript=1"
       </iframe>
       <script src="https://link.msgsndr.com/js/form_embed.js" defer></script>
     </div>
-    <p class="form-note" style="margin-top:16px;text-align:center;">By submitting you agree to be contacted by After Hours Pools. Reply STOP to opt out.</p>
   </div>
 </section>
 
