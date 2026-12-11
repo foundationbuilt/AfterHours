@@ -30,7 +30,7 @@
   <link rel="preload" href="/fonts/Brinell-Bold.woff2" as="font" type="font/woff2" crossorigin/>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'"/>
   <noscript><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"/></noscript>
-  <link rel="stylesheet" href="/css/design-system.css"/>
+  <link rel="stylesheet" href="/css/design-system.css?v=20261211b"/>
   <style>
     /* Our Process: typography-led editorial page. Brinell faces, tokens, colors and .btn come from /css/design-system.css.
        Brinell for headings and takeaways, DM Sans for body and labels; terracotta only on section numbers and takeaways. */
@@ -55,6 +55,8 @@
     /* SECTIONS: asymmetric two columns, number + heading left (sticky), the full text right */
     .op-sec{padding:calc(var(--pad) - var(--label-ink-top)) 40px calc(var(--pad) - var(--take-ink-bottom));background:#F3EBE1;}
     .op-sec--sand{background:var(--sand);}
+    .cta-band--dark{background:#1C0F06;}   /* closing CTA: the original dark brown band (also in design-system.css; set here so a cached stylesheet can't turn it sand) */
+    .cta-band--dark .cta-band-title{color:#F3EBE1;}
     .op-grid{display:grid;grid-template-columns:minmax(0,35fr) minmax(0,65fr);column-gap:64px;max-width:1200px;margin:0 auto;}
     .op-head{align-self:start;position:sticky;top:calc(var(--bar) + 40px);}
     /* Section label: number and word as one Brinell Medium line (number terracotta, word dark brown); its baseline to the
