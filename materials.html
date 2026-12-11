@@ -44,15 +44,17 @@
 
     /* Spacing is measured on the visible ink: each --*-ink value is a style's own leading above its cap tops (top) or below
        its baseline (bottom), subtracted so the stated gaps are what the eye sees. */
-    :root{--bar:96px;--top:64px;--space:56px;--edge:64px;--gap-intro:24px;--gap-list:64px;--gap-cw:56px;--col-gap:56px;--gap-num:14px;--gap-specs:24px;--spec-gap:9px;--gap-link:20px;
-      --num-size:21px;--name-size:38px;--num-ink-bottom:5.2px;--price-ink-top:2.8px;--price-ink-bottom:4px;--label-ink-top:3px;--value-ink-bottom:5px;
+    :root{--bar:96px;--top:64px;--space:56px;--edge:64px;--gap-intro:24px;--gap-list:64px;--gap-cw:56px;--col-gap:56px;
+      /* content column rules: heading row to description 20, description to specs 28, specs to link 24 */
+      --gap-desc:20px;--gap-specs:28px;--gap-link:24px;--name-size:48px;--value-size:16px;--head-ink-bottom:6px;--price-pad:3px;
       --display-ink-top:6px;--display-ink-bottom:9px;--sub-ink-top:6px;--sub-ink-bottom:7px;--note-ink-top:5.2px;--note-ink-bottom:5px;
       --name-ink-top:6px;--name-ink-bottom:8px;--desc-ink-top:7px;--desc-ink-bottom:8px;--link-ink-top:15.3px;--link-ink-bottom:16.8px;
       --section-ink-top:5px;--section-ink-bottom:8px;--body-ink-bottom:6px;
       --desc:400 16px/1.7 var(--sans);}
-    @media(max-width:1000px){:root{--col-gap:40px;--name-size:34px;}}
-    @media(max-width:768px){:root{--top:32px;--space:40px;--edge:48px;--gap-intro:20px;--gap-list:40px;--gap-cw:48px;--col-gap:28px;--name-size:30px;--num-size:18px;--num-ink-bottom:4.6px;--gap-num:12px;--spec-gap:8px;}}
-    @media(max-width:700px){:root{--display-ink-top:3px;--display-ink-bottom:6.7px;--name-ink-top:5px;--name-ink-bottom:6.1px;}}
+    @media(max-width:1000px){:root{--col-gap:40px;}}
+    @media(max-width:840px){:root{--name-size:42px;}}   /* the largest size that keeps every name and price on one row on tablets */
+    @media(max-width:768px){:root{--top:32px;--space:40px;--edge:48px;--gap-intro:20px;--gap-list:40px;--gap-cw:48px;--col-gap:28px;--name-size:34px;--value-size:15px;--head-ink-bottom:4px;--price-pad:1px;}}
+    @media(max-width:700px){:root{--display-ink-top:3px;--display-ink-bottom:6.7px;}}
 
     .cw-page{padding:calc(var(--bar) + var(--top) - var(--display-ink-top)) 40px var(--edge);}
     .cw-wrap{max-width:680px;margin:0 auto;}
@@ -71,16 +73,19 @@
     /* the boards at their own square proportions, white as shot: no 4:3 frame, no rounding, no crop */
     .cw-img{border-radius:0;background:#fff;aspect-ratio:auto!important;}
     .cw-img img{height:auto!important;aspect-ratio:1/1;}
-    .cw-num{font:500 var(--num-size)/1.2 var(--brinell);font-variant-numeric:tabular-nums;color:var(--accent);}
-    .cw-name{margin-top:calc(var(--gap-num) - var(--num-ink-bottom) - var(--name-ink-top));font:600 var(--name-size)/1.1 var(--brinell);letter-spacing:-0.01em;color:var(--ink);}
-    .cw-price{margin-top:calc(8px - var(--name-ink-bottom) - var(--price-ink-top));font:500 15px/1.3 var(--sans);letter-spacing:0.02em;color:var(--ink-2);}
+    /* Heading row: name left, pricing right on its baseline; the pricing wraps directly beneath the name if the row is too narrow.
+       --price-pad gives the price the name's space below its baseline, so a wrapped row ends where a single row does. */
+    .cw-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 16px;}
+    .cw-name{font:600 var(--name-size)/1 var(--brinell);letter-spacing:-0.01em;color:var(--ink);}
+    .cw-price{padding-bottom:var(--price-pad);font:500 15px/1 var(--sans);letter-spacing:0.02em;color:var(--ink-2);white-space:nowrap;}
     .cw-price--premium{font-weight:600;color:var(--accent);}
-    .cw-desc{margin-top:calc(18px - var(--price-ink-bottom) - var(--desc-ink-top));font:var(--desc);color:var(--ink);}
-    /* Material specifications: label above value, stacked */
-    .cw-specs{display:grid;gap:var(--spec-gap);margin-top:calc(var(--gap-specs) - var(--desc-ink-bottom) - var(--label-ink-top));}
+    .cw-desc{margin-top:calc(var(--gap-desc) - var(--head-ink-bottom) - var(--desc-ink-top));font:var(--desc);color:var(--ink);}
+    /* Material specifications: fixed 100px label column, hairlines above, between and below, 14px row padding */
+    .cw-specs{margin-top:calc(var(--gap-specs) - var(--desc-ink-bottom));border-top:1px solid var(--line);}
+    .cw-spec{display:grid;grid-template-columns:100px minmax(0,1fr);align-items:baseline;column-gap:16px;padding:14px 0;border-bottom:1px solid var(--line);}
     .cw-spec dt{font:500 11.5px/1.3 var(--sans);letter-spacing:0.12em;text-transform:uppercase;color:var(--ink-2);}
-    .cw-spec dd{font:400 16px/1.35 var(--sans);color:var(--ink);}
-    .cw-link{display:inline-flex;align-items:center;min-height:44px;margin-top:calc(var(--gap-link) - var(--value-ink-bottom) - var(--link-ink-top));margin-bottom:calc(0px - var(--link-ink-bottom));font:600 15px/1.3 var(--sans);color:var(--accent);text-decoration:none;}
+    .cw-spec dd{font:400 var(--value-size)/1.4 var(--sans);color:var(--ink);}
+    .cw-link{display:inline-flex;align-items:center;min-height:44px;margin-top:calc(var(--gap-link) - var(--link-ink-top));margin-bottom:calc(0px - var(--link-ink-bottom));font:600 15px/1.3 var(--sans);color:var(--accent);text-decoration:none;}
     .cw-link:hover,.cw-link:focus-visible{text-decoration:underline;text-underline-offset:4px;}
     .cw-link:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
 
@@ -93,14 +98,11 @@
     @media(max-width:768px){
       .cw-page{padding-left:20px;padding-right:20px;}
       .cw-cta{padding-left:20px;padding-right:20px;}
-      .cw-desc{font-size:15px;}
-      .cw-spec dd{font-size:15px;}
     }
     @media(max-width:560px){
       .cw{grid-template-columns:minmax(0,1fr);}
       .cw-img{width:min(100%,300px)!important;}   /* scaled so the white board frame never dominates a phone screen */
       .cw-body{margin-top:24px;}
-      .cw-desc{font-size:16px;}
     }
     @media(max-width:700px){
       .cw-title{font-size:min(37px,calc((100vw - 40px) / 6.4));line-height:1.02;}   /* the /gallery mobile headline */
@@ -344,9 +346,7 @@ src="https://www.facebook.com/tr?id=1472955013947840&ev=PageView&noscript=1"
     <article class="cw" aria-labelledby="cw-ivory">
       <div class="cw-img" style="width:100%;aspect-ratio:4/3;background:#fff;overflow:hidden;"><img src="https://res.cloudinary.com/dueqxh9bo/image/upload/f_auto,q_auto/v1780158887/ivory_gx74ih.png" alt="Ivory pool finish — PebbleTec PebbleSheen colorway option from After Hours Pool Co." width="1254" height="1254" loading="lazy" style="width:100%;height:100%;object-fit:contain;display:block;background:#fff;"/></div>
       <div class="cw-body">
-        <p class="cw-num">01</p>
-        <h3 class="cw-name" id="cw-ivory">Ivory</h3>
-        <p class="cw-price">Included</p>
+        <div class="cw-head"><h3 class="cw-name" id="cw-ivory">Ivory</h3><p class="cw-price">Included</p></div>
         <p class="cw-desc">Clean, timeless, and bright. The Ivory package pairs warm limestone with crisp white tile and a sparkling diamond finish — a classic that photographs beautifully.</p>
         <dl class="cw-specs">
           <div class="cw-spec"><dt>Coping</dt><dd>16×24 Limestone Coping</dd></div>
@@ -358,9 +358,7 @@ src="https://www.facebook.com/tr?id=1472955013947840&ev=PageView&noscript=1"
     <article class="cw" aria-labelledby="cw-sand">
       <div class="cw-img" style="width:100%;aspect-ratio:4/3;background:#fff;overflow:hidden;"><img src="https://res.cloudinary.com/dueqxh9bo/image/upload/f_auto,q_auto/v1780158887/sand_fbd6s2.png" alt="Sand pool finish — PebbleTec PebbleSheen colorway option from After Hours Pool Co." width="1254" height="1254" loading="lazy" style="width:100%;height:100%;object-fit:contain;display:block;"></div>
       <div class="cw-body">
-        <p class="cw-num">02</p>
-        <h3 class="cw-name" id="cw-sand">Sand</h3>
-        <p class="cw-price">Included</p>
+        <div class="cw-head"><h3 class="cw-name" id="cw-sand">Sand</h3><p class="cw-price">Included</p></div>
         <p class="cw-desc">Warm and earthy. Sand brings the desert palette into your backyard with soft beige tones that blend seamlessly with the Arizona landscape.</p>
         <dl class="cw-specs">
           <div class="cw-spec"><dt>Coping</dt><dd>16×24 Limestone Coping</dd></div>
@@ -373,9 +371,7 @@ src="https://www.facebook.com/tr?id=1472955013947840&ev=PageView&noscript=1"
     <article class="cw" aria-labelledby="cw-agave">
       <div class="cw-img" style="width:100%;aspect-ratio:4/3;overflow:hidden;"><img src="https://res.cloudinary.com/dueqxh9bo/image/upload/f_auto,q_auto/v1780158887/agave_ot0nky.png" alt="Agave pool finish — PebbleTec PebbleSheen colorway option from After Hours Pool Co." width="1254" height="1254" loading="lazy" style="width:100%;height:100%;object-fit:contain;display:block;"/></div>
       <div class="cw-body">
-        <p class="cw-num">03</p>
-        <h3 class="cw-name" id="cw-agave">Agave</h3>
-        <p class="cw-price">Included</p>
+        <div class="cw-head"><h3 class="cw-name" id="cw-agave">Agave</h3><p class="cw-price">Included</p></div>
         <p class="cw-desc">Organic and sophisticated. Agave layers natural terrazzo with sage-toned tile for a pool that feels like it belongs in the landscape.</p>
         <dl class="cw-specs">
           <div class="cw-spec"><dt>Coping</dt><dd>24×24 Terrazzo Coping</dd></div>
@@ -388,9 +384,7 @@ src="https://www.facebook.com/tr?id=1472955013947840&ev=PageView&noscript=1"
     <article class="cw" aria-labelledby="cw-clementine">
       <div class="cw-img" style="width:100%;aspect-ratio:4/3;overflow:hidden;"><img src="https://res.cloudinary.com/dueqxh9bo/image/upload/f_auto,q_auto/v1780158887/clementine_fq4z7k.png" alt="Clementine pool finish — PebbleTec PebbleSheen colorway option from After Hours Pool Co." width="1254" height="1254" loading="lazy" style="width:100%;height:100%;object-fit:contain;display:block;"/></div>
       <div class="cw-body">
-        <p class="cw-num">04</p>
-        <h3 class="cw-name" id="cw-clementine">Clementine</h3>
-        <p class="cw-price">Included</p>
+        <div class="cw-head"><h3 class="cw-name" id="cw-clementine">Clementine</h3><p class="cw-price">Included</p></div>
         <p class="cw-desc">Bold and distinctive. Our signature colorway pairs terrazzo coping with handcrafted glass tile and a deep blue finish for a pool that commands attention.</p>
         <dl class="cw-specs">
           <div class="cw-spec"><dt>Coping</dt><dd>24×24 Terrazzo Coping</dd></div>
@@ -402,9 +396,7 @@ src="https://www.facebook.com/tr?id=1472955013947840&ev=PageView&noscript=1"
     <article class="cw" aria-labelledby="cw-sky-blue">
       <div class="cw-img" style="width:100%;aspect-ratio:4/3;overflow:hidden;"><img src="https://res.cloudinary.com/dueqxh9bo/image/upload/f_auto,q_auto/v1780158887/sky_blue_iwpq3e.png" alt="Sky Blue pool finish — PebbleTec PebbleSheen colorway option from After Hours Pool Co." width="1254" height="1254" loading="lazy" style="width:100%;height:100%;object-fit:contain;display:block;"/></div>
       <div class="cw-body">
-        <p class="cw-num">05</p>
-        <h3 class="cw-name" id="cw-sky-blue">Sky Blue</h3>
-        <p class="cw-price">Included</p>
+        <div class="cw-head"><h3 class="cw-name" id="cw-sky-blue">Sky Blue</h3><p class="cw-price">Included</p></div>
         <p class="cw-desc">The quintessential pool. Crisp limestone, blue tile, and an aqua finish deliver the iconic backyard pool look done right.</p>
         <dl class="cw-specs">
           <div class="cw-spec"><dt>Coping</dt><dd>16×24 Limestone Coping</dd></div>
@@ -417,9 +409,7 @@ src="https://www.facebook.com/tr?id=1472955013947840&ev=PageView&noscript=1"
     <article class="cw" aria-labelledby="cw-slate">
       <div class="cw-img" style="width:100%;aspect-ratio:4/3;overflow:hidden;"><img src="https://res.cloudinary.com/dueqxh9bo/image/upload/f_auto,q_auto/v1780158887/slate_vdqcjo.png" alt="Slate pool finish — PebbleTec PebbleSheen colorway option from After Hours Pool Co." width="1254" height="1254" loading="lazy" style="width:100%;height:100%;object-fit:contain;display:block;"/></div>
       <div class="cw-body">
-        <p class="cw-num">06</p>
-        <h3 class="cw-name" id="cw-slate">Slate</h3>
-        <p class="cw-price cw-price--premium">+$5,000</p>
+        <div class="cw-head"><h3 class="cw-name" id="cw-slate">Slate</h3><p class="cw-price cw-price--premium">+$5,000</p></div>
         <p class="cw-desc">Dark, moody, and modern. Slate pairs Japanese pencil tile with a Black Onyx finish for a pool unlike anything else in the Valley.</p>
         <dl class="cw-specs">
           <div class="cw-spec"><dt>Coping</dt><dd>16×24 Limestone Coping</dd></div>
