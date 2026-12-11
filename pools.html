@@ -182,8 +182,8 @@
     .bd-rows dt{min-width:84px;font:var(--t-ui);}
     .bd-rows dd{margin:0;color:var(--ink-2);}
     .bd-rows dd#bdTotal{font:var(--t-price);color:var(--ink);}
-    .bd-form{padding:0 20px 20px;}
-    .bd-form iframe{display:block;width:100%;height:760px;border:0;border-radius:8px;background:#fff;}
+    .bd-form{padding:0 8px 8px;}   /* the form brings its own 24px inner padding, so its fields line up with the 32px summary */
+    .bd-form iframe{display:block;width:100%;max-width:600px;height:944px;min-height:925px;margin:0 auto;border:0;border-radius:4px;}   /* form_embed.js resizes it to the form */
     html.lock{overflow:hidden;}
 
     @media(max-width:700px){
@@ -207,7 +207,7 @@
       .city select{max-width:none;}
       .disc{padding:0 20px 40px;}
       .bd-sum{padding:44px 20px 12px;}
-      .bd-form{padding:0 10px 14px;}
+      .bd-form{padding:0 0 4px;}
     }
   </style>
   <script type="application/ld+json">
@@ -1592,7 +1592,7 @@ src="https://www.facebook.com/tr?id=1472955013947840&ev=PageView&noscript=1"
   <div class="bd-form">
     <iframe
       src="about:blank"
-      id="inline-DFi2hvVk1yUjuOS5tIRl"
+      id="inline-PKeez48ok6Ki1Kp2zDhC"
       data-layout="{'id':'INLINE'}"
       data-trigger-type="alwaysShow"
       data-trigger-value=""
@@ -1600,11 +1600,13 @@ src="https://www.facebook.com/tr?id=1472955013947840&ev=PageView&noscript=1"
       data-activation-value=""
       data-deactivation-type="neverDeactivate"
       data-deactivation-value=""
-      data-form-name="AFTER HOURS"
-      data-height="760"
-      data-layout-iframe-id="inline-DFi2hvVk1yUjuOS5tIRl"
-      data-form-id="DFi2hvVk1yUjuOS5tIRl"
-      title="After Hours Pool Co. consultation form"></iframe>
+      data-form-name="After Hours - New Build Inquiry V2"
+      data-height="957"
+      data-layout-iframe-id="inline-PKeez48ok6Ki1Kp2zDhC"
+      data-form-id="PKeez48ok6Ki1Kp2zDhC"
+      data-cookie-consent="true"
+      data-cookie-consent-provider="auto"
+      title="After Hours - New Build Inquiry V2"></iframe>
   </div>
 </dialog>
 
@@ -1805,8 +1807,8 @@ function shareURL() {
 
 /* ---------- consultation pop-up (build summary + contact form, pre-filled Notes) ---------- */
 (function () {
-  var dlg = document.getElementById("consult"), frame = document.getElementById("inline-DFi2hvVk1yUjuOS5tIRl"), opener = null;
-  var FORM = "https://api.leadconnectorhq.com/widget/form/DFi2hvVk1yUjuOS5tIRl";
+  var dlg = document.getElementById("consult"), frame = document.getElementById("inline-PKeez48ok6Ki1Kp2zDhC"), opener = null;
+  var FORM = "https://api.leadconnectorhq.com/widget/form/PKeez48ok6Ki1Kp2zDhC";
   function open(e) {
     opener = e && e.currentTarget;
     var t = TIERS[state.tier], p = palette(), adds = chosenAddons().map(addonLabel), tot = total();
@@ -1822,7 +1824,7 @@ function shareURL() {
       "• Build City: " + (state.city || "Not Chosen") + (bonding() ? " (Includes " + money(BONDING_GRID.price) + " Bonding Grid)" : "") + "\n" +
       "• Estimated Price: " + money(tot) + "\n" +
       "• Saved Build: " + shareURL();
-    frame.src = FORM + "?notes=" + encodeURIComponent(notes);   // GHL Notes field query key is "notes"
+    frame.src = FORM + "?notes=" + encodeURIComponent(notes);   // V2 form: "Anything Else We Should Know?" is the Notes field (contact.notes), query key "notes"
     document.documentElement.classList.add("lock");
     dlg.showModal();
     document.getElementById("bdTitle").focus();
