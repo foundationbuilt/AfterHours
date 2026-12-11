@@ -359,6 +359,7 @@ src="https://www.facebook.com/tr?id=1472955013947840&ev=PageView&noscript=1"
 />
 </noscript>
 <!-- End Meta Pixel Code -->
+  <link rel="stylesheet" href="/fonts/brinell-footer.css"/>
   <style>
     /* SITE FOOTER: identical on every page; edit all pages together */
     footer.sf{display:block;background:#F3EBE1!important;padding:0 40px;border:0;border-top:1px solid rgba(28,15,6,0.15);text-align:left;font-family:"DM Sans",sans-serif;font-size:16px;font-weight:400;line-height:1.5;letter-spacing:normal;color:#1C0F06;}
@@ -367,12 +368,14 @@ src="https://www.facebook.com/tr?id=1472955013947840&ev=PageView&noscript=1"
     .sf ul{list-style:none;}
     .sf li{line-height:1.5;}
     .sf-top{display:flex;align-items:center;justify-content:space-between;gap:40px;padding-bottom:40px;border-bottom:1px solid rgba(28,15,6,0.15);}
-    .sf .sf-headline{font-family:"Courier Prime",monospace;font-weight:700;font-size:30px;line-height:1.2;color:#1C0F06;}
+    .sf{font-synthesis:none;}   /* real Brinell files only, never faux bold */
+    .sf-statement{text-align:right;}
+    .sf .sf-headline{font-family:"Brinell",Georgia,serif;font-weight:700;font-size:32px;line-height:1.15;letter-spacing:-0.01em;color:#1C0F06;}
     .sf-headline span{display:block;}
     .sf-logo{flex-shrink:0;display:block;line-height:0;}
     .sf-logo img{display:block;width:260px;height:auto;}
     .sf-cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px;padding:40px 0;border-bottom:1px solid rgba(28,15,6,0.15);}
-    .sf .sf-label{margin-bottom:16px;font-family:"Courier Prime",monospace;font-weight:700;font-size:14px;line-height:1.3;letter-spacing:0.15em;text-transform:uppercase;color:#C4521E;}
+    .sf .sf-label{margin-bottom:14px;font-family:"Brinell",Georgia,serif;font-weight:600;font-size:19px;line-height:1.3;letter-spacing:0;text-transform:none;color:#C4521E;}
     .sf-col ul{display:flex;flex-direction:column;gap:10px;}
     .sf-col a,.sf-col .sf-text{display:inline-flex;align-items:center;gap:8px;font-family:"DM Sans",sans-serif;font-weight:400;font-size:16px;line-height:1.5;color:#1C0F06;text-decoration:none;transition:color 0.2s;}
     .sf-col a:hover,.sf-col a:focus-visible{color:#C4521E;}
@@ -383,15 +386,16 @@ src="https://www.facebook.com/tr?id=1472955013947840&ev=PageView&noscript=1"
     @media(max-width:900px){
       footer.sf{padding:0 20px;}
       .sf-panel{padding:48px 0 32px;}
-      .sf-top{flex-direction:column;align-items:flex-start;gap:28px;padding-bottom:32px;}
-      .sf .sf-headline{font-size:24px;}
+      .sf-top{flex-direction:column;align-items:flex-start;gap:20px;padding-bottom:32px;}
+      .sf-statement{text-align:left;}
+      .sf .sf-headline{font-size:clamp(20px,6.5vw,26px);}   /* two lines down to 320px wide */
       .sf-logo{display:flex;align-items:center;min-height:44px;}
       .sf-logo img{width:220px;}
       .sf-cols{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 24px;padding:32px 0;}
       .sf-col--touch{grid-column:1 / -1;}
       .sf-col ul{gap:0;}
       .sf-col a,.sf-col .sf-text{min-height:44px;}
-      .sf .sf-label{margin-bottom:4px;}
+      .sf .sf-label{margin-bottom:4px;font-size:17px;}
       .sf-legal{flex-direction:column;align-items:flex-start;gap:6px;padding-top:24px;}
     }
   </style>
@@ -784,10 +788,10 @@ var GALLERY_PHOTOS = [
 <footer class="sf">
   <div class="sf-panel">
     <div class="sf-top">
+      <a class="sf-logo" href="/" aria-label="After Hours Pool Co. home"><img src="https://res.cloudinary.com/dueqxh9bo/image/upload/e_trim/f_auto,q_auto,w_520/v1796851041/AFTER_HOURS_LOGO_djrqze.png" alt="After Hours Pool Co." width="520" height="76" loading="lazy"></a>
       <div class="sf-statement">
         <p class="sf-headline"><span>The Pool You Deserve.</span> <span>Without the Runaround.</span></p>
       </div>
-      <a class="sf-logo" href="/" aria-label="After Hours Pool Co. home"><img src="https://res.cloudinary.com/dueqxh9bo/image/upload/e_trim/f_auto,q_auto,w_520/v1796851041/AFTER_HOURS_LOGO_djrqze.png" alt="After Hours Pool Co." width="520" height="76" loading="lazy"></a>
     </div>
     <div class="sf-cols">
       <div class="sf-col" role="navigation" aria-labelledby="sf-explore">
@@ -810,7 +814,7 @@ var GALLERY_PHOTOS = [
         </ul>
       </div>
       <div class="sf-col sf-col--touch">
-        <p class="sf-label" id="sf-touch">Get in Touch</p>
+        <p class="sf-label" id="sf-touch">Get In Touch</p>
         <ul>
           <li><a href="tel:+16028033095">(602) 803-3095</a></li>
           <li><span class="sf-text">Greater Phoenix, AZ</span></li>
