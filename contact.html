@@ -45,14 +45,13 @@
     .topbar span{font-family:"DM Sans",sans-serif!important;font-size:11px;letter-spacing:0.22em;text-transform:uppercase;color:#F3EBE1;font-weight:400;}
 
     /* Spacing is set on the visible ink: each --*-top / --*-bottom is a style's leading above its cap tops / below its baseline. */
-    :root{--bar:96px;--hero-pad:56px;--box-pad:32px;--line:rgba(28,15,6,0.15);--line-dk:rgba(243,235,225,0.18);
+    :root{--bar:96px;--hero-pad:56px;--hero-gap:48px;--box-pad:32px;--line:rgba(28,15,6,0.15);--line-dk:rgba(243,235,225,0.18);
       --display-top:7px;--display-bottom:8px;--h-top:7px;--h-bottom:7.8px;--lead-top:7px;--lead-bottom:9.7px;--body-top:8px;--body-bottom:8.9px;}
-    @media(max-width:768px){:root{--hero-pad:40px;--box-pad:20px;--lead-top:6px;--lead-bottom:8.4px;--body-top:7.5px;--body-bottom:8.2px;}}
+    @media(max-width:768px){:root{--hero-pad:40px;--hero-gap:32px;--box-pad:20px;--lead-top:6px;--lead-bottom:8.4px;--body-top:7.5px;--body-bottom:8.2px;}}
     @media(max-width:700px){:root{--display-top:4px;--display-bottom:5.7px;--h-top:4px;--h-bottom:6.6px;}}
 
-    .ct-hero{padding:calc(var(--bar) + var(--hero-pad) - var(--display-top)) 40px calc(var(--hero-pad) - var(--lead-bottom));text-align:center;}
+    .ct-hero{padding:calc(var(--bar) + var(--hero-pad) - var(--display-top)) 40px calc(var(--hero-gap) - var(--display-bottom));text-align:center;}
     .ct-title{font:var(--t-display);letter-spacing:var(--t-display-ls);color:#1C0F06;text-wrap:balance;}
-    .ct-sub{margin-top:calc(20px - var(--display-bottom) - var(--lead-top));font:400 18px/1.65 var(--sans);color:var(--ink-2);}
     @media(max-width:700px){.ct-title{font-size:min(37px,calc((100vw - 40px) / 6.4));line-height:1.02;}}
 
     /* Shared panel width and radius (as on /financing) */
@@ -60,17 +59,19 @@
     .ct-h{font:600 40px/1.12 var(--brinell);letter-spacing:-0.01em;color:#1C0F06;text-wrap:balance;}
 
     /* Main contact section: introduction beside the form; on mobile intro, form, then the featured review */
-    .ct-main{display:grid;grid-template-columns:minmax(0,45fr) minmax(0,55fr);grid-template-areas:"intro form" "review form";grid-template-rows:auto 1fr;column-gap:40px;padding:var(--box-pad);background:#EADFCF;}
+    .ct-main{display:grid;grid-template-columns:minmax(0,45fr) minmax(0,55fr);grid-template-areas:"intro form" "photo form";grid-template-rows:auto 1fr;column-gap:40px;padding:var(--box-pad);background:#EADFCF;}
     .ct-intro{grid-area:intro;padding:calc(32px - var(--h-top)) 0 0 16px;}
     .ct-intro .ct-h{text-wrap:pretty;}
     .ct-intro p{margin-top:calc(20px - var(--h-bottom) - var(--body-top));font:400 17px/1.65 var(--sans);color:var(--ink-2);}
     .ct-assure{list-style:none;margin-top:calc(28px - var(--body-bottom));border-top:1px solid var(--line);}
     .ct-assure li{padding:14px 0;border-bottom:1px solid var(--line);font:600 17px/1.4 var(--sans);color:#1C0F06;}
-    .ct-call{margin-top:20px;font:400 16px/1.6 var(--sans);color:var(--ink-2);}
+    .ct-intro .ct-call{margin-top:calc(28px - var(--body-top));font:400 16px/1.6 var(--sans);color:var(--ink-2);}
     .ct-call a{color:#C4521E;font-weight:600;text-decoration:underline;text-underline-offset:3px;}
-    .ct-feature{grid-area:review;align-self:start;margin:28px 0 0 16px;padding:28px 0 16px;border-top:1px solid var(--line);}
+    /* Photo fills the rest of the column; its bottom meets the form panel's bottom */
+    .ct-photo{grid-area:photo;position:relative;min-height:220px;margin:calc(28px - var(--body-bottom)) 0 0 16px;border-radius:16px;overflow:hidden;background:#D9CBB6;}
+    .ct-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:58% 62%;display:block;}
     .ct-form{grid-area:form;align-self:start;padding:16px;background:#F3EBE1;border-radius:16px;}
-    .ct-form iframe{display:block;width:100%;border:none;}
+    .ct-form iframe{display:block;width:100%;min-height:0!important;border:none;}   /* lifts the embed's 900px min-height: the iframe takes the form's own height */
 
     /* Reviews (featured and the owner reviews) */
     .rv{margin:0;display:flex;flex-direction:column;}
@@ -78,9 +79,10 @@
     .rv-quote{margin-top:14px;font:400 16px/1.65 var(--sans);color:#1C0F06;}
     .rv-clamp{display:-webkit-box;-webkit-line-clamp:7;line-clamp:7;-webkit-box-orient:vertical;overflow:hidden;}
     .rv-more{align-self:flex-start;margin-top:8px;background:none;border:0;padding:0;min-height:32px;cursor:pointer;font:600 14px/1.4 var(--sans);color:#C4521E;text-decoration:underline;text-underline-offset:3px;}
-    .rv figcaption{margin-top:14px;display:flex;flex-direction:column;gap:2px;}
+    .rv figcaption{margin-top:14px;display:flex;flex-direction:column;align-items:flex-start;gap:2px;}
     .rv-name{font:600 16px/1.4 var(--sans);color:#1C0F06;}
-    .rv-src{font:400 14px/1.4 var(--sans);color:var(--ink-2);}
+    .rv-src{display:inline-flex;align-items:center;gap:6px;font:400 14px/1.4 var(--sans);color:var(--ink-2);}
+    .rv-g{flex:none;display:block;}
     .rv-more:focus-visible,.ct-call a:focus-visible{outline:2px solid #C4521E;outline-offset:3px;}
 
     /* What happens next */
@@ -96,18 +98,20 @@
     .ct-reviews{padding:calc(80px - var(--h-top)) 0 96px;}
     .ct-reviews{--rv-pad:48px;}
     .ct-reviews .ct-h{padding:0 var(--rv-pad);}
-    .ct-rv-list{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px;margin-top:calc(32px - var(--h-bottom));padding:0 var(--rv-pad);}
-    .ct-rv-list > li{padding-top:24px;border-top:1px solid var(--line);}
+    .ct-rv-list{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 56px;margin-top:calc(32px - var(--h-bottom));padding:0 var(--rv-pad);}
+    .ct-rv-list > li{display:flex;padding-top:24px;border-top:1px solid var(--line);}
+    .ct-rv-list .rv{flex:1;}
+    .ct-rv-list .rv figcaption{margin-top:auto;padding-top:16px;}   /* names sit on one line across each row */
 
     @media(max-width:1210px){.ct-panel,.ct-reviews{margin-left:24px;margin-right:24px;}}
     @media(max-width:1100px){
       .ct-main{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);column-gap:28px;}
     }
     @media(max-width:900px){
-      .ct-main{grid-template-columns:minmax(0,1fr);grid-template-areas:"intro" "form" "review";grid-template-rows:auto;}
+      .ct-main{grid-template-columns:minmax(0,1fr);grid-template-areas:"intro" "form" "photo";grid-template-rows:auto;}
       .ct-intro{padding:calc(24px - var(--h-top)) 0 0;}
       .ct-form{margin-top:28px;}
-      .ct-feature{margin:28px 0 0;padding-bottom:8px;}
+      .ct-photo{margin:20px 0 0;min-height:0;aspect-ratio:4 / 5;border-radius:14px;}
       .ct-steps,.ct-rv-list{grid-template-columns:minmax(0,1fr);gap:28px;}
     }
     @media(max-width:768px){
@@ -115,7 +119,6 @@
       .ct-panel{border-radius:18px;}
       .ct-panel,.ct-reviews{margin-left:12px;margin-right:12px;}
       .ct-h{font-size:30px;}
-      .ct-sub{font-size:16px;}
       .ct-form{padding:8px;border-radius:14px;}
       .ct-next{margin-top:12px;padding:calc(32px - var(--h-top)) 20px 36px;}
       .ct-reviews{--rv-pad:20px;padding:calc(48px - var(--h-top)) 0 64px;}
@@ -347,7 +350,6 @@ src="https://www.facebook.com/tr?id=1472955013947840&ev=PageView&noscript=1"
 <main>
 <section class="ct-hero">
   <h1 class="ct-title">Let's Talk About Your Pool.</h1>
-  <p class="ct-sub">Your backyard escape starts with a conversation.</p>
 </section>
 
 <section class="ct-panel ct-main" aria-labelledby="ct-intro-h">
@@ -383,22 +385,23 @@ src="https://www.facebook.com/tr?id=1472955013947840&ev=PageView&noscript=1"
       </iframe>
       <script src="https://link.msgsndr.com/js/form_embed.js" defer></script>
   </div>
-  <div class="ct-feature">
-      <figure class="rv">
-        <div class="rv-stars" role="img" aria-label="5 out of 5 stars">★★★★★</div>
-        <blockquote class="rv-quote rv-clamp" id="rv-feature">Kayne and the After Hours team were great to work with. The transparent pricing was so refreshing. We knew exactly what the pool would cost from the beginning and that price never changed. The build moved incredibly fast and the whole process was simple and straightforward. Couldn’t be happier with how it turned out!</blockquote>
-        <button class="rv-more" type="button" aria-expanded="false" aria-controls="rv-feature" hidden>Read More</button>
-        <figcaption><span class="rv-name">Marco Castilla</span><span class="rv-src">via Google</span></figcaption>
-      </figure>
+  <div class="ct-photo">
+    <img src="https://res.cloudinary.com/dueqxh9bo/image/upload/f_auto,q_auto,w_800/v1794599325/Private_Sand_Zoomed_Out_1_mxcsej.jpg"
+      srcset="https://res.cloudinary.com/dueqxh9bo/image/upload/f_auto,q_auto,w_480/v1794599325/Private_Sand_Zoomed_Out_1_mxcsej.jpg 480w,
+              https://res.cloudinary.com/dueqxh9bo/image/upload/f_auto,q_auto,w_800/v1794599325/Private_Sand_Zoomed_Out_1_mxcsej.jpg 800w,
+              https://res.cloudinary.com/dueqxh9bo/image/upload/f_auto,q_auto,w_1200/v1794599325/Private_Sand_Zoomed_Out_1_mxcsej.jpg 1200w,
+              https://res.cloudinary.com/dueqxh9bo/image/upload/f_auto,q_auto,w_1600/v1794599325/Private_Sand_Zoomed_Out_1_mxcsej.jpg 1600w"
+      sizes="(max-width: 900px) calc(100vw - 64px), 520px"
+      alt="A finished After Hours Private pool at dusk, lit, with a paver patio and covered seating area" loading="lazy" decoding="async" width="1600" height="1064">
   </div>
 </section>
 
 <section class="ct-panel ct-next" aria-labelledby="ct-next-h">
   <h2 class="ct-h" id="ct-next-h">What Happens Next?</h2>
   <ol class="ct-steps">
-    <li class="ct-step"><p class="ct-num">01</p><h3>Tell Us About Your Backyard</h3><p>Share a few details about your property and what you're looking for.</p></li>
-    <li class="ct-step"><p class="ct-num">02</p><h3>Let's Connect</h3><p>We'll reach out to discuss your pool, answer questions and walk through your options.</p></li>
-    <li class="ct-step"><p class="ct-num">03</p><h3>Know Your Price</h3><p>Understand what your pool will cost before making a commitment.</p></li>
+    <li class="ct-step"><p class="ct-num">01</p><h3>We'll Be in Touch</h3><p>Our team will reach out to learn more about your backyard and answer any initial questions.</p></li>
+    <li class="ct-step"><p class="ct-num">02</p><h3>Explore Your Options</h3><p>We'll walk through pool sizes, layouts, finishes and available upgrades to find what works for you.</p></li>
+    <li class="ct-step"><p class="ct-num">03</p><h3>Plan Your Build</h3><p>When you're ready, we'll confirm your selections, review your property and outline the next steps toward construction.</p></li>
   </ol>
 </section>
 
@@ -407,21 +410,27 @@ src="https://www.facebook.com/tr?id=1472955013947840&ev=PageView&noscript=1"
   <ul class="ct-rv-list">
     <li><figure class="rv">
         <div class="rv-stars" role="img" aria-label="5 out of 5 stars">★★★★★</div>
+        <blockquote class="rv-quote rv-clamp" id="rv-marco">Kayne and the After Hours team were great to work with. The transparent pricing was so refreshing. We knew exactly what the pool would cost from the beginning and that price never changed. The build moved incredibly fast and the whole process was simple and straightforward. Couldn’t be happier with how it turned out!</blockquote>
+        <button class="rv-more" type="button" aria-expanded="false" aria-controls="rv-marco" hidden>Read More</button>
+        <figcaption><span class="rv-name">Marco Castilla</span><span class="rv-src"><svg class="rv-g" width="14" height="14" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg>via Google</span></figcaption>
+      </figure></li>
+    <li><figure class="rv">
+        <div class="rv-stars" role="img" aria-label="5 out of 5 stars">★★★★★</div>
         <blockquote class="rv-quote rv-clamp" id="rv-buy">The most stress-free pool building experience in AZ! We wanted a beautiful backyard pool but didn’t want to spend six months working with a pool builder going over infinite custom design choices and hidden fees. We loved working with After Hours Pool Co. Their curated approach made the entire process incredibly straightforward and stress-free. They have fantastic, modern layouts ready to go, and selecting our tile and finishes from their pre-curated options was so easy. Because everything is already designed, there were no budget surprises, and the timeline was way faster than expected. The communication was excellent, and the actual construction team was professional and efficient. If you want a stunning, high-quality pool without the headache, After Hours Pool Co. is the absolute best way to go!</blockquote>
         <button class="rv-more" type="button" aria-expanded="false" aria-controls="rv-buy" hidden>Read More</button>
-        <figcaption><span class="rv-name">Lindsay</span><span class="rv-src">via Google</span></figcaption>
+        <figcaption><span class="rv-name">Lindsay</span><span class="rv-src"><svg class="rv-g" width="14" height="14" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg>via Google</span></figcaption>
       </figure></li>
     <li><figure class="rv">
         <div class="rv-stars" role="img" aria-label="5 out of 5 stars">★★★★★</div>
         <blockquote class="rv-quote rv-clamp" id="rv-build">Great experience start to finish. The construction process was smooth, quick, and just as they stated. I’d recommend them to anyone and everyone who wants a beautiful pool at a great price in a short amount of time. Highly recommend!</blockquote>
         <button class="rv-more" type="button" aria-expanded="false" aria-controls="rv-build" hidden>Read More</button>
-        <figcaption><span class="rv-name">Haley Holtz</span><span class="rv-src">via Google</span></figcaption>
+        <figcaption><span class="rv-name">Haley Holtz</span><span class="rv-src"><svg class="rv-g" width="14" height="14" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg>via Google</span></figcaption>
       </figure></li>
     <li><figure class="rv">
         <div class="rv-stars" role="img" aria-label="5 out of 5 stars">★★★★★</div>
         <blockquote class="rv-quote rv-clamp" id="rv-pool">After talking to a few different pool companies we decided to give After Hours our business and I couldn't be more grateful that we did. First of all, unbeatable price. Second, we were swimming in said pool like 7 weeks after signing the contract, I thought it would take the entire summer but I barely had enough time to buy pool towels before we were cannon-balling in! I prefer doing business with good &amp; honest companies and that's who's behind the scenes at After Hours.</blockquote>
         <button class="rv-more" type="button" aria-expanded="false" aria-controls="rv-pool" hidden>Read More</button>
-        <figcaption><span class="rv-name">Sydney Lee</span><span class="rv-src">via Google</span></figcaption>
+        <figcaption><span class="rv-name">Sydney Lee</span><span class="rv-src"><svg class="rv-g" width="14" height="14" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg>via Google</span></figcaption>
       </figure></li>
   </ul>
 </section>

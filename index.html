@@ -318,9 +318,11 @@
     /* LET'S TALK: the inquiry form sits straight on the sand; heading baseline to the form's first label --form-gap,
        privacy line to the section's bottom edge --edge */
     /* The inquiry form (GHL iframe) keeps its own inner padding: its first label's cap tops sit --form-ink-top below the
-       iframe top and its privacy line's baseline --form-ink-bottom above the iframe bottom, as embedded (24px padding; 16px once the form is 480px wide or less) */
-    :root{--form-ink-top:31px;--form-ink-bottom:48px;}
-    @media(max-width:520px){:root{--form-ink-top:20px;--form-ink-bottom:43px;}}
+       iframe top and its privacy line's baseline --form-ink-bottom above the iframe bottom, as embedded (24px padding; 16px once the form is 480px wide or less).
+       The embed's 900px min-height is lifted so the iframe takes the form's own height. */
+    :root{--form-ink-top:31px;--form-ink-bottom:32.4px;}
+    @media(max-width:520px){:root{--form-ink-top:20px;--form-ink-bottom:27.4px;}}
+    #contact #inline-PKeez48ok6Ki1Kp2zDhC{min-height:0!important;}
     :root{--form-gap:48px;}   /* text above the form (baseline) to the form's first label (cap tops) */
     @media(max-width:768px){:root{--form-gap:40px;}}
     #contact h2{margin-bottom:calc(var(--form-gap) - var(--h2-ink-bottom) - var(--form-ink-top));}
