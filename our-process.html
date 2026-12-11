@@ -43,9 +43,9 @@
 
     /* Rhythm, measured on the visible ink: --pad from a section's edge to its first cap tops and from its last baseline
        to its bottom edge. The --*-ink values are each style's own leading above its cap tops / below its baseline. */
-    :root{--num-size:56px;--h2-ink-top:5px;--body-shift:-1px;--bar:96px;--pad:80px;--sand:#EADFCF;--display-ink-top:8px;--sub-ink-bottom:7.2px;--num-ink-top:6px;--num-ink-bottom:7px;--h-ink-top:5px;--take-ink-bottom:7.2px;
+    :root{--label-size:21px;--h2-ink-top:5px;--body-shift:-3px;--bar:96px;--pad:80px;--sand:#EADFCF;--display-ink-top:8px;--sub-ink-bottom:7.2px;--label-ink-top:4px;--label-ink-bottom:5.2px;--h-ink-top:5px;--take-ink-bottom:7.2px;
       --body:400 17px/1.75 var(--sans);}
-    @media(max-width:768px){:root{--num-size:40px;--num-ink-top:4px;--num-ink-bottom:5px;--pad:40px;--display-ink-top:5px;--sub-ink-bottom:6.4px;--take-ink-bottom:6px;--body:400 16px/1.75 var(--sans);}}
+    @media(max-width:768px){:root{--label-size:18px;--label-ink-top:3px;--label-ink-bottom:4.6px;--pad:40px;--display-ink-top:5px;--sub-ink-bottom:6.4px;--take-ink-bottom:6px;--body:400 16px/1.75 var(--sans);}}
 
     /* HERO */
     .op-hero{padding:calc(var(--bar) + var(--pad) + 16px - var(--display-ink-top)) 40px calc(var(--pad) + 16px - var(--sub-ink-bottom));text-align:center;background:#F3EBE1;}
@@ -53,15 +53,16 @@
     .op-hero-sub{font:500 18px/1.4 var(--sans);color:var(--ink-2);margin-top:20px;}
 
     /* SECTIONS: asymmetric two columns, number + heading left (sticky), the full text right */
-    .op-sec{padding:calc(var(--pad) - var(--num-ink-top)) 40px calc(var(--pad) - var(--take-ink-bottom));background:#F3EBE1;}
+    .op-sec{padding:calc(var(--pad) - var(--label-ink-top)) 40px calc(var(--pad) - var(--take-ink-bottom));background:#F3EBE1;}
     .op-sec--sand{background:var(--sand);}
     .op-grid{display:grid;grid-template-columns:minmax(0,35fr) minmax(0,65fr);column-gap:64px;max-width:1200px;margin:0 auto;}
     .op-head{align-self:start;position:sticky;top:calc(var(--bar) + 40px);}
-    /* Section number: a display numeral, its label set small on the same baseline; numeral baseline to heading cap tops 12px */
-    .op-label{display:flex;align-items:baseline;gap:16px;font:500 14px/1.3 var(--sans);letter-spacing:0.02em;color:var(--ink-2);}
-    .op-num{font:500 var(--num-size)/1 var(--brinell);letter-spacing:-0.01em;font-variant-numeric:tabular-nums;color:var(--accent);}
-    .op-heading{font:var(--t-h2);letter-spacing:var(--t-h2-ls);color:var(--ink);margin-top:calc(12px - var(--num-ink-bottom) - var(--h2-ink-top));text-wrap:balance;}
-    .op-body{max-width:680px;margin-top:var(--body-shift);}   /* the first line's cap tops level with the numeral's tops */
+    /* Section label: number and word as one Brinell Medium line (number terracotta, word dark brown); its baseline to the
+       heading's cap tops 12px */
+    .op-label{display:flex;align-items:baseline;gap:0.45em;font:500 var(--label-size)/1.2 var(--brinell);letter-spacing:0;color:var(--ink);}
+    .op-num{font-variant-numeric:tabular-nums;color:var(--accent);}
+    .op-heading{font:var(--t-h2);letter-spacing:var(--t-h2-ls);color:var(--ink);margin-top:calc(12px - var(--label-ink-bottom) - var(--h2-ink-top));text-wrap:balance;}
+    .op-body{max-width:680px;margin-top:var(--body-shift);}   /* the first line's cap tops level with the label's */
     .op-body p{font:var(--body);color:var(--ink);}
     .op-body p+p{margin-top:1.25em;}
     .op-body a{color:inherit;text-decoration:underline;text-decoration-color:rgba(28,15,6,0.4);text-underline-offset:3px;transition:text-decoration-color 0.2s;}
