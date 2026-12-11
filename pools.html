@@ -31,40 +31,10 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
   <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'"/>
   <noscript><link href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet"/></noscript>
+  <link rel="stylesheet" href="/css/design-system.css"/>
   <style>
     /* ===== Build & Price configurator (this page only) ===== */
-    /*
-     * Brinell. Copyright (c) 2026 by Latinotype Ltda. All rights reserved. http://www.latinotype.com/
-     * Licensed web font, vendor-supplied WOFF2/WOFF, unmodified. This page loads 500, 600 and 700 only.
-     */
-    @font-face{font-family:"Brinell";src:url("/fonts/Brinell-Medium.woff2") format("woff2"),url("/fonts/Brinell-Medium.woff") format("woff");font-weight:500;font-style:normal;font-display:swap;}
-    @font-face{font-family:"Brinell";src:url("/fonts/Brinell-SemiBold.woff2") format("woff2"),url("/fonts/Brinell-SemiBold.woff") format("woff");font-weight:600;font-style:normal;font-display:swap;}
-    @font-face{font-family:"Brinell";src:url("/fonts/Brinell-Bold.woff2") format("woff2"),url("/fonts/Brinell-Bold.woff") format("woff");font-weight:700;font-style:normal;font-display:swap;}
-    :root{
-      color-scheme:light only;
-      --cream:#F3EBE1; --panel:#F9F5EF; --card:#FFFFFF; --sel:#F1E7DA;
-      --ink:#1C0F06; --muted:rgba(28,15,6,0.6); --line:rgba(28,15,6,0.12); --accent:#C4521E;
-      --r:12px; --gap:12px; --edit-w:40px; --sec:32px; --pad:32px;
-      /* Typography tokens: font shorthand + tracking. Mobile values are set in the 700px query. */
-      --brinell:"Brinell",Georgia,serif; --sans:"DM Sans",sans-serif;
-      --ink-2:rgba(28,15,6,0.72);                                     /* supporting text */
-      --t-display:700 50px/1.06 var(--brinell);   --t-display-ls:-0.015em;   /* page headline */
-      --t-h2:600 34px/1.12 var(--brinell);        --t-h2-ls:-0.01em;         /* section + modal headings */
-      --t-h3:600 23px/1.22 var(--brinell);        --t-h3-ls:-0.005em;        /* secondary headings */
-      --t-category:500 19px/1.3 var(--brinell);   --t-category-ls:0;         /* Design & Lifestyle, Equipment & Comfort */
-      --t-title:600 19px/1.28 var(--brinell);     --t-title-ls:0;            /* product, colorway, upgrade names */
-      --t-item:500 18px/1.3 var(--brinell);       --t-item-ls:0;             /* summary line items */
-      --t-step:500 16px/1.3 var(--brinell);       --t-step-ls:0.01em;        /* Step 01-03, pop-up kicker */
-      --t-price-label:500 26px/1.2 var(--brinell); --t-price-label-ls:0;     /* Total (summary) */
-      --t-total:600 35px/1.08 var(--brinell);     --t-total-ls:-0.01em;      /* main dollar amounts */
-      --t-price:600 17px/1.3 var(--sans);                                    /* product prices */
-      --t-body:400 16px/1.5 var(--sans);                                     /* descriptions, specs */
-      --t-finance:400 15px/1.45 var(--sans);                                 /* monthly estimates */
-      --t-fine:400 14px/1.55 var(--sans);                                    /* notes, secondary disclosures */
-      --t-ui:500 16px/1.3 var(--sans);                                       /* dropdowns, text links, row labels */
-      --t-ui-sm:500 14px/1.3 var(--sans);                                    /* edit links, toggles */
-      --t-button:600 15px/1 var(--sans);          --t-button-ls:0.05em;      /* buttons */
-    }
+    /* Brinell faces, typography tokens, colors, .btn and .chev: /css/design-system.css (shared with the homepage) */
     main,dialog{font-synthesis:none;}   /* real font files only, never faux bold or italic */
     *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
     html{background:var(--cream)!important;scroll-behavior:smooth;}
@@ -87,7 +57,7 @@
     .sec + .sec{margin-top:var(--sec);padding-top:var(--sec);border-top:1px solid var(--line);}
     .eyebrow{font:var(--t-step);letter-spacing:var(--t-step-ls);color:var(--accent);}
     .h2{margin-top:6px;font:var(--t-h2);letter-spacing:var(--t-h2-ls);text-wrap:balance;}
-    #hsum{text-align:center;font-size:44px;line-height:1.1;}   /* summary heading: between section headings (34) and the page headline (50) */
+    #hsum{text-align:center;font:var(--t-section);letter-spacing:var(--t-section-ls);}   /* summary heading: between section headings (34) and the page headline (50) */
     .lede{margin-top:6px;font:var(--t-body);color:var(--ink-2);}
     .sec-body{margin-top:22px;}
     .group{margin:30px 0 12px;font:var(--t-category);letter-spacing:var(--t-category-ls);color:var(--ink);}
@@ -151,8 +121,6 @@
     .inc summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:52px;padding:14px 16px;cursor:pointer;}
     .inc summary::-webkit-details-marker{display:none;}
     .inc summary .t-name{font:var(--t-h3);letter-spacing:var(--t-h3-ls);}
-    .chev{flex:none;width:9px;height:9px;margin-top:-4px;border-right:1.5px solid var(--ink);border-bottom:1.5px solid var(--ink);transform:rotate(45deg);transition:transform 0.2s;}
-    details[open] > summary .chev{transform:rotate(-135deg);margin-top:4px;}
     .checks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 24px;padding:4px 16px 18px;list-style:none;font:var(--t-body);color:var(--ink-2);}
     .checks li{position:relative;padding-left:26px;line-height:1.45;}
     .checks li::before{content:"";position:absolute;left:0;top:2px;width:16px;height:16px;border-radius:50%;background:var(--sel) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23C4521E' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center/10px no-repeat;}
@@ -175,10 +143,6 @@
     .mo a,.fine a{color:inherit;text-decoration:underline;text-underline-offset:2px;}
     .fine{margin-top:8px;font:var(--t-fine);color:var(--ink-2);}
     .ctas{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-top:24px;}
-    .btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 26px;border-radius:100px;border:1.5px solid transparent;font:var(--t-button);letter-spacing:var(--t-button-ls);text-transform:uppercase;text-decoration:none;cursor:pointer;transition:opacity 0.2s,background-color 0.2s,color 0.2s;}
-    .btn--fill{background:var(--accent);color:#F3EBE1;}
-    .btn--line{background:transparent;color:var(--ink);border-color:rgba(28,15,6,0.5);}
-    @media(hover:hover){.btn--fill:hover{opacity:0.88;}.btn--line:hover{border-color:var(--ink);}}
 
     /* Summary (last section of the configuration panel) */
     .sum-plan{display:flex;justify-content:center;padding:4px 0;}
@@ -223,24 +187,6 @@
     html.lock{overflow:hidden;}
 
     @media(max-width:700px){
-      #hsum{font-size:32px;line-height:1.12;}
-      :root{--pad:20px;--sec:28px;
-        --t-display:700 36px/1.08 var(--brinell);
-        --t-h2:600 27px/1.14 var(--brinell);
-        --t-h3:600 20px/1.22 var(--brinell);
-        --t-category:500 17px/1.3 var(--brinell);
-        --t-title:600 16px/1.28 var(--brinell);
-        --t-item:500 16px/1.3 var(--brinell);
-        --t-step:500 15px/1.3 var(--brinell);
-        --t-price-label:500 22px/1.2 var(--brinell);
-        --t-total:600 30px/1.08 var(--brinell);
-        --t-price:600 16px/1.3 var(--sans);
-        --t-body:400 15px/1.45 var(--sans);
-        --t-finance:400 14px/1.45 var(--sans);
-        --t-fine:400 13px/1.5 var(--sans);
-        --t-ui:500 15px/1.3 var(--sans);
-        --t-button:600 14px/1 var(--sans);
-      }
       .intro{padding:116px 20px 22px;}
       .sum-plan{padding:2px 0;}
       #summary .ctas{margin-top:22px;}
