@@ -1610,6 +1610,7 @@ src="https://www.facebook.com/tr?id=1472955013947840&ev=PageView&noscript=1"
   </div>
 </dialog>
 
+<script src="/js/site-data.js?v=20261211"></script>   <!-- pool base prices, shared with /financing -->
 <script>
 /* =====================================================================
    BUILD & PRICE
@@ -1622,13 +1623,13 @@ var FINANCE = { APR_PERCENT: 6.99, TERM_YEARS: 30 };
 var CLD = "https://res.cloudinary.com/dueqxh9bo/image/upload/";
 
 var TIERS = {
-  private:   { name: "Private",   price: 45000, dims: "10' × 18'", depth: "4'6\" Depth", baja: "4'",
+  private:   { name: "Private",   price: AH.POOL_TIERS.private.price, dims: "10' × 18'", depth: "4'6\" Depth", baja: "4'",
                renders: { "Standard": "v1781287641/Private_Standard_actbd6.png", "Standard + Spa": "v1781287641/Private_Standard_Spa_sjivlj.png",
                           "Baja": "v1781287641/Private_Baja_fqtnor.png", "Baja + Spa": "v1781287640/Private_Baja_Spa_o5nefa.png" } },
-  social:    { name: "Social",    price: 52500, dims: "12' × 24'", depth: "5' Depth",    baja: "5'",
+  social:    { name: "Social",    price: AH.POOL_TIERS.social.price, dims: "12' × 24'", depth: "5' Depth",    baja: "5'",
                renders: { "Standard": "v1781287626/Social_Standard_mfdcwp.png", "Standard + Spa": "v1781287626/Social_Standard_Spa_kgbozs.png",
                           "Baja": "v1781287626/Social_Baja_gr6w2o.png", "Baja + Spa": "v1781287626/Social_Baja_Spa_zecjbx.png" } },
-  gathering: { name: "Gathering", price: 60000, dims: "14' × 28'", depth: "5'6\" Depth", baja: "6'",
+  gathering: { name: "Gathering", price: AH.POOL_TIERS.gathering.price, dims: "14' × 28'", depth: "5'6\" Depth", baja: "6'",
                renders: { "Standard": "v1781287617/Gathering_Standard_br7wr2.png", "Standard + Spa": "v1781287617/Gathering_Standard_Spa_xpkt7j.png",
                           "Baja": "v1781287617/Gathering_Baja_t7m9uq.png", "Baja + Spa": "v1781287617/Gathering_Baja_Spa_h0dqo6.png" } }
 };
