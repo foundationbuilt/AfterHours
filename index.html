@@ -291,6 +291,14 @@
       .wwb-cities ul:nth-child(even){border-left:2px solid rgba(196,82,30,0.45);padding-left:24px;}
     }
     @media(max-width:900px){.wwb-panel{padding:34px 24px 40px;border-radius:14px;}.wwb-map{margin-top:34px;}}   /* heading cap tops 40px under the panel edge, subline baseline 40px to the map, cities 48px above the bottom edge */
+    @media(min-width:341px) and (max-width:768px){
+      /* Mobile city list: two equal columns centred in the panel so the hairline sits on the centre line; names centred in
+         their column; the right column (one city fewer) drops half a row so its empty space splits evenly top and bottom */
+      .wwb-cities{grid-template-columns:repeat(2,minmax(0,1fr));margin-left:auto;margin-right:auto;}
+      #where-we-build .wwb-cities ul{align-items:center;text-align:center;padding-left:8px;padding-right:8px;}
+      #where-we-build .wwb-cities ul:nth-child(even){margin-left:-1px;}   /* centres the 2px hairline on the midline */
+      #where-we-build .wwb-cities ul:nth-child(even) li{transform:translateY(calc((1lh + 10px) / 2));}
+    }
     @media(max-width:340px){
       .wwb-cities{grid-template-columns:1fr;}
       .wwb-cities ul:nth-child(even){border-left:0;padding-left:0;}
@@ -602,7 +610,7 @@ src="https://www.facebook.com/tr?id=1472955013947840&ev=PageView&noscript=1"
   <img class="hero-img" src="https://res.cloudinary.com/dueqxh9bo/image/upload/f_auto,q_auto/v1794599329/Sky_Blue_Closeup_Tile_3_iwzlbc.jpg" srcset="https://res.cloudinary.com/dueqxh9bo/image/upload/f_auto,q_auto,w_828/v1794599329/Sky_Blue_Closeup_Tile_3_iwzlbc.jpg 828w, https://res.cloudinary.com/dueqxh9bo/image/upload/f_auto,q_auto,w_1200/v1794599329/Sky_Blue_Closeup_Tile_3_iwzlbc.jpg 1200w, https://res.cloudinary.com/dueqxh9bo/image/upload/f_auto,q_auto,w_1600/v1794599329/Sky_Blue_Closeup_Tile_3_iwzlbc.jpg 1600w, https://res.cloudinary.com/dueqxh9bo/image/upload/f_auto,q_auto,w_2000/v1794599329/Sky_Blue_Closeup_Tile_3_iwzlbc.jpg 2000w, https://res.cloudinary.com/dueqxh9bo/image/upload/f_auto,q_auto,w_2400/v1794599329/Sky_Blue_Closeup_Tile_3_iwzlbc.jpg 2400w, https://res.cloudinary.com/dueqxh9bo/image/upload/f_auto,q_auto/v1794599329/Sky_Blue_Closeup_Tile_3_iwzlbc.jpg 3000w" sizes="(max-aspect-ratio: 3000/2071) 145vh, 100vw" alt="Close-up view of Sky Blue waterline tile detail from a custom pool built by After Hours Pool Co. in the Phoenix metro area" fetchpriority="high" width="3000" height="2071">
   <h1 class="hero-h hero-h--stack"><span>Three Signature Pools.</span><span>Designer Finishes.</span><span>Transparent Pricing.</span></h1>
   <p class="hero-support hero-support--d">Thoughtfully built pools starting at $45,000, with curated finishes, predictable eight-week builds, and a more personal experience from start to&nbsp;finish.</p>
-  <p class="hero-support hero-support--m"><span>Starting at $45,000.</span> <span>Thoughtfully built in eight weeks.</span></p>
+  <p class="hero-support hero-support--m"><span>Starting at $45,000.</span> <span>Thoughtfully Built in Eight Weeks.</span></p>
   <div class="hero-ctas">
     <a class="btn btn--fill" href="/pools">Build Your Pool</a>
   </div>
