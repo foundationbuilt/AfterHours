@@ -50,16 +50,21 @@
 
     /* SHARED */
     /* Section backgrounds alternate cream / sand */
-    /* One section rhythm: --section-y above the heading and below the last content, --head-gap from heading to content */
-    :root{--section-y:96px;--head-gap:40px;}
-    @media(max-width:768px){:root{--section-y:72px;--head-gap:28px;}}
-    .section{padding:var(--section-y) 40px;background:var(--section-bg,#F3EBE1)!important;}
+    /* One section rhythm, measured on the visible ink: --space from the section's top edge to the heading's cap tops,
+       from the heading's baseline to the content, and from the last content to the section's bottom edge.
+       --h2-ink-top / --h2-ink-bottom are the heading's own leading above its ink and below its baseline;
+       --text-ink-bottom is body text's leading below its baseline (sections that end on text). */
+    :root{--space:48px;--h2-ink-top:5px;--h2-ink-bottom:8px;--text-ink-bottom:6px;}
+    @media(max-width:768px){:root{--space:36px;--h2-ink-top:5px;--h2-ink-bottom:7px;}}
+    .section{padding:calc(var(--space) - var(--h2-ink-top)) 40px var(--space);background:var(--section-bg,#F3EBE1)!important;}
+    #whats-included,#reviews,#contact{padding-bottom:calc(var(--space) - var(--text-ink-bottom));}
+    #where-we-build{padding-top:var(--space);}   /* the drawn panel, not the heading, meets the section edges */
     .bg-sand{--section-bg:#EADFCF;}
     .bg-white{--section-bg:#FFFFFF;}
     .center{text-align:center;}
     .inner{max-width:640px;margin:0 auto;}
     h2{font:var(--t-section);letter-spacing:var(--t-section-ls);color:var(--ink);margin-bottom:20px;text-wrap:balance;}
-    .section h2{margin-bottom:var(--head-gap);}
+    .section h2{margin-bottom:calc(var(--space) - var(--h2-ink-bottom));}
     /* Tap areas: an invisible 44px-tall hit box centred on the element; visible size, underline and layout unchanged */
     .tap44{position:relative;}
     .tap44::after{content:"";position:absolute;left:50%;top:50%;width:100%;min-width:44px;height:44px;transform:translate(-50%,-50%);}
@@ -115,8 +120,8 @@
       #pools .tc-tabs{display:none;}
     }
     /* Size tabs above the slider (same treatment as the gallery size tabs); hidden at 3-across */
-    .tc-tabs{display:flex;justify-content:center;align-items:center;gap:16px;margin-top:calc((1.28 * 19px - 44px) / 2);}   /* tab text (not its 44px tap box) sits --head-gap under the heading */
-    @media(max-width:700px){.tc-tabs{margin-top:calc((1.28 * 16px - 44px) / 2);}}
+    .tc-tabs{display:flex;justify-content:center;align-items:center;gap:16px;margin-top:calc((1.28 * 19px - 44px) / 2 - 4px);}   /* tab text (not its 44px tap box or its leading) sits --space under the heading */
+    @media(max-width:700px){.tc-tabs{margin-top:calc((1.28 * 16px - 44px) / 2 - 4px);}}
     .tc-tab{position:relative;min-height:44px;padding:0;border:0;background:none;cursor:pointer;font:var(--t-title);letter-spacing:var(--t-title-ls);white-space:nowrap;color:var(--ink);transition:color 0.2s;}
     .tc-tab::after{content:"";position:absolute;left:0;right:0;bottom:8px;height:1.5px;background:#C4521E;transform:scaleX(0);transform-origin:left;transition:transform 0.25s ease;}
     .tc-tab[aria-selected="true"]{color:#C4521E;}
@@ -137,7 +142,7 @@
     /* DETAILS THAT MAKE A BETTER POOL: editorial layout on a flat cream section (the panel box keeps the content width and padding; it is not drawn).
        Header / 8 icon features + 9:16 walkthrough video / hairline / What's Included row */
     .wyg-panel{box-sizing:border-box;max-width:1240px;margin:0 auto;padding:0 56px;text-align:left;}
-    #whats-included .wyg-headline{margin:0 0 var(--head-gap);text-align:center;}
+    #whats-included .wyg-headline{margin:0 0 calc(var(--space) - var(--h2-ink-bottom));text-align:center;}
     .wyg-accent{display:block;width:88px;height:2px;background:#C4521E;margin-top:22px;}
     .wyg-accent--sm{width:68px;margin-top:18px;}
     .wyg-top{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);column-gap:56px;margin-top:0;align-items:center;} /* feature grid centred against the taller video */
@@ -248,10 +253,10 @@
     .wwb-panel{box-sizing:border-box;max-width:1240px;margin:0 auto;padding:72px 64px;background:#F3EBE1;border:1px solid var(--line);border-radius:16px;text-align:left;
       display:grid;grid-template-columns:minmax(0,440fr) minmax(0,608fr);grid-template-areas:"head map" "head cities";column-gap:64px;row-gap:28px;}
     .wwb-head{grid-area:head;align-self:center;}
-    #where-we-build .wwb-headline{font-size:88px;line-height:0.98;color:#C4521E;margin:0;}   /* "We Build" is 4.77em: fills the 440px left column */
-    @media(max-width:1180px){#where-we-build .wwb-headline{font-size:calc((100vw - 226px) / 11.4);}}   /* tracks the left column beside the map */
-    @media(max-width:1060px){#where-we-build .wwb-headline{font-size:min(88px,calc((100vw - 92px) / 4.9));}}   /* stacked panel: full width, capped */
-    @media(max-width:700px){#where-we-build .wwb-headline{font-size:min(72px,calc((100vw - 92px) / 4.9));}}
+    #where-we-build .wwb-headline{font-size:79.2px;line-height:0.98;color:#C4521E;margin:0;}   /* 90% of the size at which "We Build" (4.77em) fills the 440px left column */
+    @media(max-width:1180px){#where-we-build .wwb-headline{font-size:calc((100vw - 226px) / 11.4 * 0.9);}}   /* tracks the left column beside the map */
+    @media(max-width:1060px){#where-we-build .wwb-headline{font-size:min(79.2px,calc((100vw - 92px) / 4.9 * 0.9));}}   /* stacked panel: full width, capped */
+    @media(max-width:700px){#where-we-build .wwb-headline{font-size:min(64.8px,calc((100vw - 92px) / 4.9 * 0.9));}}
     @media(max-width:700px){#contact h2{font-size:min(32px,calc((100vw - 40px) / 8.9));}}   /* "About Your Pool." (8.79em) stays on one line; 32px from 325px up */
     .wwb-sub{margin:14px 0 0;font:var(--t-h2);letter-spacing:var(--t-h2-ls);color:var(--ink);text-wrap:balance;}
     .wwb-map{grid-area:map;display:block;width:100%;height:auto;}
@@ -300,7 +305,7 @@
     .topbar{position:fixed;top:0;left:0;right:0;z-index:101;height:32px;background:#C4521E!important;display:flex;align-items:center;justify-content:center;}
     .topbar span{font-family:"DM Sans",sans-serif!important;font-size:11px;letter-spacing:0.22em;text-transform:uppercase;color:#F3EBE1;font-weight:400;}
     @media(max-width:768px){
-      .section{padding:var(--section-y) 20px;}
+      .section{padding-left:20px;padding-right:20px;}
     }
   </style>
   <script type="application/ld+json">
