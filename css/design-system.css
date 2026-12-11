@@ -69,6 +69,8 @@
 .cta-band{--cta-pad:64px;--cta-gap:32px;--cta-ink-top:6px;--cta-ink-bottom:8px;background:#EADFCF;padding:calc(var(--cta-pad) - var(--cta-ink-top)) 40px var(--cta-pad);text-align:center;}
 .cta-band-title{margin:0;font:var(--t-section);letter-spacing:var(--t-section-ls);color:var(--ink);text-wrap:balance;}
 .cta-band .btn{display:flex;width:fit-content;margin:calc(var(--cta-gap) - var(--cta-ink-bottom)) auto 0;}
+.cta-band--dark{background:#1C0F06;}   /* /our-process: its original dark brown band */
+.cta-band--dark .cta-band-title{color:#F3EBE1;}
 @media(max-width:768px){.cta-band{--cta-pad:48px;--cta-gap:24px;--cta-ink-top:5px;padding-left:20px;padding-right:20px;}}
 @media(max-width:700px){.cta-band{--cta-ink-bottom:7px;}}
 
