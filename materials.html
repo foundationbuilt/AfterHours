@@ -75,7 +75,7 @@
     /* Name: the line box starts --name-ink-top above the cap tops; Slate's premium follows the name on its row */
     .cw-name{margin-top:calc(0px - var(--name-ink-top));font:600 var(--name-size)/1.1 var(--brinell);letter-spacing:-0.01em;color:var(--ink);}
     .cw-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;}
-    .cw-price{position:relative;top:calc((0.72em - 0.76 * var(--name-size)) / 2);font:500 16px/1.3 var(--sans);white-space:nowrap;color:var(--accent);}   /* right edge of the column; its figures' middle on the middle of the name's cap height (caps 0.76em Brinell, figures 0.72em DM Sans) */
+    .cw-price{position:relative;top:calc((0.72em - 0.76 * var(--name-size)) / 2);font:500 22px/1.3 var(--sans);white-space:nowrap;color:var(--accent);}   /* right edge of the column; its figures' middle on the middle of the name's cap height (caps 0.76em Brinell, figures 0.72em DM Sans) */
         /* Content centered on the material samples: --sc is the samples' vertical center as a fraction of the photo's height
        (measured from each photo). The column is at least twice that tall and centers its content, so the content's middle
        lands on the samples' middle at any size; a taller block simply starts at the photo's top edge. */
@@ -94,7 +94,7 @@
     @media(max-width:768px){
       .cw-page,.cw-collection{padding-left:20px;padding-right:20px;}
     }
-    @media(max-width:768px){.cw-price{font-size:15px;}}
+    @media(max-width:768px){.cw-price{font-size:18px;}}
     @media(max-width:560px){
       :root{--gap-above:30px;--gap-below:12px;}   /* stacked: text above the divider, the next photo's own white below it */
       .cw{grid-template-columns:minmax(0,1fr);}
