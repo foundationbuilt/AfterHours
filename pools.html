@@ -44,7 +44,7 @@
       color-scheme:light only;
       --cream:#F3EBE1; --panel:#F9F5EF; --card:#FFFFFF; --sel:#F1E7DA;
       --ink:#1C0F06; --muted:rgba(28,15,6,0.6); --line:rgba(28,15,6,0.12); --accent:#C4521E;
-      --r:12px; --gap:12px; --sec:32px; --pad:32px;
+      --r:12px; --gap:12px; --edit-w:40px; --sec:32px; --pad:32px;
       /* Typography tokens: font shorthand + tracking. Mobile values are set in the 700px query. */
       --brinell:"Brinell",Georgia,serif; --sans:"DM Sans",sans-serif;
       --ink-2:rgba(28,15,6,0.72);                                     /* supporting text */
@@ -167,7 +167,7 @@
     .line{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:12px 0;}
     .line + .line{border-top:1px solid var(--line);}
     .line .t-name{font:var(--t-item);letter-spacing:var(--t-item-ls);}
-    .edit{display:inline-flex;align-items:center;min-height:44px;margin:-14px -4px -14px 6px;padding:0 4px;font:var(--t-ui-sm);color:var(--accent);text-decoration:underline;text-underline-offset:3px;vertical-align:middle;}   /* 44px hit area, row height unchanged */
+    .edit{display:inline-flex;align-items:center;justify-content:center;width:var(--edit-w);min-height:44px;margin:-14px -4px -14px 6px;padding:0;font:var(--t-ui-sm);color:var(--accent);text-decoration:underline;text-underline-offset:3px;vertical-align:middle;}   /* 44px hit area, row height unchanged */
     .loc{scroll-margin-top:120px;padding-bottom:24px;border-bottom:1px solid var(--line);}
     .loc + .sec{margin-top:24px;}
     .city{display:flex;align-items:center;justify-content:space-between;gap:12px;}
@@ -187,9 +187,15 @@
 
     /* Summary (last section of the configuration panel) */
     .sum-plan{display:flex;justify-content:center;padding:20px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);}
-    .sum-plan img{width:auto;height:220px;}
+    .sum-plan img{width:auto;height:auto;max-width:100%;max-height:170px;}   /* plan is rotated horizontal by Cloudinary (a_90) */
     .sum-plan + .lines{margin-top:var(--gap);}
-    .sum-price{margin-top:24px;}
+    /* Total as a receipt row: label in line with the item names, amount in line with the item prices */
+    .sum-price{--name-inset:17px;--price-inset:calc(19px + var(--edit-w));margin-top:24px;}
+    .sum-total{display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding:0 var(--price-inset) 0 var(--name-inset);}
+    .sum-total .total{margin-top:0;font-variant-numeric:tabular-nums;}
+    .sum-meta{padding:0 var(--price-inset) 0 var(--name-inset);text-align:right;}
+    .sum-price .ctas{flex-direction:column;align-items:stretch;gap:6px;}
+    .sum-price .ctas .text-link{align-self:center;}
     .vals{margin-top:20px;padding-top:18px;border-top:1px solid var(--line);list-style:none;font:var(--t-benefit);color:var(--ink);}
     .vals li{position:relative;padding-left:26px;}
     .vals li + li{margin-top:10px;}
@@ -261,9 +267,6 @@
       .pbar .btn{min-height:44px;padding:0 18px;font-size:13px;}
       body{padding-bottom:calc(72px + env(safe-area-inset-bottom));}
       .sum-plan{padding:16px;}
-      .sum-plan img{height:180px;}
-      .ctas{flex-direction:column;align-items:stretch;gap:6px;}
-      .ctas .text-link{align-self:center;}
       .cfg{padding:0 12px 28px;}
       .panel{border-radius:14px;}
       .colors{grid-template-columns:repeat(2,minmax(0,1fr));}
@@ -1569,13 +1572,14 @@ src="https://www.facebook.com/tr?id=1472955013947840&ev=PageView&noscript=1"
       <section class="sec" id="summary" aria-labelledby="hsum">
         <h2 class="h2" id="hsum">Your Pool Summary.</h2>
         <div class="sec-body">
-          <div class="sum-plan"><img id="sumPlan" src="" alt="" width="120" height="220"></div>
+          <div class="sum-plan"><img id="sumPlan" src="" alt="" width="940" height="400"></div>
           <div class="lines" id="sumLines"></div>
           <div class="sum-price">
-            <p class="total-label">Total</p>
-            <p class="total" id="sumTotal">$45,000</p>
-            <p class="mo">Est. <span id="sumMonthly">$299</span>/mo For <span class="termText">30 Years At 6.99% APR</span>. <a href="#disclosures" data-open-disc>Financing Details</a></p>
-            <p class="fine" id="cityNote">Some Cities Add Required Costs. Choose Your City To Include Them.</p>
+            <div class="sum-total"><p class="total-label">Total</p><p class="total" id="sumTotal">$45,000</p></div>
+            <div class="sum-meta">
+              <p class="mo">Est. <span id="sumMonthly">$299</span>/mo For <span class="termText">30 Years At 6.99% APR</span>. <a href="#disclosures" data-open-disc>Financing Details</a></p>
+              <p class="fine" id="cityNote">Some Cities Add Required Costs. Choose Your City To Include Them.</p>
+            </div>
             <ul class="vals">
               <li>Plans, Permits &amp; Construction Included</li>
               <li>8-Week Construction Timeline</li>
@@ -1819,7 +1823,7 @@ function render() {
 
   // summary floor plan for this size + Baja + spa
   var plan = document.getElementById("sumPlan");
-  plan.src = CLD + "e_trim/f_auto,q_auto,h_500/" + t.renders[lay];
+  plan.src = CLD + "e_trim/a_90/f_auto,q_auto,h_400/" + t.renders[lay];   // rotated so the long side runs left to right
   plan.alt = "Floor plan of the " + t.name + " pool, " + lay + " layout";
   plan.dataset.layout = state.tier + "|" + lay;
 
@@ -1843,6 +1847,7 @@ function render() {
     if (l[1]) { var s = document.createElement("span"); s.className = "t-desc"; s.textContent = l[1]; a.appendChild(s); }
     var b = document.createElement("span"); b.className = "t-price"; b.textContent = l[2];
     if (l[3]) { var e = document.createElement("a"); e.className = "edit"; e.href = l[3]; e.textContent = "Edit"; e.setAttribute("aria-label", "Edit " + l[0]); b.appendChild(e); }
+    else { var sp = document.createElement("span"); sp.className = "edit"; sp.setAttribute("aria-hidden", "true"); sp.style.visibility = "hidden"; b.appendChild(sp); }   // keeps this price in the price column
     d.appendChild(a); d.appendChild(b); box.appendChild(d);
   });
   var cityNote = state.city ? (bonding() ? "Includes The " + money(BONDING_GRID.price) + " Bonding Grid " + state.city + " Requires By City Code." : "No Additional City Costs For " + state.city + ".")
