@@ -43,14 +43,13 @@
 
     /* Rhythm, measured on the visible ink: --pad from a section's edge to its first cap tops and from its last baseline
        to its bottom edge. The --*-ink values are each style's own leading above its cap tops / below its baseline. */
-    :root{--label-size:21px;--label-gap:20px;--h2-ink-top:5px;--body-shift:-3px;--bar:96px;--pad:80px;--sand:#EADFCF;--display-ink-top:8px;--sub-ink-bottom:7.2px;--label-ink-top:4px;--label-ink-bottom:5.2px;--h-ink-top:5px;--take-ink-bottom:7.2px;
+    :root{--label-size:21px;--label-gap:20px;--h2-ink-top:5px;--body-shift:-3px;--bar:96px;--pad:80px;--sand:#EADFCF;--display-ink-top:8px;--display-ink-bottom:10.8px;--label-ink-top:4px;--label-ink-bottom:5.2px;--h-ink-top:5px;--take-ink-bottom:7.2px;
       --body:400 17px/1.75 var(--sans);}
-    @media(max-width:768px){:root{--label-size:18px;--label-gap:16px;--label-ink-top:3px;--label-ink-bottom:4.6px;--pad:40px;--display-ink-top:5px;--sub-ink-bottom:6.4px;--take-ink-bottom:6px;--body:400 16px/1.75 var(--sans);}}
+    @media(max-width:768px){:root{--label-size:18px;--label-gap:16px;--label-ink-top:3px;--label-ink-bottom:4.6px;--pad:40px;--display-ink-top:5px;--display-ink-bottom:7.5px;--take-ink-bottom:6px;--body:400 16px/1.75 var(--sans);}}
 
     /* HERO */
-    .op-hero{padding:calc(var(--bar) + var(--pad) + 16px - var(--display-ink-top)) 40px calc(var(--pad) + 16px - var(--sub-ink-bottom));text-align:center;background:#F3EBE1;}
+    .op-hero{padding:calc(var(--bar) + var(--pad) + 16px - var(--display-ink-top)) 40px calc(var(--pad) + 16px - var(--display-ink-bottom));text-align:center;background:#F3EBE1;}
     .op-hero h1{font:var(--t-display);font-size:64px;letter-spacing:var(--t-display-ls);color:var(--ink);}
-    .op-hero-sub{font:500 18px/1.4 var(--sans);color:var(--ink-2);margin-top:20px;}
 
     /* SECTIONS: asymmetric two columns, number + heading left (sticky), the full text right */
     .op-sec{padding:calc(var(--pad) - var(--label-ink-top)) 40px calc(var(--pad) - var(--take-ink-bottom));background:#F3EBE1;}
@@ -77,9 +76,8 @@
       .op-grid{column-gap:48px;}
     }
     @media(max-width:768px){
-      .op-hero{padding:calc(var(--bar) + 48px - var(--display-ink-top)) 20px calc(var(--pad) - var(--sub-ink-bottom));}
+      .op-hero{padding:calc(var(--bar) + 48px - var(--display-ink-top)) 20px calc(48px - var(--display-ink-bottom));}
       .op-hero h1{font-size:44px;}
-      .op-hero-sub{font-size:16px;margin-top:14px;}
       .op-sec{padding-left:20px;padding-right:20px;}
       .op-grid{grid-template-columns:minmax(0,1fr);}
       .op-head{position:static;}
@@ -333,7 +331,6 @@ src="https://www.facebook.com/tr?id=1472955013947840&ev=PageView&noscript=1"
 <main>
 <section class="op-hero">
   <h1>Our Process.</h1>
-  <p class="op-hero-sub">How We Build. Why We Build This Way.</p>
 </section>
 
 <!-- SECTION 1 -->
