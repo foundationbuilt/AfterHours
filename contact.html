@@ -60,7 +60,7 @@
 
     /* Main contact section: introduction beside the form; on mobile intro, form, then the featured review */
     .ct-main{display:grid;grid-template-columns:minmax(0,45fr) minmax(0,55fr);grid-template-areas:"intro form" "photo form";grid-template-rows:auto 1fr;column-gap:40px;padding:var(--box-pad);background:#EADFCF;}
-    .ct-intro{grid-area:intro;padding:calc(32px - var(--h-top)) 0 0 16px;}
+    .ct-intro{grid-area:intro;margin-top:calc(0px - var(--h-top));padding:0 0 0 16px;}   /* heading cap top on the form panel's top edge */
     .ct-intro .ct-h{text-wrap:pretty;}
     .ct-assure{list-style:none;margin-top:calc(28px - var(--h-bottom));border-top:1px solid var(--line);}
     .ct-assure li{padding:14px 0;border-bottom:1px solid var(--line);font:600 17px/1.4 var(--sans);color:#1C0F06;}
@@ -108,7 +108,7 @@
     }
     @media(max-width:900px){
       .ct-main{grid-template-columns:minmax(0,1fr);grid-template-areas:"intro" "form" "photo";grid-template-rows:auto;}
-      .ct-intro{padding:calc(24px - var(--h-top)) 0 0;}
+      .ct-intro{margin-top:0;padding:calc(24px - var(--h-top)) 0 0;}
       .ct-form{margin-top:28px;}
       .ct-photo{margin:20px 0 0;min-height:0;aspect-ratio:4 / 5;border-radius:14px;}
       .ct-steps,.ct-rv-list{grid-template-columns:minmax(0,1fr);gap:28px;}
