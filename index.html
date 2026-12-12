@@ -87,7 +87,13 @@
     @media(max-width:600px){
       /* Image runs taller than the hero and is anchored to its bottom, lifting the blue tile and waterline above the text;
          the darkening gradient covers only the lower part, behind the text. */
-      #hero .hero-img{top:auto;bottom:-4%;height:128%;}   /* 4% lower than flush: the largest shift that keeps the waterline clear of the headline at 360px */
+      /* iOS 26 Safari's floating toolbar covers the bottom of the screen: the content group sits --hero-pb above the hero's
+         bottom edge (at least 166px, so the CTA clears a 150px toolbar with 16px to spare). */
+      #hero{--hero-pb:max(calc(env(safe-area-inset-bottom, 0px) + 110px), 166px);padding-bottom:var(--hero-pb);}
+      /* Image runs taller than the hero and is anchored 4% below its bottom. It grows past 128% only as far as needed to keep
+         the waterline (the bright band's bottom, 65.4% down the photo) at least 2px above the headline:
+         headline top = hero bottom - --hero-pb - content group (3 lines at 1.08 + 12px + 46px line + 20px + 48px CTA). */
+      #hero .hero-img{top:auto;bottom:-4%;height:max(128%, calc((4% + var(--hero-pb) + 3.24 * min(36px, calc((100vw - 48px) / 12.2)) + 129px) / 0.346));}
       #hero::after{height:52%;background:linear-gradient(to top,rgba(28,15,6,0.72) 0%,rgba(28,15,6,0.5) 55%,rgba(28,15,6,0) 100%);}
       #hero .hero-h--stack{font-size:min(36px,calc((100vw - 48px) / 12.2));}   /* each of the three lines stays on one line down to 320px */
       #hero .hero-support--d{display:none;}
