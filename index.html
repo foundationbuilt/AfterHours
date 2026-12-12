@@ -89,6 +89,14 @@
          the darkening gradient covers only the lower part, behind the text. */
       #hero .hero-img{top:auto;bottom:-4%;height:128%;}   /* 4% lower than flush: the largest shift that keeps the waterline clear of the headline at 360px */
       #hero::after{height:52%;background:linear-gradient(to top,rgba(28,15,6,0.72) 0%,rgba(28,15,6,0.5) 55%,rgba(28,15,6,0) 100%);}
+      /* Behind Safari's translucent toolbar: the hero box runs to the large viewport (100lvh) while the text, photo and fade stay
+         placed on the small viewport (100svh), exactly as above. The extra strip (100lvh - 100svh) is added to the bottom padding;
+         the photo keeps its svh size and position (top -24svh, 128svh tall, ending at 104svh) and the hero's own background, the
+         photo's bottom tone, fills below it; the fade is 100lvh - 100svh taller, solid at its darkest over that strip.
+         Browsers without svh/lvh drop these declarations and keep the rules above. */
+      #hero{min-height:100vh;min-height:100lvh;padding-bottom:calc(32px + env(safe-area-inset-bottom, 0px) + 100lvh - 100svh);background-color:#33353C;}
+      #hero .hero-img{top:-24svh;bottom:auto;height:128svh;}
+      #hero::after{height:calc(52svh + 100lvh - 100svh);background:linear-gradient(to top,rgba(28,15,6,0.72) 0,rgba(28,15,6,0.72) calc(100lvh - 100svh),rgba(28,15,6,0.5) calc(100lvh - 100svh + 28.6svh),rgba(28,15,6,0) 100%);}
       #hero .hero-h--stack{font-size:min(36px,calc((100vw - 48px) / 12.2));}   /* each of the three lines stays on one line down to 320px */
       #hero .hero-support--d{display:none;}
       #hero .hero-support--m{display:block;font-size:16px;line-height:1.45;margin-top:12px;color:rgba(243,235,225,0.85);}
