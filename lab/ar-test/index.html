@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<meta name="robots" content="noindex, nofollow"/>
+<title>AR Pool Preview (Prototype) | After Hours Pool Co</title>
+<meta name="theme-color" content="#1C0F06"/>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="css/ar.css"/>
+<script type="importmap">
+{ "imports": { "three": "./vendor/three/three.module.js" } }
+</script>
+<!--
+  This product includes the XR Engine software developed by Niantic Spatial, Inc.
+  Copyright (c) 2026 Niantic Spatial, Inc. The XR Engine (vendor/8thwall/xr.js, vendor/8thwall/xr-slam.js) is licensed
+  under the XR Engine License Agreement, provided "AS IS" without warranty of any kind; see vendor/8thwall/LICENSE
+  (also https://github.com/8thwall/engine/blob/main/LICENSE). The engine files are distributed unmodified.
+  three.js r187 (c) 2010-2026 three.js authors, MIT License: vendor/three/LICENSE.
+-->
+</head>
+<body>
+
+<main id="landing" class="landing">
+  <p class="eyebrow">After Hours Lab &middot; Prototype</p>
+  <h1>See the Social pool in your yard</h1>
+  <p class="spec">12&prime; &times; 24&prime; &middot; 5&prime; deep &middot; 5&prime; Baja shelf &middot; Water feature</p>
+
+  <svg class="plan" viewBox="0 0 280 160" aria-hidden="true">
+    <rect x="12" y="34" width="256" height="114" rx="2" fill="#EADFCF"/>
+    <rect x="24" y="46" width="232" height="90" fill="#7FB6C8"/>
+    <rect x="24" y="46" width="48" height="90" fill="#A9D2DE"/>
+    <rect x="72" y="46" width="10" height="90" fill="#93C4D3"/>
+    <rect x="82" y="46" width="10" height="90" fill="#86BBCB"/>
+    <rect x="92" y="12" width="96" height="18" fill="#C4521E"/>
+    <text x="140" y="25" text-anchor="middle" class="plan-label">Water feature</text>
+    <text x="48" y="95" text-anchor="middle" class="plan-label dark">Baja</text>
+  </svg>
+
+  <button id="launch" class="btn btn--fill" disabled>Checking your phone&hellip;</button>
+  <p id="mode" class="mode"></p>
+  <button id="previewBtn" class="btn btn--line" hidden>View in 3D instead</button>
+
+  <div id="inapp" class="notice" hidden>
+    <strong>Open this page in Safari or Chrome.</strong>
+    In-app browsers (Instagram, Facebook and others) block the camera. Tap the &middot;&middot;&middot; menu and choose Open in Browser.
+    <button id="copyLink" class="link-btn" type="button">Copy link</button>
+  </div>
+
+  <div id="error" class="notice notice--error" hidden>
+    <p id="errorMsg"></p>
+    <div class="row">
+      <button id="errorSimple" class="btn btn--line" type="button">Simple preview</button>
+      <button id="errorPreview" class="btn btn--line" type="button">View in 3D</button>
+    </div>
+  </div>
+
+  <ol class="tips">
+    <li>Go outside in daylight and stand where the pool would go. Give it about 30&prime; &times; 20&prime; of open ground.</li>
+    <li>Move the phone slowly while it scans. Grass, gravel and pavers track best.</li>
+    <li>Tap to place. Drag to move, twist two fingers to rotate. The size is fixed at real scale.</li>
+  </ol>
+
+  <p class="credit">
+    Prototype for testing. Sizes are true to scale; finishes are approximate.<br/>
+    This product includes the XR Engine software developed by Niantic Spatial, Inc.,
+    licensed under the <a href="vendor/8thwall/LICENSE">XR Engine License Agreement</a>. three.js &copy; three.js authors (<a href="vendor/three/LICENSE">MIT</a>).
+  </p>
+</main>
+
+<!-- AR overlay: in WebXR this element is the DOM overlay; with 8th Wall it sits over the camera canvas -->
+<div id="ar" class="ar" hidden>
+  <div id="gesture" class="gesture"></div>
+  <div class="ar-top">
+    <button id="close" class="icon-btn" type="button" aria-label="Exit AR">&times;</button>
+    <span class="badge">Social &middot; 12&prime; &times; 24&prime;</span>
+    <button id="occl" class="chip" type="button" hidden>Occlusion on</button>
+  </div>
+  <div id="guide" class="guide"></div>
+  <div class="ar-bottom">
+    <button id="replace" class="chip" type="button" hidden>Re-place</button>
+    <button id="shutter" class="shutter" type="button" aria-label="Take a photo" hidden></button>
+    <span class="ar-bottom-spacer"></span>
+  </div>
+  <pre id="debug" class="debug" hidden></pre>
+</div>
+
+<!-- 3D preview (not AR) -->
+<div id="previewWrap" class="preview" hidden>
+  <div id="previewStage" class="preview-stage"></div>
+  <div class="ar-top">
+    <button id="pclose" class="icon-btn" type="button" aria-label="Close preview">&times;</button>
+    <span class="badge">3D preview, not AR</span>
+    <span></span>
+  </div>
+  <div class="ar-bottom">
+    <span class="ar-bottom-spacer"></span>
+    <button id="pshutter" class="shutter" type="button" aria-label="Save an image"></button>
+    <span class="ar-bottom-spacer"></span>
+  </div>
+</div>
+
+<!-- shared pieces, moved into whichever view is active -->
+<div id="shot" class="shot" hidden>
+  <img id="shotImg" alt="Your pool, captured"/>
+  <div class="row">
+    <button id="shotSave" class="btn btn--fill" type="button">Save</button>
+    <button id="shotClose" class="btn btn--light" type="button">Close</button>
+  </div>
+</div>
+<div id="flash" class="flash"></div>
+<div id="toast" class="toast" hidden></div>
+
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

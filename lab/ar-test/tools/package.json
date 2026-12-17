@@ -1,0 +1,8 @@
+{
+  "name": "afterhours-ar-tools",
+  "private": true,
+  "type": "module",
+  "description": "Generates the GLB (Scene Viewer) and USDZ (Quick Look) fallback models from the same pool generator the live AR uses.",
+  "scripts": { "build-models": "node build-models.mjs" },
+  "dependencies": { "three": "0.187.0" }
+}
